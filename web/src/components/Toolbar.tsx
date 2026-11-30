@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { toast } from '../actions';
 import { preview } from '../media/previewEngine';
-import { store, useStore } from '../model/store';
+import { MAX_ZOOM, fitZoomOf, minZoomOf, store, useStore, zoomOf } from '../model/store';
 import { projectDuration, timecode } from '../model/types';
 import { AdjustmentsPanel } from './AdjustmentsPanel';
 import { Icon } from './Icon';
@@ -19,7 +19,9 @@ export function Toolbar({ onImport, onExport }: { onImport: () => void; onExport
   const selected = useStore((s) => s.selectedClipId);
   const canUndo = useStore((s) => s.canUndo);
   const canRedo = useStore((s) => s.canRedo);
-  const pps = useStore((s) => s.pixelsPerSecond);
+  const pps = useStore(zoomOf);
+  const minZoom = useStore(minZoomOf);
+  const isFit = useStore((s) => Math.abs(zoomOf(s) - fitZoomOf(s)) < 0.5);
   const [showLighting, setShowLighting] = useState(false);
   const [installEvent, setInstallEvent] = useState<BeforeInstallPromptEvent | null>(null);
 
@@ -41,38 +43,50 @@ export function Toolbar({ onImport, onExport }: { onImport: () => void; onExport
     if (!store.splitAtPlayhead()) toast('Put the playhead inside a clip to split it.');
   };
 
+  // Log-scale zoom slider so both "whole project" and "frame detail" are reachable.
+  const lo = Math.log(minZoom);
+  const hi = Math.log(MAX_ZOOM);
+  const slider = hi - lo < 1e-6 ? 1 : (Math.log(pps) - lo) / (hi - lo);
+
   return (
-    <div class="toolbar" role="toolbar">
-      <button class="tb" onClick={onImport} title="Import video or audio (Ctrl/⌘ I)"><Icon name="import" /> Import</button>
-      <span class="sep" />
-      <button class="tb play" onClick={() => preview.toggle()} disabled={duration <= 0} title="Play / Pause (Space)" aria-label={playing ? 'Pause' : 'Play'}>
-        <Icon name={playing ? 'pause' : 'play'} />
-      </button>
-      <span class="time mono">{timecode(playhead)} / {timecode(duration)}</span>
-      <span class="sep" />
-      <button class="tb" onClick={split} disabled={duration <= 0} title="Split at playhead (Ctrl/⌘ B)"><Icon name="scissors" /> Split</button>
-      <button class="tb" onClick={() => store.deleteSelected()} disabled={!selected} title="Delete selected clip (Delete)"><Icon name="trash" /> Delete</button>
-      <button class="tb" onClick={() => store.undo()} disabled={!canUndo} title="Undo (Ctrl/⌘ Z)" aria-label="Undo"><Icon name="undo" /></button>
-      <button class="tb" onClick={() => store.redo()} disabled={!canRedo} title="Redo (Shift Ctrl/⌘ Z)" aria-label="Redo"><Icon name="redo" /></button>
-      <span class="popover-anchor">
-        <button class={`tb ${showLighting ? 'on' : ''}`} onClick={() => setShowLighting(!showLighting)} title="Exposure, brightness, contrast, saturation">
-          <Icon name="sun" /> Lighting
+    <div class="toolbar" role="toolbar" aria-label="Editing tools">
+      <div class="tb-group">
+        <button class="tb" onClick={onImport} title="Import video or audio (Ctrl/⌘ I)"><Icon name="import" /><span>Import</span></button>
+      </div>
+      <div class="tb-group transport">
+        <button class="tb icon play" onClick={() => preview.toggle()} disabled={duration <= 0} title="Play / Pause (Space)" aria-label={playing ? 'Pause' : 'Play'}>
+          <Icon name={playing ? 'pause' : 'play'} />
+        </button>
+        <span class="time"><span class="time-now">{timecode(playhead)}</span><span class="time-sep">/</span>{timecode(duration)}</span>
+      </div>
+      <div class="tb-group">
+        <button class="tb" onClick={split} disabled={duration <= 0} title="Split at playhead (Ctrl/⌘ B)"><Icon name="scissors" /><span>Split</span></button>
+        <button class="tb" onClick={() => store.deleteSelected()} disabled={!selected} title="Delete selected clip (Delete)"><Icon name="trash" /><span>Delete</span></button>
+        <button class="tb icon" onClick={() => store.undo()} disabled={!canUndo} title="Undo (Ctrl/⌘ Z)" aria-label="Undo"><Icon name="undo" /></button>
+        <button class="tb icon" onClick={() => store.redo()} disabled={!canRedo} title="Redo (Shift Ctrl/⌘ Z)" aria-label="Redo"><Icon name="redo" /></button>
+      </div>
+      <div class="tb-group popover-anchor">
+        <button class={`tb ${showLighting ? 'on' : ''}`} aria-pressed={showLighting} onClick={() => setShowLighting(!showLighting)} title="Exposure, brightness, contrast, saturation">
+          <Icon name="sun" /><span>Lighting</span>
         </button>
         {showLighting && <AdjustmentsPanel onClose={() => setShowLighting(false)} />}
-      </span>
+      </div>
       <span class="spacer" />
-      <label class="zoom" title="Timeline zoom">
-        <span class="muted">Zoom</span>
-        <input type="range" min={8} max={400} value={pps} onInput={(e) => store.setZoom(Number((e.target as HTMLInputElement).value))} />
-      </label>
+      <div class="tb-group zoom" title="Timeline zoom">
+        <button class="tb icon" onClick={() => store.zoomBy(1 / 1.5)} disabled={pps <= minZoom + 1e-6} title="Zoom out (-)" aria-label="Zoom out"><Icon name="zoomOut" /></button>
+        <input type="range" min={0} max={1} step={0.001} value={slider} aria-label="Timeline zoom"
+          onInput={(e) => store.setZoom(Math.exp(lo + Number((e.target as HTMLInputElement).value) * (hi - lo)))} />
+        <button class="tb icon" onClick={() => store.zoomBy(1.5)} disabled={pps >= MAX_ZOOM - 1e-6} title="Zoom in (+)" aria-label="Zoom in"><Icon name="zoomIn" /></button>
+        <button class={`tb ${isFit && duration > 0 ? 'on' : ''}`} onClick={() => store.fitZoom()} disabled={duration <= 0} title="Fit whole project to window (Shift Z)"><Icon name="fit" /><span>Fit</span></button>
+      </div>
       {installEvent && (
         <button class="tb" title="Install Video A&M as an app" onClick={async () => {
           await installEvent.prompt();
           setInstallEvent(null);
-        }}><Icon name="install" /> Install</button>
+        }}><Icon name="install" /><span>Install</span></button>
       )}
       <button class="btn primary" onClick={onExport} disabled={!hasVideo} title="Export MP4 for YouTube (Ctrl/⌘ E)">
-        <Icon name="export" /> Export
+        <Icon name="export" /><span>Export</span>
       </button>
     </div>
   );

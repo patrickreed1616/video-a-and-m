@@ -71,7 +71,19 @@ export const uid = () =>
 
 export function timecode(seconds: number): string {
   const s = Math.max(0, seconds);
-  const m = Math.floor(s / 60);
-  const rest = s - m * 60;
-  return `${String(m).padStart(2, '0')}:${rest.toFixed(1).padStart(4, '0')}`;
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s - h * 3600) / 60);
+  const rest = s - h * 3600 - m * 60;
+  const sec = rest.toFixed(1).padStart(4, '0');
+  return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${sec}` : `${String(m).padStart(2, '0')}:${sec}`;
+}
+
+/** Short ruler label: 0:05, 1:30, 1:02:00. */
+export function rulerLabel(seconds: number): string {
+  const s = Math.round(seconds * 10) / 10;
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s - h * 3600) / 60);
+  const r = s - h * 3600 - m * 60;
+  const sec = Number.isInteger(r) ? String(r).padStart(2, '0') : r.toFixed(1).padStart(4, '0');
+  return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${sec}` : `${m}:${sec}`;
 }

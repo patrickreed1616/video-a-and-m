@@ -32,7 +32,9 @@ export async function importFiles(files: File[], audioAt = store.get().playhead)
       failed.push(`${file.name} (${e instanceof Error ? e.message : 'unreadable'})`);
     }
   }
+  const wasEmpty = store.get().project.videoClips.length === 0 && store.get().project.audioClips.length === 0;
   store.addClips(clips, firstName);
+  if (wasEmpty && clips.length) store.fitZoom();
   if (failed.length) notify(`Couldn’t import: ${failed.join(', ')}`);
 }
 

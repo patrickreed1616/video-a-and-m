@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { addMusic, importFiles } from '../actions';
 import { preview } from '../media/previewEngine';
 import { thumbnail } from '../media/thumbnails';
-import { type TrimEdge, store, useStore } from '../model/store';
-import { type Clip, type ClipKind, projectDuration, timecode } from '../model/types';
+import { type TrimEdge, store, useStore, zoomOf } from '../model/store';
+import { type Clip, type ClipKind, projectDuration, rulerLabel, timecode } from '../model/types';
+import { Icon } from './Icon';
 import { MUSIC_DRAG_TYPE, music } from '../music/musicLibrary';
 
 const VIDEO_H = 72;
@@ -18,11 +19,36 @@ function timeAt(content: HTMLElement, clientX: number, pps: number) {
 }
 
 export function Timeline() {
-  const pps = useStore((s) => s.pixelsPerSecond);
+  const pps = useStore(zoomOf);
   const duration = useStore((s) => projectDuration(s.project));
   const playhead = useStore((s) => s.playhead);
+  const viewport = useStore((s) => s.viewportWidth);
   const content = useRef<HTMLDivElement>(null);
-  const width = Math.max((duration + 15) * pps, 800);
+  const scroller = useRef<HTMLDivElement>(null);
+  // Always at least one screen wide; a little tail room past the end of the project.
+  const width = Math.max(viewport, duration * pps + 160);
+
+  // Measure the visible track area so "fit" and the minimum zoom match the window.
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => store.setViewportWidth(el.clientWidth));
+    ro.observe(el);
+    store.setViewportWidth(el.clientWidth);
+    return () => ro.disconnect();
+  }, []);
+
+  // Keep the playhead in view when zooming; snap to the start when everything fits.
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    if (duration * pps <= el.clientWidth) el.scrollLeft = 0;
+    else {
+      const x = store.get().playhead * pps;
+      if (x < el.scrollLeft || x > el.scrollLeft + el.clientWidth) el.scrollLeft = Math.max(0, x - el.clientWidth / 2);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pps]);
 
   const scrub = (e: PointerEvent) => {
     const el = content.current;
@@ -39,30 +65,39 @@ export function Timeline() {
   return (
     <section class="timeline" aria-label="Timeline">
       <div class="track-headers">
-        <div style={{ height: px(RULER_H) }} />
-        <div class="track-header" style={{ height: px(VIDEO_H) }}>Video</div>
-        <div class="track-header" style={{ height: px(AUDIO_H) }}>Audio</div>
+        <div class="track-header-spacer" style={{ height: px(RULER_H) }} />
+        <div class="track-header" style={{ height: px(VIDEO_H) }}><Icon name="film" size={14} /><span>Video</span></div>
+        <div class="track-header" style={{ height: px(AUDIO_H) }}><Icon name="music" size={14} /><span>Audio</span></div>
       </div>
-      <div class="scroller">
+      <div class="scroller" ref={scroller}>
         <div class="timeline-content" ref={content} style={{ width: px(width) }}>
           <Ruler pps={pps} width={width} onPointerDown={scrub} onPointerMove={scrubMove} />
           <TrackRow kind="video" height={VIDEO_H} content={content} onScrub={scrub} onScrubMove={scrubMove} />
           <TrackRow kind="audio" height={AUDIO_H} content={content} onScrub={scrub} onScrubMove={scrubMove} />
-          <div class="playhead" style={{ transform: `translateX(${playhead * pps}px)` }} />
+          {duration > 0 && <div class="project-end" style={{ left: px(duration * pps) }} />}
+          <div class="playhead" style={{ transform: `translateX(${px(playhead * pps)})` }} />
         </div>
       </div>
     </section>
   );
 }
 
+/** Label spacing grows with zoom-out so labels stay >= ~72 px apart. */
+const STEPS = [0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600];
+function rulerStep(pps: number) {
+  return STEPS.find((s) => s * pps >= 72) ?? 7200;
+}
+
 function Ruler({ pps, width, onPointerDown, onPointerMove }: { pps: number; width: number; onPointerDown: (e: PointerEvent) => void; onPointerMove: (e: PointerEvent) => void }) {
-  const every = pps >= 120 ? 1 : pps >= 50 ? 2 : pps >= 25 ? 5 : pps >= 12 ? 10 : 30;
+  const every = rulerStep(pps);
+  const minor = every / (every >= 10 && every % 5 === 0 ? 5 : 2);
   const labels: number[] = [];
-  for (let t = 0; t * pps < width; t += every) labels.push(t);
+  for (let i = 0; i * every * pps < width; i++) labels.push(i * every);
   return (
-    <div class="ruler" style={{ height: px(RULER_H), backgroundSize: `${pps}px 100%` }} onPointerDown={onPointerDown} onPointerMove={onPointerMove}>
+    <div class="ruler" style={{ height: px(RULER_H), '--minor': px(minor * pps), '--major': px(every * pps) }}
+      onPointerDown={onPointerDown} onPointerMove={onPointerMove}>
       {labels.map((t) => (
-        <span key={t} class="ruler-label mono" style={{ left: px(t * pps) }}>{timecode(t)}</span>
+        <span key={t} class="ruler-label" style={{ left: px(t * pps) }}>{rulerLabel(t)}</span>
       ))}
     </div>
   );
@@ -78,7 +113,7 @@ interface RowProps {
 
 function TrackRow({ kind, height, content, onScrub, onScrubMove }: RowProps) {
   const clips = useStore((s) => (kind === 'video' ? s.project.videoClips : s.project.audioClips));
-  const pps = useStore((s) => s.pixelsPerSecond);
+  const pps = useStore(zoomOf);
   const [over, setOver] = useState(false);
 
   const onDragOver = (e: DragEvent) => {
@@ -142,7 +177,15 @@ function ClipBlock({ clip, pps, height }: { clip: Clip; pps: number; height: num
     if (d.mode === 'move') store.move(d.origin, dx / pps);
     else store.trim(d.origin, d.mode, dx / pps);
   };
-  const end = () => (drag.current = null);
+  const end = (e: PointerEvent) => {
+    const d = drag.current;
+    drag.current = null;
+    // A plain click on a clip (no drag) also moves the playhead there.
+    if (d && !d.started && d.mode === 'move') {
+      const contentEl = (e.currentTarget as HTMLElement).closest('.timeline-content') as HTMLElement | null;
+      if (contentEl) preview.seek(timeAt(contentEl, e.clientX, pps));
+    }
+  };
 
   return (
     <div class={`clip ${clip.kind} ${selected ? 'selected' : ''}`}

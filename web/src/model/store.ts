@@ -7,6 +7,7 @@ import {
   type Project,
   clipEnd,
   packVideo,
+  projectDuration,
   sortAudio,
   uid,
 } from './types';
@@ -16,7 +17,10 @@ export interface EditorState {
   selectedClipId: string | null;
   playhead: number;
   playing: boolean;
+  /** Requested zoom; use zoomOf(state) for the effective, clamped value. */
   pixelsPerSecond: number;
+  /** Visible width of the timeline track area in px (measured by the Timeline). */
+  viewportWidth: number;
   canUndo: boolean;
   canRedo: boolean;
 }
@@ -32,6 +36,7 @@ export class EditorStore {
     playhead: 0,
     playing: false,
     pixelsPerSecond: 60,
+    viewportWidth: 800,
     canUndo: false,
     canRedo: false,
   };
@@ -100,7 +105,19 @@ export class EditorStore {
     if (playing !== this.state.playing) this.set({ playing });
   }
   setZoom(pps: number) {
-    this.set({ pixelsPerSecond: Math.min(400, Math.max(8, pps)) });
+    const s = this.state;
+    this.set({ pixelsPerSecond: Math.min(MAX_ZOOM, Math.max(minZoomOf(s), pps)) });
+  }
+  /** Zoom so the whole project fits the visible timeline width. */
+  fitZoom() {
+    this.set({ pixelsPerSecond: fitZoomOf(this.state) });
+  }
+  /** Multiplies the zoom (e.g. 1.25 to zoom in, 0.8 to zoom out). */
+  zoomBy(factor: number) {
+    this.setZoom(zoomOf(this.state) * factor);
+  }
+  setViewportWidth(width: number) {
+    if (Math.abs(width - this.state.viewportWidth) >= 1) this.set({ viewportWidth: width });
   }
   select(id: string | null) {
     this.set({ selectedClipId: id });
@@ -194,6 +211,27 @@ export class EditorStore {
   setAdjustments(a: Partial<Adjustments>) {
     this.edit((p) => ({ ...p, adjustments: { ...p.adjustments, ...a } }));
   }
+}
+
+export const MAX_ZOOM = 400;
+const DEFAULT_MIN_ZOOM = 8;
+const FIT_PADDING = 24; // px left free at the right edge when fitting
+
+/** Pixels per second at which the whole project fills the visible timeline. */
+export function fitZoomOf(s: EditorState): number {
+  const d = projectDuration(s.project);
+  if (d <= 0) return 60;
+  return Math.min(MAX_ZOOM, Math.max(0.01, (s.viewportWidth - FIT_PADDING) / d));
+}
+
+/** Minimum zoom follows the project length: you can zoom out until the whole project fits, no further. */
+export function minZoomOf(s: EditorState): number {
+  return projectDuration(s.project) > 0 ? fitZoomOf(s) : DEFAULT_MIN_ZOOM;
+}
+
+/** Effective zoom: the requested zoom clamped to the current [min, max]. */
+export function zoomOf(s: EditorState): number {
+  return Math.min(MAX_ZOOM, Math.max(minZoomOf(s), s.pixelsPerSecond));
 }
 
 export const store = new EditorStore();

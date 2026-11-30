@@ -29,6 +29,9 @@ export function App() {
       else if (mod && e.key.toLowerCase() === 'z') { e.preventDefault(); if (e.shiftKey) store.redo(); else store.undo(); }
       else if (mod && e.key.toLowerCase() === 'y') { e.preventDefault(); store.redo(); }
       else if (mod && e.key.toLowerCase() === 'i') { e.preventDefault(); fileInput.current?.click(); }
+      else if (!mod && e.shiftKey && e.key.toLowerCase() === 'z') { e.preventDefault(); store.fitZoom(); }
+      else if (!mod && (e.key === '=' || e.key === '+')) { e.preventDefault(); store.zoomBy(1.5); }
+      else if (!mod && (e.key === '-' || e.key === '_')) { e.preventDefault(); store.zoomBy(1 / 1.5); }
       else if (mod && e.key.toLowerCase() === 'e') { e.preventDefault(); if (store.get().project.videoClips.length) setExportOpen(true); }
     };
     window.addEventListener('keydown', onKey);
