@@ -7,6 +7,7 @@ import { Timeline } from './components/Timeline';
 import { Toolbar } from './components/Toolbar';
 import { preview } from './media/previewEngine';
 import { store } from './model/store';
+import { duplicateSelected, nudgeSelected, requestTextEdit, selectedText } from './media/textActions';
 
 export function App() {
   const fileInput = useRef<HTMLInputElement>(null);
@@ -23,6 +24,16 @@ export function App() {
       const t = e.target as HTMLElement;
       if (t.closest('input, textarea, select, [contenteditable]')) return;
       const mod = e.metaKey || e.ctrlKey;
+      const arrows: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+      if (arrows[e.key] && !mod && selectedText()) {
+        e.preventDefault();
+        const step = e.shiftKey ? 10 : 1;
+        nudgeSelected(arrows[e.key][0] * step, arrows[e.key][1] * step);
+        return;
+      }
+      if (mod && e.key.toLowerCase() === 'd') { e.preventDefault(); duplicateSelected(); return; }
+      if (e.key === 'Enter' && !mod && selectedText()) { e.preventDefault(); requestTextEdit(selectedText()!.id); return; }
+      if (e.key === 'Escape' && selectedText()) { store.select(null); return; }
       if (e.key === ' ' && !mod) { e.preventDefault(); preview.toggle(); }
       else if ((e.key === 'Delete' || e.key === 'Backspace') && !mod) { e.preventDefault(); store.deleteSelected(e.shiftKey); }
       else if (mod && e.key.toLowerCase() === 'b') { e.preventDefault(); store.splitAtPlayhead(); }

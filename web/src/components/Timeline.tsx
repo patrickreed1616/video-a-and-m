@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { addMusic, importFiles } from '../actions';
 import { preview } from '../media/previewEngine';
 import { thumbnail } from '../media/thumbnails';
-import { type TrimEdge, store, useStore, zoomOf } from '../model/store';
+import { MAX_TEXT_LANES, type TrimEdge, store, useStore, zoomOf } from '../model/store';
+import { requestTextEdit } from '../media/textActions';
 import { type Clip, type ClipKind, fadesOf, maxTransition, projectDuration, rulerLabel, timecode } from '../model/types';
 import { Icon } from './Icon';
 import { MUSIC_DRAG_TYPE, music } from '../music/musicLibrary';
 import { rafCoalesce } from '../util/rafCoalesce';
 
-const TEXT_H = 36;
+const TEXT_H = 32; // per text track
 const VIDEO_H = 72;
 const AUDIO_H = 56;
 const RULER_H = 24;
@@ -25,6 +26,14 @@ export function Timeline() {
   const duration = useStore((s) => projectDuration(s.project));
   const playhead = useStore((s) => s.playhead);
   const viewport = useStore((s) => s.viewportWidth);
+  // Stacked text tracks: the highest one in use plus one empty track on top to drag onto. This doesn't
+  // depend on the selection, so selecting a spot never resizes the editor mid-gesture.
+  const lanes = useStore((s) => {
+    if (!s.project.textClips.length) return 1;
+    const top = s.project.textClips.reduce((m, c) => Math.max(m, c.lane ?? 0), 0);
+    return Math.min(MAX_TEXT_LANES, top + 2);
+  });
+  const laneList = Array.from({ length: lanes }, (_, i) => lanes - 1 - i); // top row = highest track
   const content = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
   // Always at least one screen wide; a little tail room past the end of the project.
@@ -68,17 +77,19 @@ export function Timeline() {
   };
 
   return (
-    <section class="timeline" aria-label="Timeline">
+    <section class="timeline" aria-label="Timeline" style={{ height: px(216 - 36 + lanes * TEXT_H) }}>
       <div class="track-headers">
         <div class="track-header-spacer" style={{ height: px(RULER_H) }} />
-        <div class="track-header" style={{ height: px(TEXT_H) }}><Icon name="text" size={14} /><span>Text</span></div>
+        {laneList.map((lane) => (
+          <div key={lane} class="track-header text-lane" style={{ height: px(TEXT_H) }}><Icon name="text" size={14} /><span>{lane ? `Text ${lane + 1}` : 'Text'}</span></div>
+        ))}
         <div class="track-header" style={{ height: px(VIDEO_H) }}><Icon name="film" size={14} /><span>Video</span></div>
         <div class="track-header" style={{ height: px(AUDIO_H) }}><Icon name="music" size={14} /><span>Audio</span></div>
       </div>
       <div class="scroller" ref={scroller}>
         <div class="timeline-content" ref={content} style={{ width: px(width) }}>
           <Ruler pps={pps} width={width} onPointerDown={scrub} onPointerMove={scrubMove} />
-          <TrackRow kind="text" height={TEXT_H} content={content} onScrub={scrub} onScrubMove={scrubMove} />
+          <TrackRow kind="text" lanes={lanes} height={TEXT_H * lanes} content={content} onScrub={scrub} onScrubMove={scrubMove} />
           <TrackRow kind="video" height={VIDEO_H} content={content} onScrub={scrub} onScrubMove={scrubMove} />
           <TrackRow kind="audio" height={AUDIO_H} content={content} onScrub={scrub} onScrubMove={scrubMove} />
           {duration > 0 && <div class="project-end" style={{ left: px(duration * pps) }} />}
@@ -112,13 +123,15 @@ function Ruler({ pps, width, onPointerDown, onPointerMove }: { pps: number; widt
 
 interface RowProps {
   kind: ClipKind;
+  /** Text: number of stacked text tracks drawn in this row (clips are offset by lane, so dragging between tracks never remounts them). */
+  lanes?: number;
   height: number;
   content: { current: HTMLDivElement | null };
   onScrub: (e: PointerEvent) => void;
   onScrubMove: (e: PointerEvent) => void;
 }
 
-function TrackRow({ kind, height, content, onScrub, onScrubMove }: RowProps) {
+function TrackRow({ kind, lanes = 1, height, content, onScrub, onScrubMove }: RowProps) {
   const clips = useStore((s) => (kind === 'video' ? s.project.videoClips : kind === 'audio' ? s.project.audioClips : s.project.textClips));
   const pps = useStore(zoomOf);
   const [over, setOver] = useState(false);
@@ -148,22 +161,24 @@ function TrackRow({ kind, height, content, onScrub, onScrubMove }: RowProps) {
   };
 
   return (
-    <div class={`track-row ${kind} ${over ? 'drop-over' : ''}`} style={{ height: px(height) }}
+    <div class={`track-row ${kind} ${over ? 'drop-over' : ''}`} style={{ height: px(height), '--lane-h': px(TEXT_H) }}
       onPointerDown={(e) => { if (e.target === e.currentTarget) { store.select(null); onScrub(e); } }}
       onPointerMove={onScrubMove}
       onDragOver={onDragOver} onDragLeave={() => setOver(false)} onDrop={onDrop}>
       {clips.length === 0 && (
-        <span class="row-hint">{kind === 'video' ? 'Drop video clips here' : kind === 'audio' ? 'Drag music here from the library →' : 'Titles, name bars and captions: use Text in the toolbar'}</span>
+        <span class="row-hint">{kind === 'video' ? 'Drop video clips here' : kind === 'audio' ? 'Drag music here from the library →' : 'Text spots: Text in the toolbar, or double-click the picture'}</span>
       )}
-      {clips.map((c) => <ClipBlock key={c.id} clip={c} pps={pps} height={height - (kind === 'text' ? 8 : 10)} />)}
+      {clips.map((c) => kind === 'text'
+        ? <ClipBlock key={c.id} clip={c} pps={pps} height={TEXT_H - 8} top={(lanes - 1 - Math.min(lanes - 1, c.lane ?? 0)) * TEXT_H + 4} />
+        : <ClipBlock key={c.id} clip={c} pps={pps} height={height - 10} />)}
       {kind === 'video' && clips.slice(1).map((c, i) => <JoinHandle key={`j-${c.id}`} prev={clips[i]} clip={c} pps={pps} />)}
     </div>
   );
 }
 
-function ClipBlock({ clip, pps, height }: { clip: Clip; pps: number; height: number }) {
+function ClipBlock({ clip, pps, height, top }: { clip: Clip; pps: number; height: number; top?: number }) {
   const selected = useStore((s) => s.selectedClipId === clip.id);
-  const drag = useRef<{ origin: Clip; x: number; mode: TrimEdge | 'move' | 'fadeIn' | 'fadeOut'; started: boolean } | null>(null);
+  const drag = useRef<{ origin: Clip; x: number; y: number; mode: TrimEdge | 'move' | 'fadeIn' | 'fadeOut'; started: boolean } | null>(null);
   const width = Math.max(clip.duration * pps, 6);
   const frame = useRef(rafCoalesce()).current;
 
@@ -171,20 +186,21 @@ function ClipBlock({ clip, pps, height }: { clip: Clip; pps: number; height: num
     e.stopPropagation();
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     store.select(clip.id);
-    drag.current = { origin: clip, x: e.clientX, mode, started: false };
+    drag.current = { origin: clip, x: e.clientX, y: e.clientY, mode, started: false };
   };
   const move = (e: PointerEvent) => {
     const d = drag.current;
     if (!d) return;
     const dx = e.clientX - d.x;
+    const dy = e.clientY - d.y;
     if (!d.started) {
-      if (Math.abs(dx) < 3) return;
+      if (Math.abs(dx) < 3 && (clip.kind !== 'text' || Math.abs(dy) < 6)) return;
       if (d.mode === 'move' && clip.kind === 'video') return; // video clips don't slide (magnetic track)
       d.started = true;
       store.checkpoint();
     }
     frame.schedule(() => {
-      if (d.mode === 'move') store.move(d.origin, dx / pps);
+      if (d.mode === 'move') store.move(d.origin, dx / pps, clip.kind === 'text' ? (d.origin.lane ?? 0) - Math.round(dy / TEXT_H) : undefined);
       else if (d.mode === 'fadeIn') store.setFade(d.origin, 'in', (d.origin.fadeIn ?? 0) + dx / pps);
       else if (d.mode === 'fadeOut') store.setFade(d.origin, 'out', (d.origin.fadeOut ?? 0) - dx / pps);
       else store.trim(d.origin, d.mode, dx / pps);
@@ -210,10 +226,10 @@ function ClipBlock({ clip, pps, height }: { clip: Clip; pps: number; height: num
   );
   return (
     <div class={`clip ${clip.kind} ${selected ? 'selected' : ''} ${clip.text ? `preset-${clip.text.preset}` : ''}`} data-clip={clip.id}
-      style={{ left: px(clip.timelineStart * pps), width: px(width), height: px(height) }}
+      style={{ left: px(clip.timelineStart * pps), width: px(width), height: px(height), top: top === undefined ? undefined : px(top) }}
       title={`${clip.title} · ${timecode(clip.duration)}`}
       onPointerDown={(e) => begin(e, 'move')} onPointerMove={move} onPointerUp={end} onPointerCancel={end}
-      onDblClick={() => { if (clip.kind === 'text') (document.querySelector('.text-inspector textarea') as HTMLTextAreaElement | null)?.focus(); }}>
+      onDblClick={() => { if (clip.kind === 'text') requestTextEdit(clip.id); }}>
       {clip.kind === 'video' ? <Thumbs clip={clip} width={width} /> : clip.kind === 'audio' ? <div class="wave" /> : null}
       <span class="clip-title">{clip.kind === 'text' ? clip.text?.content.replace(/\n/g, ' · ') : clip.title}</span>
       {fadeIn > 0 && <span class="fade-ramp in" style={{ width: px(fadeIn * pps) }} />}

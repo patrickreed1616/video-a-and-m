@@ -65,13 +65,29 @@ export class EditorStore {
   // ---- undo -------------------------------------------------------------
   /** Snapshot before an edit. Continuous gestures call this once at the start. */
   checkpoint() {
+    this.coalesceKey = '';
     this.undoStack.push(this.state.project);
     if (this.undoStack.length > 100) this.undoStack.shift();
     this.redoStack = [];
     this.set({ canUndo: true, canRedo: false });
   }
 
+  private coalesceKey = '';
+  private coalesceAt = 0;
+  /**
+   * Checkpoint for repeated small edits (arrow-key nudges, a colour picker being dragged, a size
+   * stepper): edits with the same key within a second share one undo step.
+   */
+  checkpointFor(key: string) {
+    const now = performance.now();
+    if (key && key === this.coalesceKey && now - this.coalesceAt < 1000) { this.coalesceAt = now; return; }
+    this.checkpoint();
+    this.coalesceKey = key;
+    this.coalesceAt = now;
+  }
+
   undo() {
+    this.coalesceKey = '';
     const prev = this.undoStack.pop();
     if (!prev) return;
     this.redoStack.push(this.state.project);
@@ -146,13 +162,36 @@ export class EditorStore {
     }));
   }
 
-  /** Adds a text clip at the playhead on the text track (3 s long, or less if it would overlap the next text). */
-  addText(preset: TextPreset): Clip {
-    const t = this.state.playhead;
-    const content = preset === 'title' ? 'Your title' : preset === 'lowerThird' ? 'Name Surname\nRole or place' : 'Caption text';
+  /** Lowest text track that is free over [start, end) (new spots stack instead of hiding each other). */
+  freeLane(start: number, end: number, except?: string): number {
+    const busy = (lane: number) => this.state.project.textClips.some((c) => c.id !== except && (c.lane ?? 0) === lane && c.timelineStart < end - 1e-6 && clipEnd(c) > start + 1e-6);
+    let lane = 0;
+    while (lane < MAX_TEXT_LANES - 1 && busy(lane)) lane++;
+    return lane;
+  }
+
+  /** Adds a text spot at the playhead, on the first free text track. */
+  addText(preset: TextPreset = 'plain', extra: Partial<TextData> = {}): Clip {
+    // Start one fade-length early so the new spot is fully visible at the playhead, where you're typing.
+    const t = Math.max(0, this.state.playhead - 0.3);
+    const content = extra.content ?? (preset === 'title' ? 'Your title' : preset === 'caption' ? 'Caption text' : preset === 'lowerThird' ? 'Name Surname\nRole or place' : 'Text');
+    const duration = preset === 'caption' ? 3 : 4;
     const clip: Clip = {
       id: uid(), kind: 'text', sourceId: '', title: content.split('\n')[0], sourceDuration: TEXT_MAX, sourceStart: 0,
-      duration: preset === 'caption' ? 3 : 4, timelineStart: t, volume: 1, fadeIn: 0.3, fadeOut: 0.3, text: { content, preset },
+      duration, timelineStart: t, volume: 1, fadeIn: 0.3, fadeOut: 0.3, text: { ...extra, content, preset }, lane: this.freeLane(t, t + duration),
+    };
+    this.addClips([clip]);
+    this.select(clip.id);
+    return clip;
+  }
+
+  /** Copy of a text spot at the same time on the next free track, nudged down-right so both are visible. */
+  duplicateText(id: string, at: { x: number; y: number }): Clip | null {
+    const c = this.findClip(id);
+    if (!c?.text) return null;
+    const clip: Clip = {
+      ...c, id: uid(), lane: this.freeLane(c.timelineStart, clipEnd(c)),
+      text: { ...c.text, x: Math.min(1, at.x + 0.03), y: Math.min(1, at.y + 0.04) },
     };
     this.addClips([clip]);
     this.select(clip.id);
@@ -217,8 +256,9 @@ export class EditorStore {
     this.checkpoint();
     this.edit((p) => {
       const rest = listOf(p, clip.kind).filter((c) => c.id !== clip.id);
+      const sameTrack = (c: Clip) => clip.kind !== 'text' || (c.lane ?? 0) === (clip.lane ?? 0);
       const shifted = ripple && clip.kind !== 'video'
-        ? rest.map((c) => (c.timelineStart >= clip.timelineStart - 1e-6 ? { ...c, timelineStart: Math.max(0, c.timelineStart - clip.duration) } : c))
+        ? rest.map((c) => (sameTrack(c) && c.timelineStart >= clip.timelineStart - 1e-6 ? { ...c, timelineStart: Math.max(0, c.timelineStart - clip.duration) } : c))
         : rest;
       return withList(p, clip.kind, shifted);
     });
@@ -241,10 +281,12 @@ export class EditorStore {
     this.replaceClip(next);
   }
 
-  /** Slide a music or text clip along its track. */
-  move(origin: Clip, delta: number) {
+  /** Slide a music or text clip along its track (text can also change track: `lane`). */
+  move(origin: Clip, delta: number, lane?: number) {
     if (origin.kind === 'video') return;
-    this.replaceClip({ ...origin, timelineStart: Math.max(0, origin.timelineStart + delta) });
+    const next: Clip = { ...origin, timelineStart: Math.max(0, origin.timelineStart + delta) };
+    if (origin.kind === 'text' && lane !== undefined) next.lane = Math.max(0, Math.min(MAX_TEXT_LANES - 1, lane)) || undefined;
+    this.replaceClip(next);
   }
 
   setClipVolume(id: string, volume: number) {
@@ -264,6 +306,7 @@ export class EditorStore {
 }
 
 const TEXT_MAX = 24 * 3600;
+export const MAX_TEXT_LANES = 6;
 
 export function listOf(p: Project, kind: ClipKind): Clip[] {
   return kind === 'video' ? p.videoClips : kind === 'audio' ? p.audioClips : p.textClips;

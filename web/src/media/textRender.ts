@@ -1,28 +1,34 @@
+import { styleOf, type TextStyle } from '../model/textStyle';
 import { type Clip, type TextData, clipEnd, fadeAt } from '../model/types';
+import { fontCss, fontWeight, requestFont } from './fonts';
 
 /**
- * One text renderer for the live preview, the on-screen drag box and the export, so text lands on the
- * same spot everywhere. Sizes are proportional to the frame height; positions are stored normalised
- * (0..1) per clip, so they survive any output size.
+ * One text renderer for the live preview, the on-screen spot boxes and the export, so a spot lands on
+ * the same pixels everywhere. Sizes are % of the frame height and positions are normalised (0..1), so
+ * they survive any output size.
  */
-const FONT = '"Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
-export const MIN_SCALE = 0.3;
-export const MAX_SCALE = 4;
+export const LINE_HEIGHT = 1.18;
+export const AUTO_WRAP = 0.84; // auto-width spots wrap at 84 % of the frame width
 
 export interface TextLayout {
-  /** Unscaled size in frame pixels; drawing is centred on (0, 0). */
+  /** Box size in frame px (text + padding); drawing is centred on (0, 0). */
   w: number;
   h: number;
+  contentW: number;
+  pad: number;
+  /** Font size in frame px. */
+  px: number;
+  font: string;
+  style: TextStyle;
   draw(ctx: CanvasRenderingContext2D): void;
 }
-
-export interface TextPlacement { x: number; y: number; scale: number; rotation: number }
+export interface TextPlacement { x: number; y: number; rotation: number }
 
 function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
   const out: string[] = [];
   for (const para of text.split('\n')) {
     let line = '';
-    for (const word of para.split(/\s+/).filter(Boolean)) {
+    for (const word of para.split(/ +/)) {
       const test = line ? `${line} ${word}` : word;
       if (line && ctx.measureText(test).width > maxWidth) { out.push(line); line = word; } else line = test;
     }
@@ -31,146 +37,120 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): st
   return out;
 }
 
+/**
+ * Layouts are cached by everything that affects them (not position or angle), so dragging or rotating a
+ * spot re-measures nothing: each frame is just a translate/rotate and the cached glyph drawing.
+ */
+const layoutCache = new Map<string, TextLayout>();
 export function layoutText(ctx: CanvasRenderingContext2D, W: number, H: number, text: TextData): TextLayout {
-  const u = H / 100;
-  const content = text.content;
-  if (text.preset === 'title') {
-    const size = 9 * u;
-    const font = `800 ${size}px ${FONT}`;
-    ctx.font = font;
-    const lines = wrap(ctx, content, W * 0.84);
-    const lh = size * 1.12;
-    const w = Math.max(1, ...lines.map((l) => ctx.measureText(l).width));
-    const h = lines.length * lh;
-    return {
-      w, h,
-      draw(c) {
-        c.font = font;
-        c.textAlign = 'center';
-        c.textBaseline = 'middle';
-        c.shadowColor = 'rgba(0,0,0,0.55)';
-        c.shadowBlur = 2.4 * u;
-        c.shadowOffsetY = 0.4 * u;
-        c.fillStyle = '#ffffff';
-        lines.forEach((l, i) => c.fillText(l, 0, -h / 2 + lh * (i + 0.5)));
-      },
-    };
+  const style = styleOf(text);
+  const key = `${W}x${H}|${text.content}|${JSON.stringify(style)}`;
+  const hit = layoutCache.get(key);
+  if (hit && requestFont(style.font, style.weight)) return hit;
+  const l = buildLayout(ctx, W, H, text, style);
+  if (requestFont(style.font, style.weight)) { // don't cache fallback-font metrics
+    if (layoutCache.size > 200) layoutCache.delete(layoutCache.keys().next().value!);
+    layoutCache.set(key, l);
   }
-  if (text.preset === 'lowerThird') {
-    const [name = '', ...rest] = content.split('\n');
-    const sub = rest.join(' ');
-    const nameSize = 5.2 * u;
-    const subSize = 3.3 * u;
-    const nameFont = `700 ${nameSize}px ${FONT}`;
-    const subFont = `500 ${subSize}px ${FONT}`;
-    ctx.font = nameFont;
-    const nameW = ctx.measureText(name).width;
-    ctx.font = subFont;
-    const subW = sub ? ctx.measureText(sub).width : 0;
-    const padX = 2.4 * u;
-    const padY = 1.6 * u;
-    const bar = 0.7 * u;
-    const boxW = Math.min(W * 0.8, Math.max(nameW, subW) + padX * 2);
-    const boxH = padY * 2 + nameSize + (sub ? subSize * 1.35 : 0);
-    const w = boxW + bar;
-    return {
-      w, h: boxH,
-      draw(c) {
-        const x = -w / 2 + bar;
-        const y = -boxH / 2;
-        c.fillStyle = 'rgba(12,13,16,0.78)';
-        c.fillRect(x, y, boxW, boxH);
-        c.fillStyle = '#f0b429';
-        c.fillRect(x - bar, y, bar, boxH);
-        c.textAlign = 'left';
-        c.textBaseline = 'alphabetic';
-        c.fillStyle = '#ffffff';
-        c.font = nameFont;
-        c.fillText(name, x + padX, y + padY + nameSize * 0.82, boxW - padX * 2);
-        if (sub) {
-          c.fillStyle = 'rgba(255,255,255,0.78)';
-          c.font = subFont;
-          c.fillText(sub, x + padX, y + padY + nameSize + subSize * 1.15, boxW - padX * 2);
-        }
-      },
-    };
-  }
-  // caption
-  const size = 4.4 * u;
-  const font = `600 ${size}px ${FONT}`;
+  return l;
+}
+
+function buildLayout(ctx: CanvasRenderingContext2D, W: number, H: number, text: TextData, style: TextStyle): TextLayout {
+  const px = (style.size * H) / 100;
+  const weight = fontWeight(style.font, style.weight);
+  requestFont(style.font, weight);
+  const font = `${weight} ${px}px ${fontCss(style.font)}`;
   ctx.font = font;
-  const lines = wrap(ctx, content, W * 0.78);
+  const wrapW = style.width != null ? style.width * W : AUTO_WRAP * W;
+  const lines = wrap(ctx, text.content, wrapW);
   const widths = lines.map((l) => ctx.measureText(l).width);
-  const lh = size * 1.3;
-  const padX = 1.6 * u;
-  const padY = 0.9 * u;
-  const w = Math.max(1, ...widths) + padX * 2;
-  const h = (lines.length - 1) * lh + size + padY * 2;
+  const contentW = style.width != null ? wrapW : Math.max(px * 0.6, ...widths);
+  const lh = px * LINE_HEIGHT;
+  const contentH = lines.length * lh;
+  const pad = style.box ? style.box.pad * px : 0;
+  const w = contentW + pad * 2;
+  const h = contentH + pad * 2;
   return {
-    w, h,
+    w, h, contentW, pad, px, font, style,
     draw(c) {
+      if (style.box && style.box.opacity > 0) {
+        c.save();
+        c.globalAlpha *= style.box.opacity;
+        c.fillStyle = style.box.color;
+        c.beginPath();
+        c.roundRect(-w / 2, -h / 2, w, h, Math.min(style.box.radius * px, h / 2, w / 2));
+        c.fill();
+        c.restore();
+      }
       c.font = font;
-      c.textAlign = 'center';
+      c.textAlign = style.align;
       c.textBaseline = 'middle';
+      const x = style.align === 'left' ? -contentW / 2 : style.align === 'right' ? contentW / 2 : 0;
+      const shadow = () => {
+        c.shadowColor = 'rgba(0,0,0,0.6)';
+        c.shadowBlur = 0.28 * px;
+        c.shadowOffsetY = 0.05 * px;
+      };
+      const noShadow = () => { c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0; };
       lines.forEach((l, i) => {
-        const cy = -h / 2 + padY + size / 2 + i * lh;
-        c.fillStyle = 'rgba(0,0,0,0.62)';
-        c.fillRect(-widths[i] / 2 - padX, cy - size / 2 - padY, widths[i] + padX * 2, size + padY * 2);
-        c.fillStyle = '#ffffff';
-        c.fillText(l, 0, cy + size * 0.04);
+        const y = -contentH / 2 + lh * (i + 0.5);
+        if (style.outline && style.outline.width > 0) {
+          if (style.shadow) shadow();
+          c.lineJoin = 'round';
+          c.lineWidth = style.outline.width * px * 2; // half of the stroke sits under the fill
+          c.strokeStyle = style.outline.color;
+          c.strokeText(l, x, y);
+          noShadow();
+        } else if (style.shadow) shadow();
+        c.fillStyle = style.color;
+        c.fillText(l, x, y);
+        noShadow();
       });
     },
   };
 }
 
-/** Where a preset sits before anyone moves it. */
-function defaultSpot(W: number, H: number, preset: TextData['preset'], l: TextLayout) {
+/** Where a starting style sits before anyone moves it. */
+export function defaultSpot(W: number, H: number, preset: TextData['preset'], l: TextLayout) {
   if (preset === 'lowerThird') return { x: (0.06 * W + l.w / 2) / W, y: (0.86 * H - l.h / 2) / H };
-  if (preset === 'caption') return { x: 0.5, y: (0.94 * H - l.h / 2) / H };
+  if (preset === 'caption') return { x: 0.5, y: (0.92 * H - l.h / 2) / H };
   return { x: 0.5, y: 0.5 };
 }
 
-/** Half-extents (frame px) of the rotated, scaled box. */
-export function halfExtents(l: TextLayout, scale: number, rotation: number) {
-  const r = (rotation * Math.PI) / 180;
-  const c = Math.abs(Math.cos(r));
-  const s = Math.abs(Math.sin(r));
-  return { ex: ((c * l.w + s * l.h) / 2) * scale, ey: ((s * l.w + c * l.h) / 2) * scale };
-}
-
-/** Keeps the whole (rotated) text inside the frame; centres it if it's bigger than the frame. */
-export function clampPlacement(p: TextPlacement, l: TextLayout, W: number, H: number): TextPlacement {
-  const { ex, ey } = halfExtents(l, p.scale, p.rotation);
-  const fx = ex / W;
-  const fy = ey / H;
-  const x = fx >= 0.5 ? 0.5 : Math.min(1 - fx, Math.max(fx, p.x));
-  const y = fy >= 0.5 ? 0.5 : Math.min(1 - fy, Math.max(fy, p.y));
-  return { ...p, x, y };
-}
-
+/** Free placement: only the centre is kept inside the frame, so a spot can't get lost. */
 export function placementOf(text: TextData, l: TextLayout, W: number, H: number): TextPlacement {
   const d = defaultSpot(W, H, text.preset, l);
-  return clampPlacement({ x: text.x ?? d.x, y: text.y ?? d.y, scale: text.scale ?? 1, rotation: text.rotation ?? 0 }, l, W, H);
+  const c = (v: number) => Math.min(1, Math.max(0, v));
+  return { x: c(text.x ?? d.x), y: c(text.y ?? d.y), rotation: text.rotation ?? 0 };
 }
 
 export function drawTextLayout(ctx: CanvasRenderingContext2D, W: number, H: number, l: TextLayout, p: TextPlacement) {
   ctx.save();
   ctx.translate(p.x * W, p.y * H);
   if (p.rotation) ctx.rotate((p.rotation * Math.PI) / 180);
-  if (p.scale !== 1) ctx.scale(p.scale, p.scale);
   l.draw(ctx);
   ctx.restore();
 }
 
-/** Draws the text clips active at time t. `override` swaps in live (uncommitted) data for one clip during a drag. */
-export function drawTextClips(ctx: CanvasRenderingContext2D, width: number, height: number, clips: Clip[], t: number,
-  override?: { id: string; text: TextData } | null) {
+/** Bottom layer first, so higher text tracks draw on top. */
+export function layerOrder(clips: Clip[]) {
+  return [...clips].sort((a, b) => (a.lane ?? 0) - (b.lane ?? 0) || a.timelineStart - b.timelineStart);
+}
+
+export interface TextOverrides {
+  /** Live (uncommitted) text for clips being dragged or typed into. */
+  live?: Map<string, TextData> | null;
+}
+
+/** Draws the text clips active at time t. */
+export function drawTextClips(ctx: CanvasRenderingContext2D, width: number, height: number, clips: Clip[], t: number, o: TextOverrides = {}) {
   if (!Number.isFinite(t)) return;
-  for (const c of clips) {
+  for (const c of layerOrder(clips)) {
     if (!c.text || t < c.timelineStart || t >= clipEnd(c)) continue;
     const alpha = fadeAt(c, t);
     if (alpha <= 0) continue;
-    const text = override && override.id === c.id ? override.text : c.text;
+    const text = o.live?.get(c.id) ?? c.text;
+    if (!text.content.trim()) continue;
     const l = layoutText(ctx, width, height, text);
     ctx.save();
     ctx.globalAlpha = alpha;
@@ -178,3 +158,6 @@ export function drawTextClips(ctx: CanvasRenderingContext2D, width: number, heig
     ctx.restore();
   }
 }
+
+let measureCtx: CanvasRenderingContext2D | null = null;
+export const measureContext = () => (measureCtx ??= document.createElement('canvas').getContext('2d')!);

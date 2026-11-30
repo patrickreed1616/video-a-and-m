@@ -7,6 +7,7 @@ import { AdjustmentsPanel } from './AdjustmentsPanel';
 import { duckingPreview } from '../media/ducking';
 import type { TextPreset } from '../model/types';
 import { Icon } from './Icon';
+import { requestTextEdit } from '../media/textActions';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt(): Promise<void>;
@@ -82,13 +83,13 @@ export function Toolbar({ onImport, onExport }: { onImport: () => void; onExport
         {showLighting && <AdjustmentsPanel onClose={() => setShowLighting(false)} />}
       </div>
       <div class="tb-group popover-anchor">
-        <button class={`tb ${showText ? 'on' : ''}`} aria-pressed={showText} aria-haspopup="menu" onClick={() => setShowText(!showText)} title="Add a title, name bar or caption at the playhead">
+        <button class={`tb ${showText ? 'on' : ''}`} aria-pressed={showText} aria-haspopup="menu" onClick={() => setShowText(!showText)} title="Add a text spot at the playhead (or double-click the picture where you want it)">
           <Icon name="text" /><span>Text</span>
         </button>
         {showText && (
           <div class="popover menu" role="menu">
-            {([['title', 'Big title', 'Centered, large'], ['lowerThird', 'Name bar', 'Lower third: name + role'], ['caption', 'Caption', 'Bottom, boxed']] as [TextPreset, string, string][]).map(([id, label, hint]) => (
-              <button key={id} role="menuitem" class="menu-item" data-preset={id} onClick={() => { store.addText(id); setShowText(false); }}>
+            {([['plain', 'Text', 'Plain box, style it your way'], ['title', 'Title', 'Big and bold, centred'], ['caption', 'Caption', 'Bottom, on a dark box']] as [TextPreset, string, string][]).map(([id, label, hint]) => (
+              <button key={id} role="menuitem" class="menu-item" data-preset={id} onClick={() => { const c = store.addText(id); setShowText(false); requestTextEdit(c.id); }}>
                 <span class={`preset-swatch ${id}`} /><span><strong>{label}</strong><span class="muted small">{hint}</span></span>
               </button>
             ))}
