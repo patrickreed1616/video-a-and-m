@@ -1,10 +1,47 @@
 /** All times are in seconds. */
 export type ClipKind = 'video' | 'audio' | 'text';
 
-export type TextPreset = 'title' | 'lowerThird' | 'caption';
+/** Starting styles. 'lowerThird' is legacy (projects made before the style bar); it still renders. */
+export type TextPreset = 'plain' | 'title' | 'caption' | 'lowerThird';
+export type FontId = 'sans' | 'serif' | 'mono' | 'montserrat' | 'playfair' | 'bebas';
+export type TextAlign = 'left' | 'center' | 'right';
+export interface TextBox {
+  color: string;
+  /** 0..1 */
+  opacity: number;
+  /** Padding and corner radius as a fraction of the font size. */
+  pad: number;
+  radius: number;
+}
+export interface TextOutline {
+  color: string;
+  /** Stroke width as a fraction of the font size. */
+  width: number;
+}
 export interface TextData {
   content: string;
   preset: TextPreset;
+  /** Centre of the text box in the frame, 0..1 of width/height. Unset = the preset's default spot. */
+  x?: number;
+  y?: number;
+  /** Degrees, clockwise. */
+  rotation?: number;
+  /** Legacy size multiplier from the first drag/resize build; folded into size/width when read. */
+  scale?: number;
+  // Style. Anything unset falls back to the preset's value (see textStyle.ts).
+  font?: FontId;
+  /** Font size in % of the frame height. */
+  size?: number;
+  weight?: number;
+  color?: string;
+  align?: TextAlign;
+  /** Wrap width as a fraction of the frame width; unset = fit the text (up to 84 %). */
+  width?: number;
+  /** Background box; null = none. */
+  box?: TextBox | null;
+  /** Outline; null = none. */
+  outline?: TextOutline | null;
+  shadow?: boolean;
 }
 
 export interface Clip {
@@ -30,6 +67,8 @@ export interface Clip {
   transitionIn?: number;
   /** Text clips only. */
   text?: TextData;
+  /** Text clips only: stacked text track (0 = bottom layer). Spots on higher tracks draw on top. */
+  lane?: number;
 }
 
 export interface Adjustments {

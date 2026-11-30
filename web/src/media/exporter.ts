@@ -18,6 +18,8 @@ import { SAMPLE_RATE, chunkAudio, mixProjectAudio } from './audioMix';
 import { GLFilterRenderer } from './glFilter';
 import { getMedia } from './registry';
 import { drawTextClips } from './textRender';
+import { preloadFonts } from './fonts';
+import { styleOf } from '../model/textStyle';
 
 /**
  * YouTube-oriented presets. Bitrates follow YouTube's recommended upload settings for SDR
@@ -145,6 +147,8 @@ export async function exportProject(opts: ExportOptions): Promise<Blob | null> {
   canvas.width = width;
   canvas.height = height;
   const renderer = new GLFilterRenderer(canvas, true);
+  // Bundled web fonts must be loaded before the first frame, or early frames would fall back to a system font.
+  await preloadFonts(project.textClips.filter((c) => c.text).map((c) => { const st = styleOf(c.text!); return { font: st.font, weight: st.weight }; }));
   // Final frame = filtered video (GL) + burned-in text clips (2D), composed on a second canvas.
   const frameCanvas = document.createElement('canvas');
   frameCanvas.width = width;

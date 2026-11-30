@@ -1,9 +1,10 @@
 import { store } from '../model/store';
-import { type Clip, clipEnd, fadeAt, projectDuration, videoAudioFades } from '../model/types';
+import { type Clip, type TextData, clipEnd, fadeAt, projectDuration, videoAudioFades } from '../model/types';
 import { duckingPreview } from './ducking';
 import { GLFilterRenderer } from './glFilter';
 import { getMedia } from './registry';
 import { drawTextClips } from './textRender';
+import { onFontLoaded } from './fonts';
 
 const DRIFT = 0.25; // seconds of allowed drift between timeline clock and a media element
 const PREVIEW_MAX_W = 1280;
@@ -23,6 +24,22 @@ export class PreviewEngine {
   private raf = 0;
   private clockStart = 0;
   private needsDraw = true;
+  /** Live text data for the clip being dragged on screen (not in the store until pointerup). */
+  private textDirty = false;
+  private liveText = new Map<string, TextData>();
+
+  /** Redraws the preview with uncommitted text for one spot (drag or inline typing); null ends it. */
+  setLiveText(id: string, text: TextData | null) {
+    if (text) this.liveText.set(id, text); else this.liveText.delete(id);
+    this.textDirty = true; // only the text layer changes: reuse the filtered video frame
+  }
+  /** Redraw just the text layer (e.g. a web font finished loading). */
+  redrawText() { this.textDirty = true; }
+  /** The preview's frame size in px (the project's output resolution). */
+  frameSize() {
+    const c = this.view?.canvas;
+    return c && c.width ? { W: c.width, H: c.height } : { W: 1920, H: 1080 };
+  }
 
   attach(canvas: HTMLCanvasElement) {
     const gl = document.createElement('canvas');
@@ -31,6 +48,7 @@ export class PreviewEngine {
     this.view = canvas.getContext('2d');
     canvas.width = 1280;
     canvas.height = 720;
+    onFontLoaded(() => { this.textDirty = true; });
     store.subscribe(() => {
       this.needsDraw = true;
       duckingPreview.update(store.get().project);
@@ -177,9 +195,13 @@ export class PreviewEngine {
         drew = true;
       });
       if (!drew) r.clear();
-      view.drawImage(r.canvas as HTMLCanvasElement, 0, 0);
-      drawTextClips(view, view.canvas.width, view.canvas.height, p.textClips, t);
       this.needsDraw = false;
+      this.textDirty = true;
+    }
+    if (this.textDirty) {
+      view.drawImage(r.canvas as HTMLCanvasElement, 0, 0);
+      drawTextClips(view, view.canvas.width, view.canvas.height, p.textClips, t, { live: this.liveText });
+      this.textDirty = false;
     }
 
     // ---- music

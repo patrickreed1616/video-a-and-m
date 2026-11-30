@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { preview } from '../media/previewEngine';
 import { store, useStore } from '../model/store';
-import { type TextPreset, projectDuration, timecode } from '../model/types';
+import { projectDuration, timecode } from '../model/types';
 import { Icon } from './Icon';
+import { TextOverlay } from './TextOverlay';
+import { editState, requestTextEdit } from '../media/textActions';
 
 export function PlayerView({ onImport }: { onImport: () => void }) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const empty = useStore((s) => s.project.videoClips.length === 0);
   const playing = useStore((s) => s.playing);
   const [flash, setFlash] = useState<'play' | 'pause' | null>(null);
@@ -20,19 +23,41 @@ export function PlayerView({ onImport }: { onImport: () => void }) {
     }
   }, []);
 
-  // Click the picture to play / pause, with a brief centre icon as feedback.
-  const onClick = () => {
+  // Click the picture to play / pause, with a brief centre icon as feedback. The toggle waits a moment
+  // so a double-click can instead drop a new text spot where you clicked.
+  const clickTimer = useRef(0);
+  const onClick = (e: MouseEvent) => {
+    if (empty || e.detail > 1) return;
+    if (editState.active || performance.now() - editState.endedAt < 400) return; // that click just finished typing
+    if (store.findClip(store.get().selectedClipId)?.kind === 'text') { store.select(null); return; } // click away = deselect
+    clearTimeout(clickTimer.current);
+    clickTimer.current = window.setTimeout(() => {
+      preview.toggle();
+      setFlash(store.get().playing ? 'play' : 'pause');
+      setTimeout(() => setFlash(null), 450);
+    }, 220);
+  };
+  const onDblClick = (e: MouseEvent) => {
     if (empty) return;
-    preview.toggle();
-    setFlash(store.get().playing ? 'play' : 'pause');
-    setTimeout(() => setFlash(null), 450);
+    clearTimeout(clickTimer.current);
+    const cv = canvas.current!;
+    const r = cv.getBoundingClientRect();
+    const a = cv.width / cv.height;
+    const w = Math.min(r.width, r.height * a);
+    const h = w / a;
+    const x = (e.clientX - r.left - (r.width - w) / 2) / w;
+    const y = (e.clientY - r.top - (r.height - h) / 2) / h;
+    if (x < 0 || x > 1 || y < 0 || y > 1) return;
+    if (store.get().playing) preview.pause();
+    const c = store.addText('plain', { x: Math.round(x * 10000) / 10000, y: Math.round(y * 10000) / 10000 });
+    requestTextEdit(c.id);
   };
 
   return (
     <section class="player" aria-label="Preview">
-      <div class={`player-stage ${empty ? '' : 'clickable'}`} onClick={onClick} title={empty ? undefined : playing ? 'Click to pause' : 'Click to play'}>
+      <div ref={stage} class={`player-stage ${empty ? '' : 'clickable'}`} onClick={onClick} onDblClick={onDblClick} title={empty ? undefined : playing ? 'Click to pause' : 'Click to play · double-click to add text here'}>
         <canvas ref={canvas} class="player-canvas" />
-        <TextInspector />
+        <TextOverlay stage={stage} canvas={canvas} />
         {flash && <div class="player-flash" key={flash}><Icon name={flash} size={28} /></div>}
         {empty && (
           <div class="empty" onClick={(e) => e.stopPropagation()}>
@@ -93,32 +118,5 @@ function ScrubBar() {
   );
 }
 
-const PRESETS: [TextPreset, string][] = [['title', 'Title'], ['lowerThird', 'Name bar'], ['caption', 'Caption']];
 
 /** Edits the selected text clip: its words and its style. */
-function TextInspector() {
-  const clip = useStore((s) => {
-    const c = s.selectedClipId ? s.project.textClips.find((x) => x.id === s.selectedClipId) : undefined;
-    return c ?? null;
-  });
-  const typing = useRef<string | null>(null);
-  if (!clip?.text) return null;
-  const text = clip.text;
-  return (
-    <div class="text-inspector" onClick={(e) => e.stopPropagation()} onPointerDown={(e) => e.stopPropagation()}>
-      <div class="ti-head">
-        <strong>Text</strong>
-        <div class="seg">
-          {PRESETS.map(([id, label]) => (
-            <button key={id} type="button" class={text.preset === id ? 'on' : ''} onClick={() => { store.checkpoint(); store.setText(clip.id, { preset: id }); }}>{label}</button>
-          ))}
-        </div>
-      </div>
-      <textarea rows={text.preset === 'lowerThird' ? 2 : 3} value={text.content} aria-label="Text"
-        placeholder={text.preset === 'lowerThird' ? 'Name\nRole or place' : 'Type your text'}
-        onFocus={() => { typing.current = clip.id; store.checkpoint(); }}
-        onInput={(e) => store.setText(clip.id, { content: (e.target as HTMLTextAreaElement).value })} />
-      <div class="muted small">{text.preset === 'lowerThird' ? 'Line 1 is the name, line 2 the role. ' : ''}Drag the clip on the Text track to move it; drag its edges to stretch it; corner dots set the fade.</div>
-    </div>
-  );
-}
