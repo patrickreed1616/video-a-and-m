@@ -20,7 +20,106 @@ Minimal and clean: simple and effective, not feature-bloated. All processing run
 - macOS 14 or later
 - Xcode 15 or later
 
-> **Status: scaffold, not yet compiled.** This was written on a Linux machine. Every file passes a
+## Web app (runs in the browser, installable)
+
+The `web/` folder has a second version of Video A&M that runs entirely in the browser. You can install it like an
+app from Chrome, Edge or Safari. It has the same features as the Mac app: preview, toolbar, a video track over an
+audio track, drag-and-drop import, split, trim, delete with undo, lighting sliders, the music sidebar, and MP4 export
+for YouTube. **Nothing is uploaded.** Files are read, edited and encoded on your own computer.
+
+**Run it locally**
+
+```bash
+cd web
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # required-files check → type-check → production build in web/dist → check the build
+npm run preview    # serve the built app (service worker and install work here too)
+```
+
+**Install it as an app**
+
+* Chrome / Edge: click **Install** in the app's toolbar, or the install icon in the address bar.
+* Safari on macOS 14+: **File → Add to Dock**.
+* Once installed it opens in its own window and the app shell works offline. On Chrome and Edge you can also open
+  `.mp4`, `.mov` and `.m4v` files with it from the OS.
+
+**How it's built**
+
+| Part | Choice | Why |
+|---|---|---|
+| App | Vite + TypeScript + Preact | Fast builds, strict types. Preact gives React-style components in ~4 kB |
+| Preview | `<video>`/`<audio>` elements + WebGL shader | Hardware decoding for smooth playback. One shader handles exposure, brightness, contrast and saturation in both preview and export |
+| Import / decode | [Mediabunny](https://mediabunny.dev) (`Input`, `CanvasSink`) | Reads MP4/MOV, and decodes exact frames with WebCodecs for export and thumbnails |
+| Export | WebCodecs `VideoEncoder` + Mediabunny MP4 muxer | H.264 High profile (`avc1.64xxxx`), exact bitrate, keyframe every 0.5 s, fast-start MP4 |
+| Audio | `OfflineAudioContext` mix → AAC-LC 48 kHz stereo 384 kbps | Uses native AAC when the browser has it, otherwise `@mediabunny/aac-encoder` (FFmpeg's AAC in WASM, loaded only when needed). No SharedArrayBuffer and no COOP/COEP headers needed |
+| Saving | `showSaveFilePicker` (Chrome/Edge) streams straight to disk; other browsers get a download | Big exports never sit in memory when the File System Access API is there |
+| Offline / install | `vite-plugin-pwa` (Workbox) + web manifest + icons in `web/public/icons` (made by `npm run icons`) | Installable app shell that works offline |
+
+Export presets match the Mac app: 720p30 5 Mbps, **1080p30 10 Mbps (default)**, 1080p60 12 Mbps, 4K30 40 Mbps.
+Portrait projects swap width and height.
+
+**Music in the web app:** the sidebar is a browsable grid of **103 real tracks**: 48 by Kevin MacLeod (incompetech.com,
+CC BY 4.0) and 55 from ccMixter (CC BY 3.0), 19 of them with stems. You filter it with **Genre** chips (Lo-fi/Chill hop,
+Acoustic/Folk, Hip-hop beats, Rock/Indie), **Mood** chips (Upbeat, Calm, Epic, Dark) and **Energy** chips (Low, Medium,
+High). Each card has a preview button and a + button, and you can drag a card onto the audio track.
+
+**Credits** shows the attribution for the tracks in the current project, or for the whole library, and lets you copy
+it or download it as .txt. It's generated from `web/src/music/catalog.json`, which holds only metadata. Each entry has
+the title, artist, source page, license and license URL, genre, mood, energy, duration, BPM, stems link, and the date
+and method of license verification. The full review list is in the separate track-list document.
+
+The audio is **hosted outside the bundle**, on GitHub Pages from the public repo
+[patrickreed1616/video-a-and-m-music](https://github.com/patrickreed1616/video-a-and-m-music). That's free, and it sends
+`Access-Control-Allow-Origin: *`.
+
+* **Files:** `https://patrickreed1616.github.io/video-a-and-m-music/audio/<file>`, as 128 kbps MP3s. There are
+  251 files: 103 full mixes and 148 stems. The repo's `CREDITS.md` lists every track's license.
+* **Base URL:** it's set in `hosting.baseUrl` in the catalog. You can override it with `VITE_MUSIC_BASE_URL` at
+  build time.
+* **Without a base URL,** the library still browses and credits tracks, but adding them to the timeline is off.
+
+**My audio** still lets you add your own files, which stay in IndexedDB on the device. `MusicSource` remains the
+interface for further sources; `FreesoundSource` is still a stub. `npm run build` checks that every catalog entry has
+the fields its credits need and a CC BY 3.0/4.0 license.
+
+**Browser support**
+
+| Browser | Editing & preview | Export |
+|---|---|---|
+| Chrome / Edge (desktop, current) | ✅ | ✅ H.264 High + AAC. Saves straight to disk |
+| Safari 26+ (macOS) | ✅ | Should work (WebCodecs H.264). AAC uses the WASM encoder if needed. Downloads instead of the save dialog. **Not tested yet** |
+| Safari 16.4–18 | ✅ | Likely: WebCodecs video is there and AAC goes through the WASM encoder. **Not tested yet** |
+| Firefox (desktop, current) | ✅ | Works only if Firefox's WebCodecs can encode H.264 on that OS (AAC goes through WASM). Otherwise the export dialog says it can't. **Not tested yet** |
+
+The export dialog checks what the browser supports and explains anything missing. If High profile isn't available,
+it falls back to another H.264 profile. Exports take memory for long or 4K projects, because audio is mixed in one
+pass and browsers without the save dialog build the file in memory.
+
+**Editing features in the web app**
+
+| Feature | How |
+|---|---|
+| Ripple delete | **Delete** removes the selected clip and leaves the gap on the audio and text tracks. **Shift+Delete** (or Shift-click Delete, or the ripple button) closes the gap by pulling the later clips on that track left. The video track is magnetic, so it always closes up |
+| Titles | **Text** in the toolbar adds a clip at the playhead on the Text track above the video. Presets: big centered title, lower-third name bar (line 1 is the name, line 2 the role), and bottom caption. Edit the words and switch the style in the panel over the preview. Drag the clip to move it and drag its edges to stretch it. Text is drawn by one renderer (`media/textRender.ts`) for both preview and export, so it's burned into the MP4 |
+| Fades | Hover a clip and drag the white corner dots. Video fades to and from black, audio to and from silence, text to and from transparent |
+| Cross-dissolve | Drag the diamond at a join between two video clips to the right. The clips overlap by that length (up to half the shorter clip) and the picture and sound cross-fade. Double-click the diamond to go back to a hard cut |
+| Duck music under voice | One switch in the toolbar. The video clips' own audio is analysed on the device: speech-band (250 Hz–3.4 kHz) loudness against an adaptive noise floor, with blips under 0.15 s ignored and pauses under 0.45 s bridged. The music then dips about 11 dB with smooth ramps: a 0.25 s look-ahead attack and a 0.7 s release. The same curve drives the preview and the export mix |
+
+**Web app: still to build:** save/open projects, reordering video clips by dragging, a clip volume slider and
+waveforms, per-clip lighting, dragging text to a custom position in the frame, the Freesound source, an ffmpeg.wasm
+fallback for browsers without H.264 encoding, and testing on Safari and Firefox.
+
+**Later** (agreed, not started)
+
+* **Auto captions:** speech-to-text that creates caption clips on the Text track automatically. The caption preset
+  and text track are already in place for it.
+
+---
+
+## Mac app (SwiftUI)
+
+> **Status (Mac app): scaffold, not yet compiled.** This was written on a Linux machine. Every file passes a
 > Swift syntax parse and the model layer type-checks, but the AVFoundation/SwiftUI code has **never
 > been built or run on a Mac**. Expect a few compiler fixes on the first build.
 

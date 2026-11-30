@@ -1,0 +1,3170 @@
+{
+ "version": 1,
+ "generated": "2026-11-30",
+ "note": "Real tracks only. Every entry was checked on its source page on the date in \"verified\". Allowed licenses: CC BY 3.0 / CC BY 4.0 (attribution required; credits are generated from this file). The audio is not in the app bundle: it is served from GitHub Pages at <hosting.baseUrl>/<file> (override with VITE_MUSIC_BASE_URL); stems at <baseUrl>/<stems[i].file>.",
+ "hosting": {
+  "status": "hosted",
+  "baseUrl": "https://patrickreed1616.github.io/video-a-and-m-music/audio",
+  "repo": "https://github.com/patrickreed1616/video-a-and-m-music",
+  "encoding": "MP3 128 kbps 44.1 kHz (re-encoded from the source files; CC BY permits this with attribution)"
+ },
+ "genres": [
+  {
+   "id": "lofi",
+   "label": "Lo-fi / Chill hop"
+  },
+  {
+   "id": "acoustic",
+   "label": "Acoustic / Folk"
+  },
+  {
+   "id": "hiphop",
+   "label": "Hip-hop beats"
+  },
+  {
+   "id": "rock",
+   "label": "Rock / Indie"
+  }
+ ],
+ "moods": [
+  {
+   "id": "upbeat",
+   "label": "Upbeat / Happy"
+  },
+  {
+   "id": "calm",
+   "label": "Calm / Relaxed"
+  },
+  {
+   "id": "epic",
+   "label": "Epic / Dramatic"
+  },
+  {
+   "id": "dark",
+   "label": "Dark / Tense"
+  }
+ ],
+ "energies": [
+  {
+   "id": "low",
+   "label": "Low"
+  },
+  {
+   "id": "medium",
+   "label": "Medium"
+  },
+  {
+   "id": "high",
+   "label": "High"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "km-galactic-rap",
+   "title": "Galactic Rap",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300009",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "hiphop",
+   "mood": "calm",
+   "energy": "medium",
+   "duration": 142,
+   "bpm": 120,
+   "file": "incompetech/galactic-rap.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Galactic%20Rap.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Galactic%20Rap.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Galactic Rap\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-chillin-hard",
+   "title": "Chillin Hard",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600028",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "hiphop",
+   "mood": "calm",
+   "energy": "low",
+   "duration": 234,
+   "bpm": 80,
+   "file": "incompetech/chillin-hard.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Chillin%20Hard.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Chillin%20Hard.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Chillin Hard\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-lewis-and-dekalb",
+   "title": "Lewis and Dekalb",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600027",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "hiphop",
+   "mood": "dark",
+   "energy": "medium",
+   "duration": 197,
+   "bpm": 72,
+   "file": "incompetech/lewis-and-dekalb.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lewis%20and%20Dekalb.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lewis%20and%20Dekalb.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Lewis and Dekalb\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-vicious",
+   "title": "Vicious",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600026",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "hiphop",
+   "mood": "upbeat",
+   "energy": "medium",
+   "duration": 225,
+   "bpm": 80,
+   "file": "incompetech/vicious.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Vicious.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Vicious.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Vicious\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-basic-implosion",
+   "title": "Basic Implosion",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600032",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "hiphop",
+   "mood": "dark",
+   "energy": "high",
+   "duration": 190,
+   "bpm": 95,
+   "file": "incompetech/basic-implosion.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Basic%20Implosion.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Basic%20Implosion.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Basic Implosion\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-slow-jam",
+   "title": "Slow Jam",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600015",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "hiphop",
+   "mood": "calm",
+   "energy": "low",
+   "duration": 266,
+   "bpm": 75,
+   "file": "incompetech/slow-jam.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Slow%20Jam.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Slow%20Jam.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Slow Jam\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-urban-gauntlet",
+   "title": "Urban Gauntlet",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500009",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "hiphop",
+   "mood": "epic",
+   "energy": "high",
+   "duration": 209,
+   "bpm": 116,
+   "file": "incompetech/urban-gauntlet.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Urban%20Gauntlet.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Urban%20Gauntlet.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Urban Gauntlet\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-crunk-knight",
+   "title": "Crunk Knight",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400044",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "hiphop",
+   "mood": "upbeat",
+   "energy": "high",
+   "duration": 232,
+   "bpm": 104,
+   "file": "incompetech/crunk-knight.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Crunk%20Knight.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Crunk%20Knight.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Crunk Knight\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-chill-wave",
+   "title": "Chill Wave",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600048",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "lofi",
+   "mood": "calm",
+   "energy": "low",
+   "duration": 240,
+   "bpm": 100,
+   "file": "incompetech/chill-wave.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Chill%20Wave.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Chill%20Wave.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Chill Wave\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-mirage",
+   "title": "Mirage",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100877",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "lofi",
+   "mood": "calm",
+   "energy": "low",
+   "duration": 240,
+   "bpm": null,
+   "file": "incompetech/mirage.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Mirage.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Mirage.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Mirage\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-chill",
+   "title": "Chill",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100375",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "lofi",
+   "mood": "calm",
+   "energy": "medium",
+   "duration": 231,
+   "bpm": 120,
+   "file": "incompetech/chill.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Chill.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Chill.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Chill\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-airship-serenity",
+   "title": "Airship Serenity",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600046",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "lofi",
+   "mood": "calm",
+   "energy": "low",
+   "duration": 240,
+   "bpm": 74,
+   "file": "incompetech/airship-serenity.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Airship%20Serenity.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Airship%20Serenity.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Airship Serenity\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-hypnothis",
+   "title": "Hypnothis",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100634",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "lofi",
+   "mood": "calm",
+   "energy": "medium",
+   "duration": 283,
+   "bpm": 104,
+   "file": "incompetech/hypnothis.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hypnothis.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hypnothis.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Hypnothis\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-limit-70",
+   "title": "Limit 70",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900042",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "lofi",
+   "mood": "calm",
+   "energy": "medium",
+   "duration": 302,
+   "bpm": 103,
+   "file": "incompetech/limit-70.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Limit%2070.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Limit%2070.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Limit 70\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-soporific",
+   "title": "Soporific",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100582",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "lofi",
+   "mood": "dark",
+   "energy": "low",
+   "duration": 290,
+   "bpm": 84,
+   "file": "incompetech/soporific.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Soporific.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Soporific.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Soporific\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-dream-catcher",
+   "title": "Dream Catcher",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800019",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "lofi",
+   "mood": "calm",
+   "energy": "low",
+   "duration": 377,
+   "bpm": 70,
+   "file": "incompetech/dream-catcher.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Dream%20Catcher.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Dream%20Catcher.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Dream Catcher\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-on-the-ground",
+   "title": "On the Ground",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400030",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "lofi",
+   "mood": "dark",
+   "energy": "medium",
+   "duration": 159,
+   "bpm": 106,
+   "file": "incompetech/on-the-ground.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/On%20the%20Ground.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/On%20the%20Ground.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"On the Ground\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-digital-lemonade",
+   "title": "Digital Lemonade",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700010",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "lofi",
+   "mood": "upbeat",
+   "energy": "medium",
+   "duration": 180,
+   "bpm": 120,
+   "file": "incompetech/digital-lemonade.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Digital%20Lemonade.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Digital%20Lemonade.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Digital Lemonade\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-ice-flow",
+   "title": "Ice Flow",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200088",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "lofi",
+   "mood": "epic",
+   "energy": "medium",
+   "duration": 142,
+   "bpm": 70,
+   "file": "incompetech/ice-flow.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ice%20Flow.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ice%20Flow.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Ice Flow\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-still-pickin",
+   "title": "Still Pickin",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900033",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "acoustic",
+   "mood": "upbeat",
+   "energy": "medium",
+   "duration": 298,
+   "bpm": 100,
+   "file": "incompetech/still-pickin.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Still%20Pickin.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Still%20Pickin.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Still Pickin\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-hillbilly-swing",
+   "title": "Hillbilly Swing",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900032",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "acoustic",
+   "mood": "upbeat",
+   "energy": "high",
+   "duration": 167,
+   "bpm": 145,
+   "file": "incompetech/hillbilly-swing.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hillbilly%20Swing.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hillbilly%20Swing.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Hillbilly Swing\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-porch-swing-days-slower",
+   "title": "Porch Swing Days - slower",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100715",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "acoustic",
+   "mood": "upbeat",
+   "energy": "medium",
+   "duration": 216,
+   "bpm": 110,
+   "file": "incompetech/porch-swing-days-slower.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Porch%20Swing%20Days%20-%20slower.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Porch%20Swing%20Days%20-%20slower.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Porch Swing Days - slower\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-cattails",
+   "title": "Cattails",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100743",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "acoustic",
+   "mood": "calm",
+   "energy": "low",
+   "duration": 159,
+   "bpm": 77,
+   "file": "incompetech/cattails.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Cattails.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Cattails.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Cattails\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-when-the-wind-blows",
+   "title": "When The Wind Blows",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100717",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "acoustic",
+   "mood": "calm",
+   "energy": "low",
+   "duration": 266,
+   "bpm": 58,
+   "file": "incompetech/when-the-wind-blows.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/When%20The%20Wind%20Blows.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/When%20The%20Wind%20Blows.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"When The Wind Blows\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-folk-round",
+   "title": "Folk Round",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100357",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "acoustic",
+   "mood": "dark",
+   "energy": "medium",
+   "duration": 184,
+   "bpm": 98,
+   "file": "incompetech/folk-round.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Folk%20Round.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Folk%20Round.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Folk Round\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-long-road-ahead",
+   "title": "Long Road Ahead",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100588",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "acoustic",
+   "mood": "epic",
+   "energy": "low",
+   "duration": 146,
+   "bpm": 74,
+   "file": "incompetech/long-road-ahead.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Long%20Road%20Ahead.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Long%20Road%20Ahead.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Long Road Ahead\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-kings-of-tara",
+   "title": "Kings of Tara",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500071",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "acoustic",
+   "mood": "upbeat",
+   "energy": "medium",
+   "duration": 222,
+   "bpm": 94,
+   "file": "incompetech/kings-of-tara.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Kings%20of%20Tara.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Kings%20of%20Tara.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Kings of Tara\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-river-valley-breakdown",
+   "title": "River Valley Breakdown",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300032",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "acoustic",
+   "mood": "upbeat",
+   "energy": "high",
+   "duration": 366,
+   "bpm": 130,
+   "file": "incompetech/river-valley-breakdown.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/River%20Valley%20Breakdown.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/River%20Valley%20Breakdown.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"River Valley Breakdown\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-fireflies-and-stardust",
+   "title": "Fireflies and Stardust",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600061",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "acoustic",
+   "mood": "calm",
+   "energy": "medium",
+   "duration": 255,
+   "bpm": 170,
+   "file": "incompetech/fireflies-and-stardust.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Fireflies%20and%20Stardust.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Fireflies%20and%20Stardust.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Fireflies and Stardust\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-laid-back-guitars",
+   "title": "Laid Back Guitars",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100181",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "acoustic",
+   "mood": "calm",
+   "energy": "low",
+   "duration": 244,
+   "bpm": 85,
+   "file": "incompetech/laid-back-guitars.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Laid%20Back%20Guitars.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Laid%20Back%20Guitars.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Laid Back Guitars\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-southern-gothic",
+   "title": "Southern Gothic",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300004",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "acoustic",
+   "mood": "dark",
+   "energy": "medium",
+   "duration": 147,
+   "bpm": 126,
+   "file": "incompetech/southern-gothic.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Southern%20Gothic.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Southern%20Gothic.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Southern Gothic\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-skye-cuillin",
+   "title": "Skye Cuillin",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100346",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "acoustic",
+   "mood": "epic",
+   "energy": "low",
+   "duration": 193,
+   "bpm": 68,
+   "file": "incompetech/skye-cuillin.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Skye%20Cuillin.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Skye%20Cuillin.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Skye Cuillin\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-celtic-impulse",
+   "title": "Celtic Impulse",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100297",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "acoustic",
+   "mood": "dark",
+   "energy": "high",
+   "duration": 158,
+   "bpm": 144,
+   "file": "incompetech/celtic-impulse.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Celtic%20Impulse.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Celtic%20Impulse.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Celtic Impulse\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-happy-bee-surf",
+   "title": "Happy Bee - Surf",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300015",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "rock",
+   "mood": "upbeat",
+   "energy": "medium",
+   "duration": 309,
+   "bpm": 122,
+   "file": "incompetech/happy-bee-surf.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Happy%20Bee%20-%20Surf.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Happy%20Bee%20-%20Surf.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Happy Bee - Surf\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-feelin-good",
+   "title": "Feelin Good",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100475",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "rock",
+   "mood": "upbeat",
+   "energy": "high",
+   "duration": 225,
+   "bpm": 131,
+   "file": "incompetech/feelin-good.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Feelin%20Good.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Feelin%20Good.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Feelin Good\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-malt-shop-bop",
+   "title": "Malt Shop Bop",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100496",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "rock",
+   "mood": "upbeat",
+   "energy": "high",
+   "duration": 166,
+   "bpm": 148,
+   "file": "incompetech/malt-shop-bop.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Malt%20Shop%20Bop.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Malt%20Shop%20Bop.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Malt Shop Bop\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-motivator",
+   "title": "Motivator",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100803",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "rock",
+   "mood": "upbeat",
+   "energy": "high",
+   "duration": 238,
+   "bpm": 126,
+   "file": "incompetech/motivator.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Motivator.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Motivator.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Motivator\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-cold-funk",
+   "title": "Cold Funk",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100499",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "rock",
+   "mood": "calm",
+   "energy": "medium",
+   "duration": 288,
+   "bpm": 112,
+   "file": "incompetech/cold-funk.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Cold%20Funk.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Cold%20Funk.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Cold Funk\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-last-kiss-goodnight",
+   "title": "Last Kiss Goodnight",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100611",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "rock",
+   "mood": "calm",
+   "energy": "low",
+   "duration": 186,
+   "bpm": 60,
+   "file": "incompetech/last-kiss-goodnight.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Last%20Kiss%20Goodnight.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Last%20Kiss%20Goodnight.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Last Kiss Goodnight\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-i-feel-you",
+   "title": "I Feel You",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100841",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "rock",
+   "mood": "calm",
+   "energy": "medium",
+   "duration": 188,
+   "bpm": 120,
+   "file": "incompetech/i-feel-you.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/I%20Feel%20You.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/I%20Feel%20You.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"I Feel You\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-motherlode",
+   "title": "Motherlode",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500033",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "rock",
+   "mood": "epic",
+   "energy": "medium",
+   "duration": 237,
+   "bpm": 90,
+   "file": "incompetech/motherlode.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Motherlode.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Motherlode.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Motherlode\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-welcome-to-the-show",
+   "title": "Welcome to the Show",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100013",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "rock",
+   "mood": "epic",
+   "energy": "high",
+   "duration": 283,
+   "bpm": 124,
+   "file": "incompetech/welcome-to-the-show.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Welcome%20to%20the%20Show.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Welcome%20to%20the%20Show.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Welcome to the Show\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-summon-the-rawk",
+   "title": "Summon the Rawk",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200050",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "rock",
+   "mood": "epic",
+   "energy": "high",
+   "duration": 208,
+   "bpm": 209,
+   "file": "incompetech/summon-the-rawk.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Summon%20the%20Rawk.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Summon%20the%20Rawk.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Summon the Rawk\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-pulse",
+   "title": "Pulse",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100102",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "rock",
+   "mood": "dark",
+   "energy": "medium",
+   "duration": 176,
+   "bpm": 110,
+   "file": "incompetech/pulse.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Pulse%20Rock.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Pulse%20Rock.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Pulse\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-zap-beat",
+   "title": "Zap Beat",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100669",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "rock",
+   "mood": "dark",
+   "energy": "medium",
+   "duration": 118,
+   "bpm": 98,
+   "file": "incompetech/zap-beat.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Zap%20Beat.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Zap%20Beat.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Zap Beat\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-noise-attack",
+   "title": "Noise Attack",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100629",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "rock",
+   "mood": "dark",
+   "energy": "high",
+   "duration": 155,
+   "bpm": 65,
+   "file": "incompetech/noise-attack.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Noise%20Attack.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Noise%20Attack.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Noise Attack\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-take-the-lead",
+   "title": "Take the Lead",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100695",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "rock",
+   "mood": "dark",
+   "energy": "medium",
+   "duration": 225,
+   "bpm": 69,
+   "file": "incompetech/take-the-lead.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Take%20the%20Lead.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Take%20the%20Lead.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Take the Lead\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "km-riptide",
+   "title": "Riptide",
+   "artist": "Kevin MacLeod",
+   "source": "incompetech",
+   "sourceUrl": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100095",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "genre": "rock",
+   "mood": "epic",
+   "energy": "high",
+   "duration": 333,
+   "bpm": 128,
+   "file": "incompetech/riptide.mp3",
+   "originalAudioUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Riptide.mp3",
+   "previewUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Riptide.mp3",
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Riptide\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "Track page (incompetech.com index.html?isrc=…) states \"Licensed under Creative Commons: By Attribution 4.0 License\"; ISRC listed in incompetech pieces.json; audio URL responds."
+   }
+  },
+  {
+   "id": "cc-52765",
+   "title": "The Stars Look Different (Ziggy Stardust Mix)",
+   "artist": "spinningmerkaba",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/jlbrock44/52765",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "lofi",
+   "mood": "dark",
+   "energy": "low",
+   "duration": 210,
+   "bpm": 69,
+   "file": "ccmixter/jlbrock44-the-stars-look-different-ziggy-stardust-mix-52765.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/jlbrock44/jlbrock44_-_The_Stars_Look_Different_(Ziggy_Stardust_Mix).mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "featuring": "stefsax and Dimitri Artemenko",
+   "credit": "\"The Stars Look Different (Ziggy Stardust Mix)\" by spinningmerkaba (c) copyright 2016\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/jlbrock44/52765\nFt: stefsax and Dimitri Artemenko",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-45486",
+   "title": "Forgotten Land",
+   "artist": "Doxent Zsigmond",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/doxent/45486",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "lofi",
+   "mood": "epic",
+   "energy": "medium",
+   "duration": 364,
+   "bpm": 80,
+   "file": "ccmixter/doxent-forgotten-land-45486.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/doxent/doxent_-_Forgotten_Land.mp3",
+   "previewUrl": null,
+   "stemsUrl": "https://ccmixter.org/files/doxent/45486",
+   "stems": [
+    {
+     "name": "bowed guitar",
+     "file": "stems/cc-45486/000-bowed-guitar.mp3"
+    },
+    {
+     "name": "bowed",
+     "file": "stems/cc-45486/001-bowed.mp3"
+    },
+    {
+     "name": "celesta",
+     "file": "stems/cc-45486/002-celesta.mp3"
+    },
+    {
+     "name": "cello",
+     "file": "stems/cc-45486/003-cello.mp3"
+    },
+    {
+     "name": "elgtr-dry",
+     "file": "stems/cc-45486/004-elgtr-dry.mp3"
+    },
+    {
+     "name": "elgtt-dry5th",
+     "file": "stems/cc-45486/005-elgtt-dry5th.mp3"
+    },
+    {
+     "name": "fiddle",
+     "file": "stems/cc-45486/006-fiddle.mp3"
+    },
+    {
+     "name": "glimmer guit",
+     "file": "stems/cc-45486/007-glimmer-guit.mp3"
+    },
+    {
+     "name": "samorost",
+     "file": "stems/cc-45486/008-samorost.mp3"
+    },
+    {
+     "name": "strings",
+     "file": "stems/cc-45486/009-strings.mp3"
+    },
+    {
+     "name": "tubular bells",
+     "file": "stems/cc-45486/010-tubular-bells.mp3"
+    },
+    {
+     "name": "whistle",
+     "file": "stems/cc-45486/011-whistle.mp3"
+    },
+    {
+     "name": "whistle5th",
+     "file": "stems/cc-45486/012-whistle5th.mp3"
+    },
+    {
+     "name": "drone",
+     "file": "stems/cc-45486/013-drone.mp3"
+    },
+    {
+     "name": "piano",
+     "file": "stems/cc-45486/014-piano.mp3"
+    },
+    {
+     "name": "guitar1-fx",
+     "file": "stems/cc-45486/015-guitar1-fx.mp3"
+    },
+    {
+     "name": "guitar2-fx",
+     "file": "stems/cc-45486/016-guitar2-fx.mp3"
+    }
+   ],
+   "featuring": "Gurdonark, Joanne Gabriel",
+   "credit": "\"Forgotten Land\" by Doxent Zsigmond (c) copyright 2014\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/doxent/45486\nFt: Gurdonark, Joanne Gabriel",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-45072",
+   "title": "Saturdays Basement",
+   "artist": "cdk",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/cdk/45072",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "lofi",
+   "mood": "upbeat",
+   "energy": "high",
+   "duration": 210,
+   "bpm": 128,
+   "file": "ccmixter/cdk-saturdays-basement-45072.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/cdk/cdk_-_Saturdays_Basement_1.mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Saturdays Basement\" by cdk (c) copyright 2014\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/cdk/45072",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-17432",
+   "title": "Silence Await",
+   "artist": "cdk",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/cdk/17432",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "lofi",
+   "mood": "calm",
+   "energy": "medium",
+   "duration": 199,
+   "bpm": 140,
+   "file": "ccmixter/cdk-silence-await-17432.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/cdk/cdk_-_Silence_Await.mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "featuring": "oldDog",
+   "credit": "\"Silence Await\" by cdk (c) copyright 2008\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/cdk/17432\nFt: oldDog",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-56615",
+   "title": "The Stabbed Peach (Instrumental)",
+   "artist": "Aussens@iter",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/tobias_weber/56615",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "lofi",
+   "mood": "dark",
+   "energy": "medium",
+   "duration": 209,
+   "bpm": 110,
+   "file": "ccmixter/tobias-weber-the-stabbed-peach-instrumental-56615.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/tobias_weber/tobias_weber_-_The_Stabbed_Peach_(Instrumental).mp3",
+   "previewUrl": null,
+   "stemsUrl": "https://ccmixter.org/files/tobias_weber/56615",
+   "stems": [
+    {
+     "name": "Bass",
+     "file": "stems/cc-56615/017-bass.mp3"
+    },
+    {
+     "name": "FX1",
+     "file": "stems/cc-56615/018-fx1.mp3"
+    },
+    {
+     "name": "FX2",
+     "file": "stems/cc-56615/019-fx2.mp3"
+    },
+    {
+     "name": "FX3",
+     "file": "stems/cc-56615/020-fx3.mp3"
+    },
+    {
+     "name": "FX4",
+     "file": "stems/cc-56615/021-fx4.mp3"
+    },
+    {
+     "name": "FX5",
+     "file": "stems/cc-56615/022-fx5.mp3"
+    },
+    {
+     "name": "Guitar",
+     "file": "stems/cc-56615/023-guitar.mp3"
+    },
+    {
+     "name": "Pad",
+     "file": "stems/cc-56615/024-pad.mp3"
+    },
+    {
+     "name": "Strings",
+     "file": "stems/cc-56615/025-strings.mp3"
+    }
+   ],
+   "credit": "\"The Stabbed Peach (Instrumental)\" by Aussens@iter (c) copyright 2017\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/tobias_weber/56615",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-33867",
+   "title": "Quiet Rain",
+   "artist": "onlymeith",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/onlymeith/33867",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "lofi",
+   "mood": "epic",
+   "energy": "medium",
+   "duration": 158,
+   "bpm": 70,
+   "file": "ccmixter/onlymeith-quiet-rain-33867.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/onlymeith/onlymeith_-_Quiet_Rain.mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "featuring": "Gurdonark",
+   "credit": "\"Quiet Rain\" by onlymeith (c) copyright 2011\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/onlymeith/33867\nFt: Gurdonark",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-16295",
+   "title": "Maybe Someday Blues (instrumental)",
+   "artist": "oldDog",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/oldDog/16295",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "lofi",
+   "mood": "upbeat",
+   "energy": "high",
+   "duration": 198,
+   "bpm": 136,
+   "file": "ccmixter/olddog-maybe-someday-blues-instrumental-16295.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/oldDog/oldDog_-_Maybe_Someday_Blues_(instrumental).mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Maybe Someday Blues (instrumental)\" by oldDog (c) copyright 2008\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/oldDog/16295",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-33469",
+   "title": "H2O instrumental",
+   "artist": "airtone",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/airtone/33469",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "lofi",
+   "mood": "calm",
+   "energy": "low",
+   "duration": 372,
+   "bpm": 80,
+   "file": "ccmixter/airtone-h2o-instrumental-33469.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/airtone/airtone_-_H2O_instrumental.mp3",
+   "previewUrl": null,
+   "stemsUrl": "https://ccmixter.org/files/airtone/33469",
+   "stems": [
+    {
+     "name": "drums",
+     "file": "stems/cc-33469/026-drums.mp3"
+    },
+    {
+     "name": "collision1",
+     "file": "stems/cc-33469/027-collision1.mp3"
+    },
+    {
+     "name": "piano2",
+     "file": "stems/cc-33469/028-piano2.mp3"
+    },
+    {
+     "name": "tension3",
+     "file": "stems/cc-33469/029-tension3.mp3"
+    },
+    {
+     "name": "piano1",
+     "file": "stems/cc-33469/030-piano1.mp3"
+    },
+    {
+     "name": "guitar3",
+     "file": "stems/cc-33469/031-guitar3.mp3"
+    },
+    {
+     "name": "collision3",
+     "file": "stems/cc-33469/032-collision3.mp3"
+    },
+    {
+     "name": "guitar2",
+     "file": "stems/cc-33469/033-guitar2.mp3"
+    },
+    {
+     "name": "bass",
+     "file": "stems/cc-33469/034-bass.mp3"
+    },
+    {
+     "name": "tension2",
+     "file": "stems/cc-33469/035-tension2.mp3"
+    },
+    {
+     "name": "guitar1",
+     "file": "stems/cc-33469/036-guitar1.mp3"
+    },
+    {
+     "name": "tension1",
+     "file": "stems/cc-33469/037-tension1.mp3"
+    },
+    {
+     "name": "collision2",
+     "file": "stems/cc-33469/038-collision2.mp3"
+    }
+   ],
+   "credit": "\"H2O instrumental\" by airtone (c) copyright 2011\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/airtone/33469",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-56664",
+   "title": "Between Worlds (Instrumental)",
+   "artist": "Aussens@iter",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/tobias_weber/56664",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "lofi",
+   "mood": "epic",
+   "energy": "medium",
+   "duration": 148,
+   "bpm": 80,
+   "file": "ccmixter/tobias-weber-between-worlds-instrumental-56664.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/tobias_weber/tobias_weber_-_Between_Worlds_(Instrumental).mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "featuring": "(Smiling Cynic)",
+   "credit": "\"Between Worlds (Instrumental)\" by Aussens@iter (c) copyright 2017\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/tobias_weber/56664\nFt: (Smiling Cynic)",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-27187",
+   "title": "Purple Nurple",
+   "artist": "Alex",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/AlexBeroza/27187",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "lofi",
+   "mood": "calm",
+   "energy": "low",
+   "duration": 191,
+   "bpm": 68,
+   "file": "ccmixter/alexberoza-purple-nurple-27187.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/AlexBeroza/AlexBeroza_-_Purple_Nurple.mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "featuring": "go1dfish",
+   "credit": "\"Purple Nurple\" by Alex (c) copyright 2010\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/AlexBeroza/27187\nFt: go1dfish",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-24456",
+   "title": "Adagio teru",
+   "artist": "rocavaco",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/rocavaco/24456",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "lofi",
+   "mood": "epic",
+   "energy": "medium",
+   "duration": 241,
+   "bpm": 110,
+   "file": "ccmixter/rocavaco-adagio-teru-24456.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/rocavaco/rocavaco_-_Adagio_teru.mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "featuring": "teru",
+   "credit": "\"Adagio teru\" by rocavaco (c) copyright 2009\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/rocavaco/24456\nFt: teru",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-34419",
+   "title": "Reflections in the Rain",
+   "artist": "Mana Junkie",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/mana_junkie/34419",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "lofi",
+   "mood": "calm",
+   "energy": "low",
+   "duration": 233,
+   "bpm": 75,
+   "file": "ccmixter/mana-junkie-reflections-in-the-rain-34419.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/mana_junkie/mana_junkie_-_Reflections_in_the_Rain.mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "featuring": "Onlymeith, Gurdonark",
+   "credit": "\"Reflections in the Rain\" by Mana Junkie (c) copyright 2011\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/mana_junkie/34419\nFt: Onlymeith, Gurdonark",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-27007",
+   "title": "Hidden Blues",
+   "artist": "Pitx",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/Pitx/27007",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "lofi",
+   "mood": "calm",
+   "energy": "medium",
+   "duration": 144,
+   "bpm": 128,
+   "file": "ccmixter/pitx-hidden-blues-27007.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/Pitx/Pitx_-_Hidden_Blues.mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "featuring": "rocavaco",
+   "credit": "\"Hidden Blues\" by Pitx (c) copyright 2010\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/Pitx/27007\nFt: rocavaco",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-17322",
+   "title": "too quiet (piano)",
+   "artist": "oldDog",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/oldDog/17322",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "lofi",
+   "mood": "calm",
+   "energy": "low",
+   "duration": 189,
+   "bpm": 70,
+   "file": "ccmixter/olddog-too-quiet-piano-17322.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/oldDog/oldDog_-_too_quiet_(piano).mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"too quiet (piano)\" by oldDog (c) copyright 2008\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/oldDog/17322",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-60674",
+   "title": "reNovation",
+   "artist": "airtone",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/airtone/60674",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "lofi",
+   "mood": "calm",
+   "energy": "low",
+   "duration": 211,
+   "bpm": 82,
+   "file": "ccmixter/airtone-renovation-60674.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/airtone/airtone_-_reNovation_1.mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"reNovation\" by airtone (c) copyright 2019\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/airtone/60674",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-51883",
+   "title": "Mr. Wozzie",
+   "artist": "Robbero",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/Robbero/51883",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "hiphop",
+   "mood": "dark",
+   "energy": "medium",
+   "duration": 209,
+   "bpm": 95,
+   "file": "ccmixter/robbero-mr-wozzie-51883.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/Robbero/Robbero_-_Mr._Wozzie.mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Mr. Wozzie\" by Robbero (c) copyright 2015\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/Robbero/51883",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-49660",
+   "title": "Video Movie Game",
+   "artist": "geoffpeters",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/geoffpeters/49660",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "hiphop",
+   "mood": "epic",
+   "energy": "medium",
+   "duration": 170,
+   "bpm": 120,
+   "file": "ccmixter/geoffpeters-video-movie-game-49660.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/geoffpeters/geoffpeters_-_Video_Movie_Game.mp3",
+   "previewUrl": null,
+   "stemsUrl": "https://ccmixter.org/files/geoffpeters/49660",
+   "stems": [
+    {
+     "name": "Stems-Piano",
+     "file": "stems/cc-49660/039-stems-piano.mp3"
+    },
+    {
+     "name": "Stems-Beat",
+     "file": "stems/cc-49660/040-stems-beat.mp3"
+    },
+    {
+     "name": "Stems-Synth Riff",
+     "file": "stems/cc-49660/041-stems-synth-riff.mp3"
+    },
+    {
+     "name": "Stems-Strings",
+     "file": "stems/cc-49660/042-stems-strings.mp3"
+    },
+    {
+     "name": "Stems-Dist synth",
+     "file": "stems/cc-49660/043-stems-dist-synth.mp3"
+    }
+   ],
+   "credit": "\"Video Movie Game\" by geoffpeters (c) copyright 2015\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/geoffpeters/49660",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-43815",
+   "title": "Start To Grow (cdk Mix)",
+   "artist": "cdk",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/cdk/43815",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "hiphop",
+   "mood": "upbeat",
+   "energy": "medium",
+   "duration": 248,
+   "bpm": 160,
+   "file": "ccmixter/cdk-start-to-grow-cdk-mix-43815.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/cdk/cdk_-_Start_To_Grow_(cdk_Mix).mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "featuring": "Jeris",
+   "credit": "\"Start To Grow (cdk Mix)\" by cdk (c) copyright 2013\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/cdk/43815\nFt: Jeris",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-16626",
+   "title": "I dunno",
+   "artist": "grapes",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/grapes/16626",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "hiphop",
+   "mood": "calm",
+   "energy": "medium",
+   "duration": 165,
+   "bpm": 90,
+   "file": "ccmixter/grapes-i-dunno-16626.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/grapes/grapes_-_I_dunno.mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "featuring": "J Lang, Morusque",
+   "credit": "\"I dunno\" by grapes (c) copyright 2008\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/grapes/16626\nFt: J Lang, Morusque",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-40603",
+   "title": "Outer Planet",
+   "artist": "Robbero",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/Robbero/40603",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "hiphop",
+   "mood": "dark",
+   "energy": "low",
+   "duration": 352,
+   "bpm": 75,
+   "file": "ccmixter/robbero-outer-planet-40603.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/Robbero/Robbero_-_Outer_Planet.mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Outer Planet\" by Robbero (c) copyright 2012\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/Robbero/40603",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-43076",
+   "title": "Drive (Original RumbleStep Mix)",
+   "artist": "cdk",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/cdk/43076",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "hiphop",
+   "mood": "upbeat",
+   "energy": "medium",
+   "duration": 199,
+   "bpm": 165,
+   "file": "ccmixter/cdk-drive-original-rumblestep-mix-43076.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/cdk/cdk_-_Drive_(Original_RumbleStep_Mix)_1.mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "featuring": "Darryl J",
+   "credit": "\"Drive (Original RumbleStep Mix)\" by cdk (c) copyright 2013\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/cdk/43076\nFt: Darryl J",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-30189",
+   "title": "Awaken",
+   "artist": "gurdonark",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/gurdonark/30189",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "hiphop",
+   "mood": "calm",
+   "energy": "low",
+   "duration": 163,
+   "bpm": 50,
+   "file": "ccmixter/gurdonark-awaken-30189.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/gurdonark/gurdonark_-_Awaken.mp3",
+   "previewUrl": null,
+   "stemsUrl": "https://ccmixter.org/files/gurdonark/30189",
+   "stems": [
+    {
+     "name": "Awaken Stem 1 by gurdonark",
+     "file": "stems/cc-30189/044-awaken-stem-1-by-gurdonark.mp3"
+    },
+    {
+     "name": "Awaken Stem 2 by gurdonark",
+     "file": "stems/cc-30189/045-awaken-stem-2-by-gurdonark.mp3"
+    },
+    {
+     "name": "Awaken stem 3 by gurdonark",
+     "file": "stems/cc-30189/046-awaken-stem-3-by-gurdonark.mp3"
+    }
+   ],
+   "credit": "\"Awaken\" by gurdonark (c) copyright 2011\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/gurdonark/30189",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-32474",
+   "title": "STAKES IS HIGH / INSTRUMENTAL",
+   "artist": "Bocrew",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/BOCrew/32474",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "hiphop",
+   "mood": "upbeat",
+   "energy": "medium",
+   "duration": 280,
+   "bpm": 122,
+   "file": "ccmixter/bocrew-stakes-is-high-instrumental-32474.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/BOCrew/BOCrew_-_STAKES_IS_HIGH_INSTRUMENTAL.mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "featuring": "THE CORNER / THEDEEPR",
+   "credit": "\"STAKES IS HIGH / INSTRUMENTAL\" by Bocrew (c) copyright 2011\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/BOCrew/32474\nFt: THE CORNER / THEDEEPR",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-31685",
+   "title": "WHEN THE SKY TURNS BLUE",
+   "artist": "Bocrew",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/BOCrew/31685",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "hiphop",
+   "mood": "calm",
+   "energy": "medium",
+   "duration": 151,
+   "bpm": 95,
+   "file": "ccmixter/bocrew-when-the-sky-turns-blue-31685.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/BOCrew/BOCrew_-_WHEN_THE_SKY_TURNS_BLUE.mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "featuring": "THEDEEPR / THE CORNER",
+   "credit": "\"WHEN THE SKY TURNS BLUE\" by Bocrew (c) copyright 2011\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/BOCrew/31685\nFt: THEDEEPR / THE CORNER",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-68936",
+   "title": "Chemical Imbalance",
+   "artist": "coruscate",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/Coruscate/68936",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "hiphop",
+   "mood": "upbeat",
+   "energy": "medium",
+   "duration": 218,
+   "bpm": 74,
+   "file": "ccmixter/coruscate-chemical-imbalance-68936.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/Coruscate/Coruscate_-_Chemical_Imbalance_4.mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "featuring": "DJ El Sobrino",
+   "credit": "\"Chemical Imbalance\" by coruscate (c) copyright 2024\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/Coruscate/68936\nFt: DJ El Sobrino",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-66822",
+   "title": "bsides",
+   "artist": "airtone",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/airtone/66822",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "hiphop",
+   "mood": "calm",
+   "energy": "low",
+   "duration": 228,
+   "bpm": 80,
+   "file": "ccmixter/airtone-bsides-66822.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/airtone/airtone_-_bsides_5.mp3",
+   "previewUrl": null,
+   "stemsUrl": "https://ccmixter.org/files/airtone/66822",
+   "stems": [
+    {
+     "name": "synths",
+     "file": "stems/cc-66822/047-synths.mp3"
+    },
+    {
+     "name": "drones",
+     "file": "stems/cc-66822/048-drones.mp3"
+    },
+    {
+     "name": "sax",
+     "file": "stems/cc-66822/049-sax.mp3"
+    },
+    {
+     "name": "drums",
+     "file": "stems/cc-66822/050-drums.mp3"
+    }
+   ],
+   "credit": "\"bsides\" by airtone (c) copyright 2023\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/airtone/66822",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-69436",
+   "title": "This Beat V3 - Wah Wah",
+   "artist": "coruscate",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/Coruscate/69436",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "hiphop",
+   "mood": "upbeat",
+   "energy": "medium",
+   "duration": 156,
+   "bpm": 93,
+   "file": "ccmixter/coruscate-this-beat-v3-wah-wah-69436.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/Coruscate/Coruscate_-_This_Beat_V3_-_Wah_Wah.mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"This Beat V3 - Wah Wah\" by coruscate (c) copyright 2025\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/Coruscate/69436",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-16150",
+   "title": "LA TRIPLETA",
+   "artist": "virtualdjmax",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/virtualdjmax/16150",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "hiphop",
+   "mood": "calm",
+   "energy": "medium",
+   "duration": 200,
+   "bpm": 100,
+   "file": "ccmixter/virtualdjmax-la-tripleta-16150.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/virtualdjmax/virtualdjmax_-_LA_TRIPLETA.mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"LA TRIPLETA\" by virtualdjmax (c) copyright 2008\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/virtualdjmax/16150",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-29435",
+   "title": "gb sweet sweet new york",
+   "artist": "greyguy",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/greyguy/29435",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "hiphop",
+   "mood": "calm",
+   "energy": "low",
+   "duration": 78,
+   "bpm": 84,
+   "file": "ccmixter/greyguy-gb-sweet-sweet-new-york-29435.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/greyguy/greyguy_-_gb_sweet_sweet_new_york.mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"gb sweet sweet new york\" by greyguy (c) copyright 2010\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/greyguy/29435",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-23054",
+   "title": "These MCs (Instrumental)",
+   "artist": "DJ.E-State",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/E_State/23054",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "hiphop",
+   "mood": "calm",
+   "energy": "low",
+   "duration": 194,
+   "bpm": 87,
+   "file": "ccmixter/e-state-these-mcs-instrumental-23054.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/E_State/E_State_-_These_MCs_(Instrumental).mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"These MCs (Instrumental)\" by DJ.E-State (c) copyright 2009\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/E_State/23054",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-62938",
+   "title": "bloodonthesouthernstreets",
+   "artist": "Skye Jordan",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/SkyeJordan/62938",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "hiphop",
+   "mood": "calm",
+   "energy": "medium",
+   "duration": 245,
+   "bpm": 90,
+   "file": "ccmixter/skyejordan-bloodonthesouthernstreets-62938.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/SkyeJordan/SkyeJordan_-_bloodonthesouthernstreets_1.mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"bloodonthesouthernstreets\" by Skye Jordan (c) copyright 2021\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/SkyeJordan/62938",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-33288",
+   "title": "Ethereal",
+   "artist": "Zep Hurme",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/zep_hurme/33288",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "acoustic",
+   "mood": "dark",
+   "energy": "medium",
+   "duration": 76,
+   "bpm": 120,
+   "file": "ccmixter/zep-hurme-ethereal-33288.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Ethereal.mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Ethereal\" by Zep Hurme (c) copyright 2011\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/zep_hurme/33288",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-25202",
+   "title": "Dollheads",
+   "artist": "Ivan Chew",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/ramblinglibrarian/25202",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "acoustic",
+   "mood": "epic",
+   "energy": "medium",
+   "duration": 240,
+   "bpm": 59,
+   "file": "ccmixter/ramblinglibrarian-dollheads-25202.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/ramblinglibrarian/ramblinglibrarian_-_Dollheads.mp3",
+   "previewUrl": null,
+   "stemsUrl": "https://ccmixter.org/files/ramblinglibrarian/25202",
+   "stems": [
+    {
+     "name": "Drums, Bass, Rhythm Guita",
+     "file": "stems/cc-25202/051-drums-bass-rhythm-guita.mp3"
+    },
+    {
+     "name": "Lead Guitars",
+     "file": "stems/cc-25202/052-lead-guitars.mp3"
+    }
+   ],
+   "credit": "\"Dollheads\" by Ivan Chew (c) copyright 2010\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/ramblinglibrarian/25202",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-33580",
+   "title": "La Madeline Au Truffe (composed by Jeris)",
+   "artist": "basematic",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/basematic/33580",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "acoustic",
+   "mood": "upbeat",
+   "energy": "high",
+   "duration": 331,
+   "bpm": 191,
+   "file": "ccmixter/basematic-la-madeline-au-truffe-composed-by-jeris-33580.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/basematic/basematic_-_La_Madeline_Au_Truffe_(composed_by_Jeris).mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "featuring": "Jeris (VJ_Memes)",
+   "credit": "\"La Madeline Au Truffe (composed by Jeris)\" by basematic (c) copyright 2011\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/basematic/33580\nFt: Jeris (VJ_Memes)",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-33304",
+   "title": "The Broken",
+   "artist": "Admiral Bob",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/admiralbob77/33304",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "acoustic",
+   "mood": "calm",
+   "energy": "low",
+   "duration": 163,
+   "bpm": null,
+   "file": "ccmixter/admiralbob77-the-broken-33304.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/admiralbob77/admiralbob77_-_The_Broken.mp3",
+   "previewUrl": null,
+   "stemsUrl": "https://ccmixter.org/files/admiralbob77/33304",
+   "stems": [
+    {
+     "name": "chimes",
+     "file": "stems/cc-33304/053-chimes.mp3"
+    },
+    {
+     "name": "mando",
+     "file": "stems/cc-33304/054-mando.mp3"
+    },
+    {
+     "name": "Tele",
+     "file": "stems/cc-33304/055-tele.mp3"
+    },
+    {
+     "name": "Thundershakerwav",
+     "file": "stems/cc-33304/056-thundershakerwav.mp3"
+    }
+   ],
+   "featuring": "jeris",
+   "credit": "\"The Broken\" by Admiral Bob (c) copyright 2011\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/admiralbob77/33304\nFt: jeris",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-33582",
+   "title": "Lights",
+   "artist": "Donnie Drost",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/donniedrost/33582",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "acoustic",
+   "mood": "dark",
+   "energy": "low",
+   "duration": 138,
+   "bpm": 70,
+   "file": "ccmixter/donniedrost-lights-33582.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/donniedrost/donniedrost_-_Lights.mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "featuring": "Fireproof Babies",
+   "credit": "\"Lights\" by Donnie Drost (c) copyright 2011\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/donniedrost/33582\nFt: Fireproof Babies",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-33318",
+   "title": "Ethereal Space",
+   "artist": "Madam Snowflake",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/snowflake/33318",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "acoustic",
+   "mood": "epic",
+   "energy": "medium",
+   "duration": 77,
+   "bpm": 120,
+   "file": "ccmixter/snowflake-ethereal-space-33318.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/snowflake/snowflake_-_Ethereal_Space.mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "featuring": "Zep Hurme",
+   "credit": "\"Ethereal Space\" by Madam Snowflake (c) copyright 2011\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/snowflake/33318\nFt: Zep Hurme",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-41284",
+   "title": "I Have Often Told You Stories (guitar instrumental)",
+   "artist": "Ivan Chew",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/ramblinglibrarian/41284",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "acoustic",
+   "mood": "upbeat",
+   "energy": "medium",
+   "duration": 222,
+   "bpm": 120,
+   "file": "ccmixter/ramblinglibrarian-i-have-often-told-you-stories-guitar-instrumental-41284.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/ramblinglibrarian/ramblinglibrarian_-_I_Have_Often_Told_You_Stories_(guitar_instrumental).mp3",
+   "previewUrl": null,
+   "stemsUrl": "https://ccmixter.org/files/ramblinglibrarian/41284",
+   "stems": [
+    {
+     "name": "IHOTYS - guitar1",
+     "file": "stems/cc-41284/057-ihotys-guitar1.mp3"
+    },
+    {
+     "name": "IHOTYS - guitar2",
+     "file": "stems/cc-41284/058-ihotys-guitar2.mp3"
+    },
+    {
+     "name": "IHOTYS - guitar3",
+     "file": "stems/cc-41284/059-ihotys-guitar3.mp3"
+    },
+    {
+     "name": "IHOTYS - rhythm guitar",
+     "file": "stems/cc-41284/060-ihotys-rhythm-guitar.mp3"
+    }
+   ],
+   "credit": "\"I Have Often Told You Stories (guitar instrumental)\" by Ivan Chew (c) copyright 2013\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/ramblinglibrarian/41284",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-35879",
+   "title": "Two Guitars",
+   "artist": "Admiral Bob",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/admiralbob77/35879",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "acoustic",
+   "mood": "calm",
+   "energy": "low",
+   "duration": 150,
+   "bpm": 80,
+   "file": "ccmixter/admiralbob77-two-guitars-35879.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/admiralbob77/admiralbob77_-_Two_Guitars.mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "featuring": "Haskel",
+   "credit": "\"Two Guitars\" by Admiral Bob (c) copyright 2012\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/admiralbob77/35879\nFt: Haskel",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-56527",
+   "title": "Transmutation",
+   "artist": "Kara Square",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/mindmapthat/56527",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "acoustic",
+   "mood": "dark",
+   "energy": "low",
+   "duration": 174,
+   "bpm": 85,
+   "file": "ccmixter/mindmapthat-transmutation-56527.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/mindmapthat/mindmapthat_-_Transmutation.mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "featuring": "Spinningmerkaba",
+   "credit": "\"Transmutation\" by Kara Square (c) copyright 2017\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/mindmapthat/56527\nFt: Spinningmerkaba",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-35912",
+   "title": "Spatial voyage from A to B",
+   "artist": "Hans Atom",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/hansatom/35912",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "acoustic",
+   "mood": "epic",
+   "energy": "high",
+   "duration": 176,
+   "bpm": 135,
+   "file": "ccmixter/hansatom-spatial-voyage-from-a-to-b-35912.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/hansatom/hansatom_-_Spatial_voyage_from_A_to_B.mp3",
+   "previewUrl": null,
+   "stemsUrl": "https://ccmixter.org/files/hansatom/35912",
+   "stems": [
+    {
+     "name": "bass",
+     "file": "stems/cc-35912/061-bass.mp3"
+    },
+    {
+     "name": "cello",
+     "file": "stems/cc-35912/062-cello.mp3"
+    },
+    {
+     "name": "choir",
+     "file": "stems/cc-35912/063-choir.mp3"
+    },
+    {
+     "name": "fm bells",
+     "file": "stems/cc-35912/064-fm-bells.mp3"
+    },
+    {
+     "name": "horn",
+     "file": "stems/cc-35912/065-horn.mp3"
+    },
+    {
+     "name": "percussion 135bpm",
+     "file": "stems/cc-35912/066-percussion-135bpm.mp3"
+    },
+    {
+     "name": "synth pad",
+     "file": "stems/cc-35912/067-synth-pad.mp3"
+    },
+    {
+     "name": "violins1",
+     "file": "stems/cc-35912/068-violins1.mp3"
+    },
+    {
+     "name": "violins2",
+     "file": "stems/cc-35912/069-violins2.mp3"
+    },
+    {
+     "name": "violins3",
+     "file": "stems/cc-35912/070-violins3.mp3"
+    }
+   ],
+   "credit": "\"Spatial voyage from A to B\" by Hans Atom (c) copyright 2012\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/hansatom/35912",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-15328",
+   "title": "Kokokur",
+   "artist": "Pitx",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/Pitx/15328",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "acoustic",
+   "mood": "upbeat",
+   "energy": "medium",
+   "duration": 98,
+   "bpm": 120,
+   "file": "ccmixter/pitx-kokokur-15328.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/Pitx/Pitx_-_Kokokur.mp3",
+   "previewUrl": null,
+   "stemsUrl": "https://ccmixter.org/files/Pitx/15328",
+   "stems": [
+    {
+     "name": "Pitx-Kokokur-solo-electric-guitar-120bpm",
+     "file": "stems/cc-15328/071-pitx-kokokur-solo-electric-guitar-120bpm.mp3"
+    },
+    {
+     "name": "Pitx-Kokokur-bass-120bpm",
+     "file": "stems/cc-15328/072-pitx-kokokur-bass-120bpm.mp3"
+    },
+    {
+     "name": "Pitx-Kokokur-rythm-electric-guitar-120bpm",
+     "file": "stems/cc-15328/073-pitx-kokokur-rythm-electric-guitar-120bpm.mp3"
+    }
+   ],
+   "credit": "\"Kokokur\" by Pitx (c) copyright 2008\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/Pitx/15328",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-35724",
+   "title": "Blue Like Venus",
+   "artist": "spinningmerkaba",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/jlbrock44/35724",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "acoustic",
+   "mood": "calm",
+   "energy": "low",
+   "duration": 275,
+   "bpm": null,
+   "file": "ccmixter/jlbrock44-blue-like-venus-35724.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/jlbrock44/jlbrock44_-_Blue_Like_Venus.mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "featuring": "Admiral Bob",
+   "credit": "\"Blue Like Venus\" by spinningmerkaba (c) copyright 2012\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/jlbrock44/35724\nFt: Admiral Bob",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-33233",
+   "title": "All Alone (instrumental)",
+   "artist": "Ivan Chew",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/ramblinglibrarian/33233",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "rock",
+   "mood": "dark",
+   "energy": "medium",
+   "duration": 276,
+   "bpm": 93,
+   "file": "ccmixter/ramblinglibrarian-all-alone-instrumental-33233.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/ramblinglibrarian/ramblinglibrarian_-_All_Alone_(instrumental)_5.mp3",
+   "previewUrl": null,
+   "stemsUrl": "https://ccmixter.org/files/ramblinglibrarian/33233",
+   "stems": [
+    {
+     "name": "guitars - right",
+     "file": "stems/cc-33233/074-guitars-right.mp3"
+    },
+    {
+     "name": "bass",
+     "file": "stems/cc-33233/075-bass.mp3"
+    },
+    {
+     "name": "guitars - left",
+     "file": "stems/cc-33233/076-guitars-left.mp3"
+    },
+    {
+     "name": "Drums",
+     "file": "stems/cc-33233/077-drums.mp3"
+    }
+   ],
+   "credit": "\"All Alone (instrumental)\" by Ivan Chew (c) copyright 2011\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/ramblinglibrarian/33233",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-42129",
+   "title": "Sweet Home (rock instrumental)",
+   "artist": "Ivan Chew",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/ramblinglibrarian/42129",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "rock",
+   "mood": "upbeat",
+   "energy": "medium",
+   "duration": 262,
+   "bpm": 120,
+   "file": "ccmixter/ramblinglibrarian-sweet-home-rock-instrumental-42129.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/ramblinglibrarian/ramblinglibrarian_-_Sweet_Home_(rock_instrumental).mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Sweet Home (rock instrumental)\" by Ivan Chew (c) copyright 2013\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/ramblinglibrarian/42129",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-27196",
+   "title": "Seeker",
+   "artist": "gurdonark",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/gurdonark/27196",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "rock",
+   "mood": "calm",
+   "energy": "low",
+   "duration": 186,
+   "bpm": null,
+   "file": "ccmixter/gurdonark-seeker-27196.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/gurdonark/gurdonark_-_Seeker.mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Seeker\" by gurdonark (c) copyright 2010\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/gurdonark/27196",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-59109",
+   "title": "Greensleeves",
+   "artist": "Blue_Wave_Theory",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/Blue_Wave_Theory/59109",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "rock",
+   "mood": "upbeat",
+   "energy": "high",
+   "duration": 224,
+   "bpm": 148,
+   "file": "ccmixter/blue-wave-theory-greensleeves-59109.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/Blue_Wave_Theory/Blue_Wave_Theory_-_Greensleeves.mp3",
+   "previewUrl": null,
+   "stemsUrl": "https://ccmixter.org/files/Blue_Wave_Theory/59109",
+   "stems": [
+    {
+     "name": "bass",
+     "file": "stems/cc-59109/078-bass.mp3"
+    },
+    {
+     "name": "bau woah guitar",
+     "file": "stems/cc-59109/079-bau-woah-guitar.mp3"
+    },
+    {
+     "name": "chorus guitar",
+     "file": "stems/cc-59109/080-chorus-guitar.mp3"
+    },
+    {
+     "name": "chorus lead guitar",
+     "file": "stems/cc-59109/081-chorus-lead-guitar.mp3"
+    },
+    {
+     "name": "chorus tremolo picked gui",
+     "file": "stems/cc-59109/082-chorus-tremolo-picked-gui.mp3"
+    },
+    {
+     "name": "drum reverb",
+     "file": "stems/cc-59109/083-drum-reverb.mp3"
+    },
+    {
+     "name": "interlude guitar",
+     "file": "stems/cc-59109/084-interlude-guitar.mp3"
+    },
+    {
+     "name": "interlude mellow guitar",
+     "file": "stems/cc-59109/085-interlude-mellow-guitar.mp3"
+    },
+    {
+     "name": "kick",
+     "file": "stems/cc-59109/086-kick.mp3"
+    },
+    {
+     "name": "long verb guitar",
+     "file": "stems/cc-59109/087-long-verb-guitar.mp3"
+    },
+    {
+     "name": "overheads",
+     "file": "stems/cc-59109/088-overheads.mp3"
+    },
+    {
+     "name": "short reverb guitar",
+     "file": "stems/cc-59109/089-short-reverb-guitar.mp3"
+    },
+    {
+     "name": "snare",
+     "file": "stems/cc-59109/090-snare.mp3"
+    },
+    {
+     "name": "tom 1",
+     "file": "stems/cc-59109/091-tom-1.mp3"
+    },
+    {
+     "name": "tom 2",
+     "file": "stems/cc-59109/092-tom-2.mp3"
+    },
+    {
+     "name": "tremolo picked guitar ove",
+     "file": "stems/cc-59109/093-tremolo-picked-guitar-ove.mp3"
+    },
+    {
+     "name": "verse guitar",
+     "file": "stems/cc-59109/094-verse-guitar.mp3"
+    },
+    {
+     "name": "verse lead guitar",
+     "file": "stems/cc-59109/095-verse-lead-guitar.mp3"
+    },
+    {
+     "name": "vibrato tremolo picked gu",
+     "file": "stems/cc-59109/096-vibrato-tremolo-picked-gu.mp3"
+    },
+    {
+     "name": "walk down double guitar",
+     "file": "stems/cc-59109/097-walk-down-double-guitar.mp3"
+    }
+   ],
+   "credit": "\"Greensleeves\" by Blue_Wave_Theory (c) copyright 2019\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/Blue_Wave_Theory/59109",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-33868",
+   "title": "Dry the hells are",
+   "artist": "Wired Ant",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/Wired_Ant/33868",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "rock",
+   "mood": "calm",
+   "energy": "medium",
+   "duration": 177,
+   "bpm": 114,
+   "file": "ccmixter/wired-ant-dry-the-hells-are-33868.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/Wired_Ant/Wired_Ant_-_Dry_the_hells_are.mp3",
+   "previewUrl": null,
+   "stemsUrl": "https://ccmixter.org/files/Wired_Ant/33868",
+   "stems": [
+    {
+     "name": "Bass",
+     "file": "stems/cc-33868/098-bass.mp3"
+    },
+    {
+     "name": "Dobro",
+     "file": "stems/cc-33868/099-dobro.mp3"
+    },
+    {
+     "name": "drums",
+     "file": "stems/cc-33868/100-drums.mp3"
+    },
+    {
+     "name": "Guitar",
+     "file": "stems/cc-33868/101-guitar.mp3"
+    }
+   ],
+   "credit": "\"Dry the hells are\" by Wired Ant (c) copyright 2011\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/Wired_Ant/33868",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-57770",
+   "title": "Al-Gore-Rhythm (Instrumental)",
+   "artist": "Aussens@iter",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/tobias_weber/57770",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "rock",
+   "mood": "upbeat",
+   "energy": "medium",
+   "duration": 199,
+   "bpm": 100,
+   "file": "ccmixter/tobias-weber-al-gore-rhythm-instrumental-57770.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/tobias_weber/tobias_weber_-_Al-Gore-Rhythm_(Instrumental).mp3",
+   "previewUrl": null,
+   "stemsUrl": "https://ccmixter.org/files/tobias_weber/57770",
+   "stems": [
+    {
+     "name": "Bass",
+     "file": "stems/cc-57770/102-bass.mp3"
+    },
+    {
+     "name": "Clean Guitar (left)",
+     "file": "stems/cc-57770/103-clean-guitar-left.mp3"
+    },
+    {
+     "name": "Clean Guitar (right)",
+     "file": "stems/cc-57770/104-clean-guitar-right.mp3"
+    },
+    {
+     "name": "Crunch Guitar (left)",
+     "file": "stems/cc-57770/105-crunch-guitar-left.mp3"
+    },
+    {
+     "name": "Crunch Guitar (right)",
+     "file": "stems/cc-57770/106-crunch-guitar-right.mp3"
+    },
+    {
+     "name": "Drums",
+     "file": "stems/cc-57770/107-drums.mp3"
+    },
+    {
+     "name": "Guitar Solo A",
+     "file": "stems/cc-57770/108-guitar-solo-a.mp3"
+    },
+    {
+     "name": "Guitar Solo B",
+     "file": "stems/cc-57770/109-guitar-solo-b.mp3"
+    },
+    {
+     "name": "Guitar Solo C",
+     "file": "stems/cc-57770/110-guitar-solo-c.mp3"
+    },
+    {
+     "name": "Organ",
+     "file": "stems/cc-57770/111-organ.mp3"
+    },
+    {
+     "name": "Synthesizer",
+     "file": "stems/cc-57770/112-synthesizer.mp3"
+    },
+    {
+     "name": "Rhodes",
+     "file": "stems/cc-57770/113-rhodes.mp3"
+    }
+   ],
+   "credit": "\"Al-Gore-Rhythm (Instrumental)\" by Aussens@iter (c) copyright 2018\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/tobias_weber/57770",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-66191",
+   "title": "BodyMonster",
+   "artist": "jaspertine",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/jaspertine/66191",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "rock",
+   "mood": "calm",
+   "energy": "medium",
+   "duration": 301,
+   "bpm": 102,
+   "file": "ccmixter/jaspertine-bodymonster-66191.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/jaspertine/jaspertine_-_BodyMonster.mp3",
+   "previewUrl": null,
+   "stemsUrl": "https://ccmixter.org/files/jaspertine/66191",
+   "stems": [
+    {
+     "name": "Guitar left",
+     "file": "stems/cc-66191/114-guitar-left.mp3"
+    },
+    {
+     "name": "Guitar right",
+     "file": "stems/cc-66191/115-guitar-right.mp3"
+    },
+    {
+     "name": "Drums",
+     "file": "stems/cc-66191/116-drums.mp3"
+    },
+    {
+     "name": "Bass",
+     "file": "stems/cc-66191/117-bass.mp3"
+    },
+    {
+     "name": "Organ",
+     "file": "stems/cc-66191/118-organ.mp3"
+    }
+   ],
+   "credit": "\"BodyMonster\" by jaspertine (c) copyright 2023\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/jaspertine/66191",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-53617",
+   "title": "Two Men Blues 2",
+   "artist": "Stefan Kartenberg",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/JeffSpeed68/53617",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "rock",
+   "mood": "upbeat",
+   "energy": "medium",
+   "duration": 178,
+   "bpm": 120,
+   "file": "ccmixter/jeffspeed68-two-men-blues-2-53617.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/JeffSpeed68/JeffSpeed68_-_Two_Men_Blues_2.mp3",
+   "previewUrl": null,
+   "stemsUrl": "https://ccmixter.org/files/JeffSpeed68/53617",
+   "stems": [
+    {
+     "name": "drums percussions",
+     "file": "stems/cc-53617/119-drums-percussions.mp3"
+    },
+    {
+     "name": "e solo",
+     "file": "stems/cc-53617/120-e-solo.mp3"
+    },
+    {
+     "name": "rig",
+     "file": "stems/cc-53617/121-rig.mp3"
+    },
+    {
+     "name": "b3_03",
+     "file": "stems/cc-53617/122-b3-03.mp3"
+    },
+    {
+     "name": "b3 ending",
+     "file": "stems/cc-53617/123-b3-ending.mp3"
+    },
+    {
+     "name": "bass",
+     "file": "stems/cc-53617/124-bass.mp3"
+    }
+   ],
+   "featuring": "Admiral Bob",
+   "credit": "\"Two Men Blues 2\" by Stefan Kartenberg (c) copyright 2016\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/JeffSpeed68/53617\nFt: Admiral Bob",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-55949",
+   "title": "Voices",
+   "artist": "JohnFletcher",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/JohnFletcher/55949",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "rock",
+   "mood": "calm",
+   "energy": "low",
+   "duration": 358,
+   "bpm": 50,
+   "file": "ccmixter/johnfletcher-voices-55949.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/JohnFletcher/JohnFletcher_-_Voices.mp3",
+   "previewUrl": null,
+   "stemsUrl": "https://ccmixter.org/files/JohnFletcher/55949",
+   "stems": [
+    {
+     "name": "bass left",
+     "file": "stems/cc-55949/125-bass-left.mp3"
+    },
+    {
+     "name": "bass right",
+     "file": "stems/cc-55949/126-bass-right.mp3"
+    },
+    {
+     "name": "clean guitar left",
+     "file": "stems/cc-55949/127-clean-guitar-left.mp3"
+    },
+    {
+     "name": "clean guitar right",
+     "file": "stems/cc-55949/128-clean-guitar-right.mp3"
+    },
+    {
+     "name": "Drums left",
+     "file": "stems/cc-55949/129-drums-left.mp3"
+    },
+    {
+     "name": "Drums right",
+     "file": "stems/cc-55949/130-drums-right.mp3"
+    },
+    {
+     "name": "guitar swell left",
+     "file": "stems/cc-55949/131-guitar-swell-left.mp3"
+    },
+    {
+     "name": "guitar swell right",
+     "file": "stems/cc-55949/132-guitar-swell-right.mp3"
+    },
+    {
+     "name": "keys left",
+     "file": "stems/cc-55949/133-keys-left.mp3"
+    },
+    {
+     "name": "keys right",
+     "file": "stems/cc-55949/134-keys-right.mp3"
+    },
+    {
+     "name": "lead guitar left",
+     "file": "stems/cc-55949/135-lead-guitar-left.mp3"
+    },
+    {
+     "name": "lead guitar right",
+     "file": "stems/cc-55949/136-lead-guitar-right.mp3"
+    },
+    {
+     "name": "lead synth left",
+     "file": "stems/cc-55949/137-lead-synth-left.mp3"
+    },
+    {
+     "name": "lead synth right",
+     "file": "stems/cc-55949/138-lead-synth-right.mp3"
+    },
+    {
+     "name": "organ left",
+     "file": "stems/cc-55949/139-organ-left.mp3"
+    },
+    {
+     "name": "organ right",
+     "file": "stems/cc-55949/140-organ-right.mp3"
+    },
+    {
+     "name": "percussion left",
+     "file": "stems/cc-55949/141-percussion-left.mp3"
+    },
+    {
+     "name": "percussion right",
+     "file": "stems/cc-55949/142-percussion-right.mp3"
+    }
+   ],
+   "credit": "\"Voices\" by JohnFletcher (c) copyright 2017\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/JohnFletcher/55949",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-55914",
+   "title": "Not So Awesome Tune",
+   "artist": "Admiral Bob",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/admiralbob77/55914",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "rock",
+   "mood": "upbeat",
+   "energy": "high",
+   "duration": 376,
+   "bpm": 140,
+   "file": "ccmixter/admiralbob77-not-so-awesome-tune-55914.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/admiralbob77/admiralbob77_-_Not_So_Awesome_Tune.mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "featuring": "stellarartwars",
+   "credit": "\"Not So Awesome Tune\" by Admiral Bob (c) copyright 2017\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/admiralbob77/55914\nFt: stellarartwars",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-64828",
+   "title": "Longing For Peace",
+   "artist": "Skye Jordan",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/SkyeJordan/64828",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "rock",
+   "mood": "calm",
+   "energy": "low",
+   "duration": 136,
+   "bpm": 75,
+   "file": "ccmixter/skyejordan-longing-for-peace-64828.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/SkyeJordan/SkyeJordan_-_Longing_For_Peace.mp3",
+   "previewUrl": null,
+   "stemsUrl": null,
+   "stems": [],
+   "credit": "\"Longing For Peace\" by Skye Jordan (c) copyright 2022\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/SkyeJordan/64828",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  },
+  {
+   "id": "cc-46294",
+   "title": "down the back",
+   "artist": "smilingcynic",
+   "source": "ccmixter",
+   "sourceUrl": "https://ccmixter.org/files/smilingcynic/46294",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "genre": "rock",
+   "mood": "upbeat",
+   "energy": "high",
+   "duration": 205,
+   "bpm": 130,
+   "file": "ccmixter/smilingcynic-down-the-back-46294.mp3",
+   "originalAudioUrl": "https://ccmixter.org/content/smilingcynic/smilingcynic_-_down_the_back.mp3",
+   "previewUrl": null,
+   "stemsUrl": "https://ccmixter.org/files/smilingcynic/46294",
+   "stems": [
+    {
+     "name": "back -drms",
+     "file": "stems/cc-46294/143-back-drms.mp3"
+    },
+    {
+     "name": "back-bass",
+     "file": "stems/cc-46294/144-back-bass.mp3"
+    },
+    {
+     "name": "back-feedback",
+     "file": "stems/cc-46294/145-back-feedback.mp3"
+    },
+    {
+     "name": "back-gtr",
+     "file": "stems/cc-46294/146-back-gtr.mp3"
+    },
+    {
+     "name": "back-piano",
+     "file": "stems/cc-46294/147-back-piano.mp3"
+    }
+   ],
+   "credit": "\"down the back\" by smilingcynic (c) copyright 2014\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/smilingcynic/46294",
+   "verified": {
+    "date": "2026-11-30",
+    "method": "ccMixter file page shows \"Licensed under Creative Commons Attribution (3.0)\" with rel=license link to creativecommons.org/licenses/by/3.0/; audio URL responds (ccMixter blocks hotlinking, so it must be re-hosted)."
+   }
+  }
+ ]
+}
