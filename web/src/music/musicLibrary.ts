@@ -1,9 +1,16 @@
 import { registerFile } from '../media/registry';
 
+import catalogJson from './catalog.json';
+
+export type GenreId = 'lofi' | 'acoustic' | 'hiphop' | 'rock';
+export type MoodId = 'upbeat' | 'calm' | 'epic' | 'dark';
+export type EnergyId = 'low' | 'medium' | 'high';
+
 export interface MusicTrack {
   id: string;
   title: string;
   artist: string;
+  /** Genre label for display ('' for user files). */
   genre: string;
   /** Seconds (0 = unknown). */
   duration: number;
@@ -11,10 +18,19 @@ export interface MusicTrack {
   licenseUrl?: string;
   /** Which source produced it. */
   sourceName: string;
-  /** False for catalog entries whose audio file hasn't been added yet. */
+  /** True when the audio can be loaded into the editor (hosted catalog file or a user file). */
   available: boolean;
-  /** True for the placeholder rows in catalog.json. */
-  example?: boolean;
+  /** Catalog-only metadata. */
+  genreId?: GenreId;
+  mood?: MoodId;
+  energy?: EnergyId;
+  bpm?: number | null;
+  sourceUrl?: string;
+  stemsUrl?: string | null;
+  stemCount?: number;
+  credit?: string;
+  /** URL an <audio> element can play for a preview, if any. */
+  previewUrl?: string | null;
 }
 
 /**
@@ -34,54 +50,76 @@ const matches = (t: MusicTrack, q: string) => {
 };
 
 // ---------------------------------------------------------------------------
-// Bundled catalog: public/music/catalog.json (+ audio files next to it)
+// Curated catalog: src/music/catalog.json (metadata only, ~100 real CC BY tracks).
+// The audio is hosted OUTSIDE the app bundle: <baseUrl>/<file>, where baseUrl comes from
+// VITE_MUSIC_BASE_URL at build time or catalog.hosting.baseUrl. Until it is set, tracks are
+// browsable and credited, Kevin MacLeod previews stream from incompetech.com, and adding to
+// the timeline is disabled (the origins don't send CORS headers and ccMixter blocks hotlinking).
 
-interface CatalogEntry {
-  id: string; title: string; artist: string; genre: string; duration: number;
-  license: string; licenseUrl?: string | null; file: string; example?: boolean;
+export interface CatalogStem { name: string; url: string; format: string }
+export interface CatalogTrack {
+  id: string; title: string; artist: string; source: 'incompetech' | 'ccmixter';
+  sourceUrl: string; license: string; licenseUrl: string;
+  genre: GenreId; mood: MoodId; energy: EnergyId; duration: number; bpm: number | null;
+  file: string; originalAudioUrl: string; previewUrl: string | null;
+  stemsUrl: string | null; stems: CatalogStem[]; featuring?: string; credit: string;
+  verified: { date: string; method: string };
+}
+export interface Catalog {
+  version: number; generated: string; note: string;
+  hosting: { status: string; baseUrl: string | null };
+  genres: { id: GenreId; label: string }[];
+  moods: { id: MoodId; label: string }[];
+  energies: { id: EnergyId; label: string }[];
+  tracks: CatalogTrack[];
 }
 
-export class BundledCatalogSource implements MusicSource {
-  readonly name = 'Built-in';
-  private entries: Promise<{ entry: CatalogEntry; available: boolean }[]> | null = null;
+export const catalog = catalogJson as unknown as Catalog;
+export const genreLabel = (id: string) => catalog.genres.find((g) => g.id === id)?.label ?? id;
+export const moodLabel = (id: string) => catalog.moods.find((g) => g.id === id)?.label ?? id;
 
-  private load() {
-    if (!this.entries) {
-      this.entries = (async () => {
-        const res = await fetch(`${import.meta.env.BASE_URL}music/catalog.json`, { cache: 'no-cache' });
-        if (!res.ok) return [];
-        const json = (await res.json()) as { tracks: CatalogEntry[] };
-        return Promise.all(json.tracks.map(async (entry) => ({ entry, available: !entry.example && (await this.exists(entry.file)) })));
-      })().catch(() => []);
-    }
-    return this.entries;
+export function musicBaseUrl(): string | null {
+  const v = (import.meta.env.VITE_MUSIC_BASE_URL as string | undefined) || catalog.hosting.baseUrl;
+  return v ? v.replace(/\/+$/, '') : null;
+}
+
+export class CatalogSource implements MusicSource {
+  readonly name = 'Library';
+  private readonly byId = new Map(catalog.tracks.map((t) => [`catalog:${t.id}`, t]));
+
+  audioUrl(entry: CatalogTrack): string | null {
+    const base = musicBaseUrl();
+    return base ? `${base}/${entry.file.split('/').map(encodeURIComponent).join('/')}` : null;
   }
 
-  private async exists(file: string) {
-    try {
-      const r = await fetch(`${import.meta.env.BASE_URL}music/${encodeURIComponent(file)}`, { method: 'HEAD' });
-      return r.ok && !(r.headers.get('content-type') ?? '').includes('text/html');
-    } catch {
-      return false;
-    }
+  entry(track: MusicTrack) {
+    return this.byId.get(track.id);
   }
 
   async search(query: string) {
-    return (await this.load())
-      .map(({ entry, available }) => ({
-        id: `bundled:${entry.id}`, title: entry.title, artist: entry.artist, genre: entry.genre,
-        duration: entry.duration, license: entry.license, licenseUrl: entry.licenseUrl ?? undefined,
-        sourceName: this.name, available, example: entry.example,
-      }))
-      .filter((t) => matches(t, query));
+    return catalog.tracks
+      .map((e): MusicTrack => {
+        const hosted = this.audioUrl(e);
+        return {
+          id: `catalog:${e.id}`, title: e.title, artist: e.artist, genre: genreLabel(e.genre),
+          duration: e.duration, license: e.license, licenseUrl: e.licenseUrl, sourceName: this.name,
+          available: !!hosted, genreId: e.genre, mood: e.mood, energy: e.energy, bpm: e.bpm,
+          sourceUrl: e.sourceUrl, stemsUrl: e.stemsUrl, stemCount: e.stems.length, credit: e.credit,
+          previewUrl: hosted ?? e.previewUrl,
+        };
+      })
+      .filter((t) => matches(t, query))
+      .sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' }));
   }
 
   async getFile(track: MusicTrack) {
-    const entry = (await this.load()).find((e) => `bundled:${e.entry.id}` === track.id)?.entry;
-    if (!entry || !track.available) throw new Error(`The audio file for “${track.title}” hasn’t been added yet.`);
-    const res = await fetch(`${import.meta.env.BASE_URL}music/${encodeURIComponent(entry.file)}`);
-    if (!res.ok) throw new Error(`Couldn’t load ${entry.file}`);
-    return new File([await res.blob()], entry.file, { type: res.headers.get('content-type') ?? '' });
+    const entry = this.entry(track);
+    const url = entry && this.audioUrl(entry);
+    if (!entry || !url) throw new Error(`“${track.title}” isn’t hosted yet, so it can’t be added. Its audio goes live after the track list is approved.`);
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`Couldn’t download “${track.title}” (${res.status}).`);
+    const blob = await res.blob();
+    return new File([blob], entry.file.split('/').pop() ?? 'track.mp3', { type: blob.type || 'audio/mpeg' });
   }
 }
 
@@ -148,7 +186,7 @@ export class UserFilesSource implements MusicSource {
     return rows
       .map((r) => ({
         id: r.id, title: r.name.replace(/\.[^.]+$/, ''), artist: 'Your file', genre: '', duration: r.duration,
-        license: 'Your file: confirm it is royalty-free', sourceName: this.name, available: true,
+        license: 'Your file: confirm it is royalty-free', sourceName: this.name, available: true, previewUrl: null,
       }))
       .filter((t) => matches(t, query))
       .sort((a, b) => a.title.localeCompare(b.title));
@@ -186,7 +224,8 @@ export class FreesoundSource implements MusicSource {
 
 export class MusicLibrary {
   readonly user = new UserFilesSource();
-  readonly sources: MusicSource[] = [new BundledCatalogSource(), this.user];
+  readonly catalog = new CatalogSource();
+  readonly sources: MusicSource[] = [this.catalog, this.user];
   private byId = new Map<string, MusicTrack>();
 
   async search(query: string): Promise<{ tracks: MusicTrack[]; errors: string[] }> {
@@ -197,7 +236,7 @@ export class MusicLibrary {
         return [] as MusicTrack[];
       })),
     );
-    const tracks = lists.flat().sort((a, b) => Number(b.available) - Number(a.available) || a.title.localeCompare(b.title));
+    const tracks = lists.flat();
     tracks.forEach((t) => this.byId.set(t.id, t));
     return { tracks, errors };
   }

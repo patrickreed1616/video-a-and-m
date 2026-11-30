@@ -59,11 +59,27 @@ npm run preview    # serve the built app (service worker and install work here t
 Export presets match the Mac app: 720p30 5 Mbps, **1080p30 10 Mbps (default)**, 1080p60 12 Mbps, 4K30 40 Mbps.
 Portrait projects swap width and height.
 
-**Music in the web app:** `web/public/music/catalog.json` has the same clearly labelled *example* entries and no
-audio. They show as "No file yet". Click **Add audio** in the Music sidebar to add your own royalty-free files.
-They're stored in the browser (IndexedDB) on that device only. To bundle real tracks, put the files in
-`web/public/music/`, add matching catalog entries, and remove `"example": true`. A Freesound source stub
-(`FreesoundSource` in `web/src/music/musicLibrary.ts`) implements the same `MusicSource` interface for later.
+**Music in the web app:** the sidebar is a browsable grid of **103 real tracks**: 48 by Kevin MacLeod (incompetech.com,
+CC BY 4.0) and 55 from ccMixter (CC BY 3.0), 19 of them with stems. You filter it with **Genre** chips (Lo-fi/Chill hop,
+Acoustic/Folk, Hip-hop beats, Rock/Indie), **Mood** chips (Upbeat, Calm, Epic, Dark) and **Energy** chips (Low, Medium,
+High). Each card has a preview button and a + button, and you can drag a card onto the audio track.
+
+**Credits** shows the attribution for the tracks in the current project, or for the whole library, and lets you copy
+it or download it as .txt. It's generated from `web/src/music/catalog.json`, which holds only metadata. Each entry has
+the title, artist, source page, license and license URL, genre, mood, energy, duration, BPM, stems link, and the date
+and method of license verification. The full review list is in the separate track-list document.
+
+The audio is **hosted outside the bundle** at `<baseUrl>/<file>`. Set `VITE_MUSIC_BASE_URL` at build time, or set
+`hosting.baseUrl` in the catalog. Until one is set:
+
+* Tracks can be browsed and credited.
+* Kevin MacLeod tracks preview straight from incompetech.com.
+* Adding a track to the timeline is turned off, because neither origin sends CORS headers and ccMixter blocks
+  hotlinking.
+
+**My audio** still lets you add your own files, which stay in IndexedDB on the device. `MusicSource` remains the
+interface for further sources; `FreesoundSource` is still a stub. `npm run build` checks that every catalog entry has
+the fields its credits need and a CC BY 3.0/4.0 license.
 
 **Browser support**
 

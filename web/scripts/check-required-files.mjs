@@ -72,11 +72,10 @@ for (const f of css) {
 
 const required = mode === "dist"
   ? ["index.html", "manifest.webmanifest", "sw.js", "registerSW.js", "favicon.svg",
-     "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "icons/icon.svg",
-     "music/catalog.json"]
+     "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "icons/icon.svg"]
   : ["index.html", "vite.config.ts", "vercel.json", "src/main.tsx", "src/App.tsx", "src/styles.css",
      "public/favicon.svg", "public/icons/icon-192.png", "public/icons/icon-512.png", "public/icons/icon-maskable-512.png",
-     "public/icons/apple-touch-icon.png", "public/icons/icon.svg", "public/music/catalog.json"];
+     "public/icons/apple-touch-icon.png", "public/icons/icon.svg", "src/music/catalog.json"];
 for (const r of required) if (!existsSync(join(root, r))) problems.push(`required file missing: ${r}`);
 
 // Built manifest: every icon it lists must exist.
@@ -89,15 +88,22 @@ if (mode === "dist" && existsSync(join(root, "manifest.webmanifest"))) {
   if (!manifest.name || !manifest.short_name || manifest.display !== "standalone") problems.push("manifest needs name, short_name and display: standalone");
 }
 
-// The music catalog must parse and its example rows must stay labelled.
-const catalogPath = join(root, mode === "dist" ? "music/catalog.json" : "public/music/catalog.json");
-if (existsSync(catalogPath)) {
+// The curated music catalog (src/music/catalog.json) must parse and every track must carry the fields
+// credits and licensing depend on. Its audio is hosted outside the bundle, so files aren't checked here.
+if (mode === "source") {
+  const catalogPath = join(root, "src/music/catalog.json");
   try {
     const cat = JSON.parse(readFileSync(catalogPath, "utf8"));
+    const ids = new Set();
     for (const t of cat.tracks ?? []) {
-      if (!t.example && !existsSync(join(dirname(catalogPath), t.file))) problems.push(`catalog track "${t.id}" is not marked example but ${t.file} is missing`);
+      for (const k of ["id", "title", "artist", "sourceUrl", "license", "licenseUrl", "genre", "mood", "energy", "duration", "file", "credit"])
+        if (t[k] === undefined || t[k] === null || t[k] === "") problems.push(`catalog track "${t.id}" is missing ${k}`);
+      if (!/^CC BY [34]\.0$/.test(t.license ?? "")) problems.push(`catalog track "${t.id}" has a license that isn't CC BY 3.0/4.0: ${t.license}`);
+      if (ids.has(t.id)) problems.push(`duplicate catalog id ${t.id}`);
+      ids.add(t.id);
     }
-  } catch (e) { problems.push(`music/catalog.json is not valid JSON: ${e.message}`); }
+    if (!ids.size) problems.push("music catalog has no tracks");
+  } catch (e) { problems.push(`src/music/catalog.json is missing or not valid JSON: ${e.message}`); }
 }
 
 const unused = files.filter((f) => /\.(png|jpe?g|webp|gif|avif)$/i.test(f) && !used.has(f)).map((f) => relative(root, f));
