@@ -6,6 +6,7 @@ import { type TrimEdge, store, useStore, zoomOf } from '../model/store';
 import { type Clip, type ClipKind, fadesOf, maxTransition, projectDuration, rulerLabel, timecode } from '../model/types';
 import { Icon } from './Icon';
 import { MUSIC_DRAG_TYPE, music } from '../music/musicLibrary';
+import { rafCoalesce } from '../util/rafCoalesce';
 
 const TEXT_H = 36;
 const VIDEO_H = 72;
@@ -58,9 +59,12 @@ export function Timeline() {
     if (store.get().playing) preview.pause();
     preview.seek(timeAt(el, e.clientX, pps));
   };
+  const scrubFrame = useRef(rafCoalesce()).current;
   const scrubMove = (e: PointerEvent) => {
     if (!(e.currentTarget as HTMLElement).hasPointerCapture(e.pointerId) || !content.current) return;
-    preview.seek(timeAt(content.current, e.clientX, pps));
+    const el = content.current;
+    const x = e.clientX;
+    scrubFrame.schedule(() => preview.seek(timeAt(el, x, pps)));
   };
 
   return (
@@ -161,6 +165,7 @@ function ClipBlock({ clip, pps, height }: { clip: Clip; pps: number; height: num
   const selected = useStore((s) => s.selectedClipId === clip.id);
   const drag = useRef<{ origin: Clip; x: number; mode: TrimEdge | 'move' | 'fadeIn' | 'fadeOut'; started: boolean } | null>(null);
   const width = Math.max(clip.duration * pps, 6);
+  const frame = useRef(rafCoalesce()).current;
 
   const begin = (e: PointerEvent, mode: TrimEdge | 'move' | 'fadeIn' | 'fadeOut') => {
     e.stopPropagation();
@@ -178,12 +183,15 @@ function ClipBlock({ clip, pps, height }: { clip: Clip; pps: number; height: num
       d.started = true;
       store.checkpoint();
     }
-    if (d.mode === 'move') store.move(d.origin, dx / pps);
-    else if (d.mode === 'fadeIn') store.setFade(d.origin, 'in', (d.origin.fadeIn ?? 0) + dx / pps);
-    else if (d.mode === 'fadeOut') store.setFade(d.origin, 'out', (d.origin.fadeOut ?? 0) - dx / pps);
-    else store.trim(d.origin, d.mode, dx / pps);
+    frame.schedule(() => {
+      if (d.mode === 'move') store.move(d.origin, dx / pps);
+      else if (d.mode === 'fadeIn') store.setFade(d.origin, 'in', (d.origin.fadeIn ?? 0) + dx / pps);
+      else if (d.mode === 'fadeOut') store.setFade(d.origin, 'out', (d.origin.fadeOut ?? 0) - dx / pps);
+      else store.trim(d.origin, d.mode, dx / pps);
+    });
   };
   const end = (e: PointerEvent) => {
+    frame.flush();
     const d = drag.current;
     drag.current = null;
     // A plain click on a clip (no drag) also moves the playhead there.
@@ -224,6 +232,7 @@ function ClipBlock({ clip, pps, height }: { clip: Clip; pps: number; height: num
  */
 function JoinHandle({ prev, clip, pps }: { prev: Clip; clip: Clip; pps: number }) {
   const drag = useRef<{ x: number; origin: number; started: boolean } | null>(null);
+  const frame = useRef(rafCoalesce()).current;
   const tr = clip.transitionIn ?? 0;
   const max = maxTransition(prev, clip);
   return (
@@ -238,9 +247,9 @@ function JoinHandle({ prev, clip, pps }: { prev: Clip; clip: Clip; pps: number }
           if (!d) return;
           const dx = e.clientX - d.x;
           if (!d.started) { if (Math.abs(dx) < 3) return; d.started = true; store.checkpoint(); }
-          store.setTransition(clip.id, d.origin + dx / pps);
+          frame.schedule(() => store.setTransition(clip.id, d.origin + dx / pps));
         }}
-        onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }} />
+        onPointerUp={() => { frame.flush(); drag.current = null; }} onPointerCancel={() => { frame.flush(); drag.current = null; }} />
     </div>
   );
 }

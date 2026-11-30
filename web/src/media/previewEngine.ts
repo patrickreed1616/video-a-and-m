@@ -1,5 +1,5 @@
 import { store } from '../model/store';
-import { type Clip, clipEnd, fadeAt, projectDuration, videoAudioFades } from '../model/types';
+import { type Clip, type TextData, clipEnd, fadeAt, projectDuration, videoAudioFades } from '../model/types';
 import { duckingPreview } from './ducking';
 import { GLFilterRenderer } from './glFilter';
 import { getMedia } from './registry';
@@ -23,6 +23,15 @@ export class PreviewEngine {
   private raf = 0;
   private clockStart = 0;
   private needsDraw = true;
+  /** Live text data for the clip being dragged on screen (not in the store until pointerup). */
+  private textDirty = false;
+  private textOverride: { id: string; text: TextData } | null = null;
+
+  /** Redraws the preview with uncommitted text data during an on-screen drag; null ends it. */
+  setTextOverride(o: { id: string; text: TextData } | null) {
+    this.textOverride = o;
+    this.textDirty = true; // only the text layer changes: reuse the filtered video frame
+  }
 
   attach(canvas: HTMLCanvasElement) {
     const gl = document.createElement('canvas');
@@ -177,9 +186,13 @@ export class PreviewEngine {
         drew = true;
       });
       if (!drew) r.clear();
-      view.drawImage(r.canvas as HTMLCanvasElement, 0, 0);
-      drawTextClips(view, view.canvas.width, view.canvas.height, p.textClips, t);
       this.needsDraw = false;
+      this.textDirty = true;
+    }
+    if (this.textDirty) {
+      view.drawImage(r.canvas as HTMLCanvasElement, 0, 0);
+      drawTextClips(view, view.canvas.width, view.canvas.height, p.textClips, t, this.textOverride);
+      this.textDirty = false;
     }
 
     // ---- music

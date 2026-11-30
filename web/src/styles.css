@@ -136,7 +136,7 @@ input[type="range"] { accent-color: var(--accent); cursor: pointer; }
 .scroller { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
 .timeline-content { position: relative; min-height: 100%; }
 .ruler {
-  position: relative; cursor: ew-resize; border-bottom: 1px solid var(--line); background-color: var(--panel);
+  position: relative; cursor: ew-resize; touch-action: none; border-bottom: 1px solid var(--line); background-color: var(--panel);
   background-image:
     linear-gradient(to right, var(--line-strong) 1px, transparent 1px),
     linear-gradient(to right, var(--line) 1px, transparent 1px);
@@ -159,6 +159,7 @@ input[type="range"] { accent-color: var(--accent); cursor: pointer; }
 .clip.audio { background: linear-gradient(180deg, #23887f, #18615a); cursor: grab; }
 .clip.audio:active { cursor: grabbing; }
 .clip.selected { box-shadow: inset 0 0 0 2px var(--accent), 0 0 0 1px rgba(0,0,0,.6); }
+.clip { transition: box-shadow .15s ease, filter .15s ease; }
 .clip-title {
   position: absolute; left: 10px; top: 4px; right: 10px; font-size: 11px; font-weight: 600; white-space: nowrap; overflow: hidden;
   text-overflow: ellipsis; text-shadow: 0 1px 2px rgba(0,0,0,.9); pointer-events: none; z-index: 1;
@@ -319,4 +320,41 @@ progress { width: 100%; height: 6px; accent-color: var(--accent); }
   .app { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) 260px; }
   .sidebar { border-left: 0; border-top: 1px solid var(--line); }
   .tb span { display: none; }
+}
+
+/* On-screen text: drag to place, corner to resize, knob to rotate (mouse, pen and touch) */
+.text-overlay { position: absolute; z-index: 4; pointer-events: none; }
+.text-box { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; pointer-events: auto; touch-action: none; cursor: move;
+  border-radius: 3px; outline: 1px dashed transparent; outline-offset: 4px; will-change: transform;
+  transition: outline-color .15s ease, box-shadow .15s ease, background-color .15s ease; }
+.text-box:hover { outline-color: rgba(255,255,255,.55); background: rgba(255,255,255,.04); }
+.text-box.selected { outline: 1.5px solid var(--accent); box-shadow: 0 0 0 4px rgba(240,180,41,.12); }
+.text-box.dragging { cursor: grabbing; transition: none; background: rgba(240,180,41,.06); }
+.tb-handle { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid var(--accent);
+  box-shadow: 0 1px 4px rgba(0,0,0,.5); touch-action: none; transition: transform .12s ease, background-color .12s ease; }
+.tb-handle::before { content: ""; position: absolute; inset: -10px; border-radius: 50%; } /* bigger hit area */
+.tb-handle:hover { transform: scale(1.2); background: var(--accent); }
+.tb-handle.scale { right: -11px; bottom: -11px; cursor: nwse-resize; }
+.tb-handle.rotate { left: 50%; top: -34px; margin-left: -7px; cursor: grab; }
+.tb-handle.rotate::after { content: ""; position: absolute; left: 50%; top: 12px; width: 1.5px; height: 18px; margin-left: -.75px; background: var(--accent); }
+.text-box.knob-below .tb-handle.rotate { top: auto; bottom: -34px; }
+.text-box.knob-below .tb-handle.rotate::after { top: auto; bottom: 12px; }
+.text-inspector { transition: opacity .15s ease; }
+.player-stage.text-dragging .text-inspector { opacity: .2; pointer-events: none; }
+.snap-guide { position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; transition: opacity .12s ease; }
+.snap-guide.v { width: 1px; height: 100%; margin-left: -.5px; background: rgba(240,180,41,.9); box-shadow: 0 0 0 .5px rgba(0,0,0,.4); }
+.snap-guide.h { height: 1px; width: 100%; margin-top: -.5px; background: rgba(240,180,41,.9); box-shadow: 0 0 0 .5px rgba(0,0,0,.4); }
+/* Touch: larger, always-visible timeline handles */
+@media (pointer: coarse) {
+  .tb-handle { width: 20px; height: 20px; }
+  .tb-handle.scale { right: -14px; bottom: -14px; }
+  .tb-handle.rotate { top: -42px; margin-left: -10px; }
+  .tb-handle.rotate::after { top: 18px; height: 20px; }
+  .text-box.knob-below .tb-handle.rotate { top: auto; bottom: -42px; }
+  .text-box.knob-below .tb-handle.rotate::after { top: auto; bottom: 18px; }
+  .handle { width: 14px; }
+  .fade-handle { width: 16px; height: 16px; }
+  .fade-handle::before, .join-handle::before { content: ""; position: absolute; inset: -10px; }
+  .join-handle { width: 18px; height: 18px; }
+  .clip.selected .fade-handle, .clip.selected .handle { opacity: 1; }
 }

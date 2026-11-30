@@ -5,6 +5,13 @@ export type TextPreset = 'title' | 'lowerThird' | 'caption';
 export interface TextData {
   content: string;
   preset: TextPreset;
+  /** Centre of the text in the frame, 0..1 of width/height. Unset = the preset's default spot. */
+  x?: number;
+  y?: number;
+  /** Size multiplier (1 = preset size). */
+  scale?: number;
+  /** Degrees, clockwise. */
+  rotation?: number;
 }
 
 export interface Clip {

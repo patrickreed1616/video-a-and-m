@@ -3,9 +3,11 @@ import { preview } from '../media/previewEngine';
 import { store, useStore } from '../model/store';
 import { type TextPreset, projectDuration, timecode } from '../model/types';
 import { Icon } from './Icon';
+import { TextOverlay } from './TextOverlay';
 
 export function PlayerView({ onImport }: { onImport: () => void }) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const empty = useStore((s) => s.project.videoClips.length === 0);
   const playing = useStore((s) => s.playing);
   const [flash, setFlash] = useState<'play' | 'pause' | null>(null);
@@ -30,8 +32,9 @@ export function PlayerView({ onImport }: { onImport: () => void }) {
 
   return (
     <section class="player" aria-label="Preview">
-      <div class={`player-stage ${empty ? '' : 'clickable'}`} onClick={onClick} title={empty ? undefined : playing ? 'Click to pause' : 'Click to play'}>
+      <div ref={stage} class={`player-stage ${empty ? '' : 'clickable'}`} onClick={onClick} title={empty ? undefined : playing ? 'Click to pause' : 'Click to play'}>
         <canvas ref={canvas} class="player-canvas" />
+        <TextOverlay stage={stage} canvas={canvas} />
         <TextInspector />
         {flash && <div class="player-flash" key={flash}><Icon name={flash} size={28} /></div>}
         {empty && (
@@ -118,7 +121,10 @@ function TextInspector() {
         placeholder={text.preset === 'lowerThird' ? 'Name\nRole or place' : 'Type your text'}
         onFocus={() => { typing.current = clip.id; store.checkpoint(); }}
         onInput={(e) => store.setText(clip.id, { content: (e.target as HTMLTextAreaElement).value })} />
-      <div class="muted small">{text.preset === 'lowerThird' ? 'Line 1 is the name, line 2 the role. ' : ''}Drag the clip on the Text track to move it; drag its edges to stretch it; corner dots set the fade.</div>
+      <div class="muted small">{text.preset === 'lowerThird' ? 'Line 1 is the name, line 2 the role. ' : ''}Drag the text on the picture to place it (corner = size, knob = rotate). On the Text track: drag to move in time, edges to stretch, corner dots to fade.</div>
+      {(text.x !== undefined || text.scale !== undefined || text.rotation) && (
+        <button type="button" class="link small" onClick={() => { store.checkpoint(); store.setText(clip.id, { x: undefined, y: undefined, scale: undefined, rotation: undefined }); }}>Reset position, size and angle</button>
+      )}
     </div>
   );
 }

@@ -101,13 +101,14 @@ pass and browsers without the save dialog build the file in memory.
 | Feature | How |
 |---|---|
 | Ripple delete | **Delete** removes the selected clip and leaves the gap on the audio and text tracks. **Shift+Delete** (or Shift-click Delete, or the ripple button) closes the gap by pulling the later clips on that track left. The video track is magnetic, so it always closes up |
-| Titles | **Text** in the toolbar adds a clip at the playhead on the Text track above the video. Presets: big centered title, lower-third name bar (line 1 is the name, line 2 the role), and bottom caption. Edit the words and switch the style in the panel over the preview. Drag the clip to move it and drag its edges to stretch it. Text is drawn by one renderer (`media/textRender.ts`) for both preview and export, so it's burned into the MP4 |
+| Titles | **Text** in the toolbar adds a clip at the playhead on the Text track above the video. Presets: big centered title, lower-third name bar (line 1 is the name, line 2 the role), and bottom caption. Edit the words and switch the style in the panel over the preview. On the Text track, drag the clip to move it in time and drag its edges to stretch it. Text is drawn by one renderer (`media/textRender.ts`) for both preview and export, so it's burned into the MP4 |
+| Place, resize and rotate text | With the playhead over a text clip (paused), drag the text on the picture to put it anywhere. It works with mouse, pen and touch. It snaps to the centre and the thirds (amber guides) and can't leave the frame. The corner dot resizes it (0.3×–4×), and the knob rotates it (snaps to 0°/45°/90°). Each gesture is one undo step. "Reset position, size and angle" is in the text panel. Position is stored per clip as normalised x/y (plus scale and rotation), so preview and export match at any size. During a gesture the box moves with CSS transforms, pointer moves are batched to one per animation frame, and only the preview's text layer redraws. Nothing is written to the project, and the timeline doesn't re-render, until you let go |
 | Fades | Hover a clip and drag the white corner dots. Video fades to and from black, audio to and from silence, text to and from transparent |
 | Cross-dissolve | Drag the diamond at a join between two video clips to the right. The clips overlap by that length (up to half the shorter clip) and the picture and sound cross-fade. Double-click the diamond to go back to a hard cut |
 | Duck music under voice | One switch in the toolbar. The video clips' own audio is analysed on the device: speech-band (250 Hz–3.4 kHz) loudness against an adaptive noise floor, with blips under 0.15 s ignored and pauses under 0.45 s bridged. The music then dips about 11 dB with smooth ramps: a 0.25 s look-ahead attack and a 0.7 s release. The same curve drives the preview and the export mix |
 
 **Web app: still to build:** save/open projects, reordering video clips by dragging, a clip volume slider and
-waveforms, per-clip lighting, dragging text to a custom position in the frame, the Freesound source, an ffmpeg.wasm
+waveforms, per-clip lighting, the Freesound source, an ffmpeg.wasm
 fallback for browsers without H.264 encoding, and testing on Safari and Firefox.
 
 **Later** (agreed, not started)
