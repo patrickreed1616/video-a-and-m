@@ -50,13 +50,13 @@ const matches = (t: MusicTrack, q: string) => {
 };
 
 // ---------------------------------------------------------------------------
-// Curated catalog: src/music/catalog.json (metadata only, ~100 real CC BY tracks).
-// The audio is hosted OUTSIDE the app bundle: <baseUrl>/<file>, where baseUrl comes from
-// VITE_MUSIC_BASE_URL at build time or catalog.hosting.baseUrl. Until it is set, tracks are
-// browsable and credited, Kevin MacLeod previews stream from incompetech.com, and adding to
-// the timeline is disabled (the origins don't send CORS headers and ccMixter blocks hotlinking).
+// Curated catalog: src/music/catalog.json (metadata only, 103 real CC BY tracks).
+// The audio is hosted OUTSIDE the app bundle, on GitHub Pages (repo patrickreed1616/video-a-and-m-music):
+// <baseUrl>/<file>, where baseUrl is VITE_MUSIC_BASE_URL at build time or catalog.hosting.baseUrl.
+// Without a base URL, tracks stay browsable and credited, Kevin MacLeod previews stream from
+// incompetech.com, and adding to the timeline is disabled (the original sites send no CORS headers).
 
-export interface CatalogStem { name: string; url: string; format: string }
+export interface CatalogStem { name: string; file: string }
 export interface CatalogTrack {
   id: string; title: string; artist: string; source: 'incompetech' | 'ccmixter';
   sourceUrl: string; license: string; licenseUrl: string;
@@ -67,7 +67,7 @@ export interface CatalogTrack {
 }
 export interface Catalog {
   version: number; generated: string; note: string;
-  hosting: { status: string; baseUrl: string | null };
+  hosting: { status: string; baseUrl: string | null; repo?: string; encoding?: string };
   genres: { id: GenreId; label: string }[];
   moods: { id: MoodId; label: string }[];
   energies: { id: EnergyId; label: string }[];

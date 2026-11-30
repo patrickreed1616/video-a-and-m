@@ -1,10 +1,12 @@
 {
  "version": 1,
  "generated": "2026-11-30",
- "note": "Real tracks only. Every entry was checked on its source page on the date in \"verified\". Allowed licenses: CC BY 3.0 / CC BY 4.0 (attribution required; credits are generated from this file). The audio is NOT in the app bundle: set hosting.baseUrl (or VITE_MUSIC_BASE_URL) once the files are uploaded; each track is then served from <baseUrl>/<file>.",
+ "note": "Real tracks only. Every entry was checked on its source page on the date in \"verified\". Allowed licenses: CC BY 3.0 / CC BY 4.0 (attribution required; credits are generated from this file). The audio is not in the app bundle: it is served from GitHub Pages at <hosting.baseUrl>/<file> (override with VITE_MUSIC_BASE_URL); stems at <baseUrl>/<stems[i].file>.",
  "hosting": {
-  "status": "not-uploaded",
-  "baseUrl": null
+  "status": "hosted",
+  "baseUrl": "https://patrickreed1616.github.io/video-a-and-m-music/audio",
+  "repo": "https://github.com/patrickreed1616/video-a-and-m-music",
+  "encoding": "MP3 128 kbps 44.1 kHz (re-encoded from the source files; CC BY permits this with attribution)"
  },
  "genres": [
   {
@@ -1253,19 +1255,72 @@
    "stemsUrl": "https://ccmixter.org/files/doxent/45486",
    "stems": [
     {
-     "name": "Stems1",
-     "url": "https://ccmixter.org/content/doxent/doxent_-_Forgotten_Land.zip",
-     "format": "zip"
+     "name": "bowed guitar",
+     "file": "stems/cc-45486/000-bowed-guitar.mp3"
     },
     {
-     "name": "Stems2",
-     "url": "https://ccmixter.org/content/doxent/doxent_-_Forgotten_Land_1.zip",
-     "format": "zip"
+     "name": "bowed",
+     "file": "stems/cc-45486/001-bowed.mp3"
     },
     {
-     "name": "Stems3",
-     "url": "https://ccmixter.org/content/doxent/doxent_-_Forgotten_Land_2.zip",
-     "format": "zip"
+     "name": "celesta",
+     "file": "stems/cc-45486/002-celesta.mp3"
+    },
+    {
+     "name": "cello",
+     "file": "stems/cc-45486/003-cello.mp3"
+    },
+    {
+     "name": "elgtr-dry",
+     "file": "stems/cc-45486/004-elgtr-dry.mp3"
+    },
+    {
+     "name": "elgtt-dry5th",
+     "file": "stems/cc-45486/005-elgtt-dry5th.mp3"
+    },
+    {
+     "name": "fiddle",
+     "file": "stems/cc-45486/006-fiddle.mp3"
+    },
+    {
+     "name": "glimmer guit",
+     "file": "stems/cc-45486/007-glimmer-guit.mp3"
+    },
+    {
+     "name": "samorost",
+     "file": "stems/cc-45486/008-samorost.mp3"
+    },
+    {
+     "name": "strings",
+     "file": "stems/cc-45486/009-strings.mp3"
+    },
+    {
+     "name": "tubular bells",
+     "file": "stems/cc-45486/010-tubular-bells.mp3"
+    },
+    {
+     "name": "whistle",
+     "file": "stems/cc-45486/011-whistle.mp3"
+    },
+    {
+     "name": "whistle5th",
+     "file": "stems/cc-45486/012-whistle5th.mp3"
+    },
+    {
+     "name": "drone",
+     "file": "stems/cc-45486/013-drone.mp3"
+    },
+    {
+     "name": "piano",
+     "file": "stems/cc-45486/014-piano.mp3"
+    },
+    {
+     "name": "guitar1-fx",
+     "file": "stems/cc-45486/015-guitar1-fx.mp3"
+    },
+    {
+     "name": "guitar2-fx",
+     "file": "stems/cc-45486/016-guitar2-fx.mp3"
     }
    ],
    "featuring": "Gurdonark, Joanne Gabriel",
@@ -1344,48 +1399,39 @@
    "stems": [
     {
      "name": "Bass",
-     "url": "https://ccmixter.org/content/tobias_weber/tobias_weber_-_The_Stabbed_Peach_(Instrumental)_1.flac",
-     "format": "flac"
+     "file": "stems/cc-56615/017-bass.mp3"
     },
     {
      "name": "FX1",
-     "url": "https://ccmixter.org/content/tobias_weber/tobias_weber_-_The_Stabbed_Peach_(Instrumental)_2.flac",
-     "format": "flac"
+     "file": "stems/cc-56615/018-fx1.mp3"
     },
     {
      "name": "FX2",
-     "url": "https://ccmixter.org/content/tobias_weber/tobias_weber_-_The_Stabbed_Peach_(Instrumental)_3.flac",
-     "format": "flac"
+     "file": "stems/cc-56615/019-fx2.mp3"
     },
     {
      "name": "FX3",
-     "url": "https://ccmixter.org/content/tobias_weber/tobias_weber_-_The_Stabbed_Peach_(Instrumental)_4.flac",
-     "format": "flac"
+     "file": "stems/cc-56615/020-fx3.mp3"
     },
     {
      "name": "FX4",
-     "url": "https://ccmixter.org/content/tobias_weber/tobias_weber_-_The_Stabbed_Peach_(Instrumental)_5.flac",
-     "format": "flac"
+     "file": "stems/cc-56615/021-fx4.mp3"
     },
     {
      "name": "FX5",
-     "url": "https://ccmixter.org/content/tobias_weber/tobias_weber_-_The_Stabbed_Peach_(Instrumental)_6.flac",
-     "format": "flac"
+     "file": "stems/cc-56615/022-fx5.mp3"
     },
     {
      "name": "Guitar",
-     "url": "https://ccmixter.org/content/tobias_weber/tobias_weber_-_The_Stabbed_Peach_(Instrumental)_7.flac",
-     "format": "flac"
+     "file": "stems/cc-56615/023-guitar.mp3"
     },
     {
      "name": "Pad",
-     "url": "https://ccmixter.org/content/tobias_weber/tobias_weber_-_The_Stabbed_Peach_(Instrumental)_8.flac",
-     "format": "flac"
+     "file": "stems/cc-56615/024-pad.mp3"
     },
     {
      "name": "Strings",
-     "url": "https://ccmixter.org/content/tobias_weber/tobias_weber_-_The_Stabbed_Peach_(Instrumental)_9.flac",
-     "format": "flac"
+     "file": "stems/cc-56615/025-strings.mp3"
     }
    ],
    "credit": "\"The Stabbed Peach (Instrumental)\" by Aussens@iter (c) copyright 2017\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/tobias_weber/56615",
@@ -1463,68 +1509,55 @@
    "stems": [
     {
      "name": "drums",
-     "url": "https://ccmixter.org/content/airtone/airtone_-_H2O_instrumental_1.mp3",
-     "format": "mp3"
+     "file": "stems/cc-33469/026-drums.mp3"
     },
     {
      "name": "collision1",
-     "url": "https://ccmixter.org/content/airtone/airtone_-_H2O_instrumental_2.mp3",
-     "format": "mp3"
+     "file": "stems/cc-33469/027-collision1.mp3"
     },
     {
      "name": "piano2",
-     "url": "https://ccmixter.org/content/airtone/airtone_-_H2O_instrumental_3.mp3",
-     "format": "mp3"
+     "file": "stems/cc-33469/028-piano2.mp3"
     },
     {
      "name": "tension3",
-     "url": "https://ccmixter.org/content/airtone/airtone_-_H2O_instrumental_4.mp3",
-     "format": "mp3"
+     "file": "stems/cc-33469/029-tension3.mp3"
     },
     {
      "name": "piano1",
-     "url": "https://ccmixter.org/content/airtone/airtone_-_H2O_instrumental_5.mp3",
-     "format": "mp3"
+     "file": "stems/cc-33469/030-piano1.mp3"
     },
     {
      "name": "guitar3",
-     "url": "https://ccmixter.org/content/airtone/airtone_-_H2O_instrumental_6.mp3",
-     "format": "mp3"
+     "file": "stems/cc-33469/031-guitar3.mp3"
     },
     {
      "name": "collision3",
-     "url": "https://ccmixter.org/content/airtone/airtone_-_H2O_instrumental_7.mp3",
-     "format": "mp3"
+     "file": "stems/cc-33469/032-collision3.mp3"
     },
     {
      "name": "guitar2",
-     "url": "https://ccmixter.org/content/airtone/airtone_-_H2O_instrumental_8.mp3",
-     "format": "mp3"
+     "file": "stems/cc-33469/033-guitar2.mp3"
     },
     {
      "name": "bass",
-     "url": "https://ccmixter.org/content/airtone/airtone_-_H2O_instrumental_9.mp3",
-     "format": "mp3"
+     "file": "stems/cc-33469/034-bass.mp3"
     },
     {
      "name": "tension2",
-     "url": "https://ccmixter.org/content/airtone/airtone_-_H2O_instrumental_10.mp3",
-     "format": "mp3"
+     "file": "stems/cc-33469/035-tension2.mp3"
     },
     {
      "name": "guitar1",
-     "url": "https://ccmixter.org/content/airtone/airtone_-_H2O_instrumental_11.mp3",
-     "format": "mp3"
+     "file": "stems/cc-33469/036-guitar1.mp3"
     },
     {
      "name": "tension1",
-     "url": "https://ccmixter.org/content/airtone/airtone_-_H2O_instrumental_12.mp3",
-     "format": "mp3"
+     "file": "stems/cc-33469/037-tension1.mp3"
     },
     {
      "name": "collision2",
-     "url": "https://ccmixter.org/content/airtone/airtone_-_H2O_instrumental_13.mp3",
-     "format": "mp3"
+     "file": "stems/cc-33469/038-collision2.mp3"
     }
    ],
    "credit": "\"H2O instrumental\" by airtone (c) copyright 2011\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/airtone/33469",
@@ -1750,28 +1783,23 @@
    "stems": [
     {
      "name": "Stems-Piano",
-     "url": "https://ccmixter.org/content/geoffpeters/geoffpeters_-_Video_Movie_Game.flac",
-     "format": "flac"
+     "file": "stems/cc-49660/039-stems-piano.mp3"
     },
     {
      "name": "Stems-Beat",
-     "url": "https://ccmixter.org/content/geoffpeters/geoffpeters_-_Video_Movie_Game_6.flac",
-     "format": "flac"
+     "file": "stems/cc-49660/040-stems-beat.mp3"
     },
     {
      "name": "Stems-Synth Riff",
-     "url": "https://ccmixter.org/content/geoffpeters/geoffpeters_-_Video_Movie_Game_7.flac",
-     "format": "flac"
+     "file": "stems/cc-49660/041-stems-synth-riff.mp3"
     },
     {
      "name": "Stems-Strings",
-     "url": "https://ccmixter.org/content/geoffpeters/geoffpeters_-_Video_Movie_Game_5.flac",
-     "format": "flac"
+     "file": "stems/cc-49660/042-stems-strings.mp3"
     },
     {
      "name": "Stems-Dist synth",
-     "url": "https://ccmixter.org/content/geoffpeters/geoffpeters_-_Video_Movie_Game_1.flac",
-     "format": "flac"
+     "file": "stems/cc-49660/043-stems-dist-synth.mp3"
     }
    ],
    "credit": "\"Video Movie Game\" by geoffpeters (c) copyright 2015\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/geoffpeters/49660",
@@ -1898,14 +1926,16 @@
    "stemsUrl": "https://ccmixter.org/files/gurdonark/30189",
    "stems": [
     {
-     "name": "wave zip",
-     "url": "https://ccmixter.org/content/gurdonark/gurdonark_-_Awaken.zip",
-     "format": "zip"
+     "name": "Awaken Stem 1 by gurdonark",
+     "file": "stems/cc-30189/044-awaken-stem-1-by-gurdonark.mp3"
     },
     {
-     "name": "Awaken stems",
-     "url": "https://ccmixter.org/content/gurdonark/gurdonark_-_Awaken_1.zip",
-     "format": "zip"
+     "name": "Awaken Stem 2 by gurdonark",
+     "file": "stems/cc-30189/045-awaken-stem-2-by-gurdonark.mp3"
+    },
+    {
+     "name": "Awaken stem 3 by gurdonark",
+     "file": "stems/cc-30189/046-awaken-stem-3-by-gurdonark.mp3"
     }
    ],
    "credit": "\"Awaken\" by gurdonark (c) copyright 2011\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/gurdonark/30189",
@@ -2009,23 +2039,19 @@
    "stems": [
     {
      "name": "synths",
-     "url": "https://ccmixter.org/content/airtone/airtone_-_bsides.mp3",
-     "format": "mp3"
+     "file": "stems/cc-66822/047-synths.mp3"
     },
     {
      "name": "drones",
-     "url": "https://ccmixter.org/content/airtone/airtone_-_bsides_1.mp3",
-     "format": "mp3"
+     "file": "stems/cc-66822/048-drones.mp3"
     },
     {
      "name": "sax",
-     "url": "https://ccmixter.org/content/airtone/airtone_-_bsides_2.mp3",
-     "format": "mp3"
+     "file": "stems/cc-66822/049-sax.mp3"
     },
     {
      "name": "drums",
-     "url": "https://ccmixter.org/content/airtone/airtone_-_bsides_3.mp3",
-     "format": "mp3"
+     "file": "stems/cc-66822/050-drums.mp3"
     }
    ],
    "credit": "\"bsides\" by airtone (c) copyright 2023\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/airtone/66822",
@@ -2198,13 +2224,11 @@
    "stems": [
     {
      "name": "Drums, Bass, Rhythm Guita",
-     "url": "https://ccmixter.org/content/ramblinglibrarian/ramblinglibrarian_-_Dollheads_3.mp3",
-     "format": "mp3"
+     "file": "stems/cc-25202/051-drums-bass-rhythm-guita.mp3"
     },
     {
      "name": "Lead Guitars",
-     "url": "https://ccmixter.org/content/ramblinglibrarian/ramblinglibrarian_-_Dollheads_1.mp3",
-     "format": "mp3"
+     "file": "stems/cc-25202/052-lead-guitars.mp3"
     }
    ],
    "credit": "\"Dollheads\" by Ivan Chew (c) copyright 2010\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/ramblinglibrarian/25202",
@@ -2257,9 +2281,20 @@
    "stemsUrl": "https://ccmixter.org/files/admiralbob77/33304",
    "stems": [
     {
-     "name": "stems",
-     "url": "https://ccmixter.org/content/admiralbob77/admiralbob77_-_The_Broken.zip",
-     "format": "zip"
+     "name": "chimes",
+     "file": "stems/cc-33304/053-chimes.mp3"
+    },
+    {
+     "name": "mando",
+     "file": "stems/cc-33304/054-mando.mp3"
+    },
+    {
+     "name": "Tele",
+     "file": "stems/cc-33304/055-tele.mp3"
+    },
+    {
+     "name": "Thundershakerwav",
+     "file": "stems/cc-33304/056-thundershakerwav.mp3"
     }
    ],
    "featuring": "jeris",
@@ -2338,9 +2373,20 @@
    "stemsUrl": "https://ccmixter.org/files/ramblinglibrarian/41284",
    "stems": [
     {
-     "name": "Guitars",
-     "url": "https://ccmixter.org/content/ramblinglibrarian/ramblinglibrarian_-_I_Have_Often_Told_You_Stories_(guitar_instrumental).zip",
-     "format": "zip"
+     "name": "IHOTYS - guitar1",
+     "file": "stems/cc-41284/057-ihotys-guitar1.mp3"
+    },
+    {
+     "name": "IHOTYS - guitar2",
+     "file": "stems/cc-41284/058-ihotys-guitar2.mp3"
+    },
+    {
+     "name": "IHOTYS - guitar3",
+     "file": "stems/cc-41284/059-ihotys-guitar3.mp3"
+    },
+    {
+     "name": "IHOTYS - rhythm guitar",
+     "file": "stems/cc-41284/060-ihotys-rhythm-guitar.mp3"
     }
    ],
    "credit": "\"I Have Often Told You Stories (guitar instrumental)\" by Ivan Chew (c) copyright 2013\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/ramblinglibrarian/41284",
@@ -2418,9 +2464,44 @@
    "stemsUrl": "https://ccmixter.org/files/hansatom/35912",
    "stems": [
     {
-     "name": "stems a to b",
-     "url": "https://ccmixter.org/content/hansatom/hansatom_-_Spatial_voyage_from_A_to_B.zip",
-     "format": "zip"
+     "name": "bass",
+     "file": "stems/cc-35912/061-bass.mp3"
+    },
+    {
+     "name": "cello",
+     "file": "stems/cc-35912/062-cello.mp3"
+    },
+    {
+     "name": "choir",
+     "file": "stems/cc-35912/063-choir.mp3"
+    },
+    {
+     "name": "fm bells",
+     "file": "stems/cc-35912/064-fm-bells.mp3"
+    },
+    {
+     "name": "horn",
+     "file": "stems/cc-35912/065-horn.mp3"
+    },
+    {
+     "name": "percussion 135bpm",
+     "file": "stems/cc-35912/066-percussion-135bpm.mp3"
+    },
+    {
+     "name": "synth pad",
+     "file": "stems/cc-35912/067-synth-pad.mp3"
+    },
+    {
+     "name": "violins1",
+     "file": "stems/cc-35912/068-violins1.mp3"
+    },
+    {
+     "name": "violins2",
+     "file": "stems/cc-35912/069-violins2.mp3"
+    },
+    {
+     "name": "violins3",
+     "file": "stems/cc-35912/070-violins3.mp3"
     }
    ],
    "credit": "\"Spatial voyage from A to B\" by Hans Atom (c) copyright 2012\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/hansatom/35912",
@@ -2448,9 +2529,16 @@
    "stemsUrl": "https://ccmixter.org/files/Pitx/15328",
    "stems": [
     {
-     "name": "Guitars & bass",
-     "url": "https://ccmixter.org/content/Pitx/Pitx_-_Kokokur.zip",
-     "format": "zip"
+     "name": "Pitx-Kokokur-solo-electric-guitar-120bpm",
+     "file": "stems/cc-15328/071-pitx-kokokur-solo-electric-guitar-120bpm.mp3"
+    },
+    {
+     "name": "Pitx-Kokokur-bass-120bpm",
+     "file": "stems/cc-15328/072-pitx-kokokur-bass-120bpm.mp3"
+    },
+    {
+     "name": "Pitx-Kokokur-rythm-electric-guitar-120bpm",
+     "file": "stems/cc-15328/073-pitx-kokokur-rythm-electric-guitar-120bpm.mp3"
     }
    ],
    "credit": "\"Kokokur\" by Pitx (c) copyright 2008\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/Pitx/15328",
@@ -2504,23 +2592,19 @@
    "stems": [
     {
      "name": "guitars - right",
-     "url": "https://ccmixter.org/content/ramblinglibrarian/ramblinglibrarian_-_All_Alone_(instrumental).mp3",
-     "format": "mp3"
+     "file": "stems/cc-33233/074-guitars-right.mp3"
     },
     {
      "name": "bass",
-     "url": "https://ccmixter.org/content/ramblinglibrarian/ramblinglibrarian_-_All_Alone_(instrumental)_4.mp3",
-     "format": "mp3"
+     "file": "stems/cc-33233/075-bass.mp3"
     },
     {
      "name": "guitars - left",
-     "url": "https://ccmixter.org/content/ramblinglibrarian/ramblinglibrarian_-_All_Alone_(instrumental)_3.mp3",
-     "format": "mp3"
+     "file": "stems/cc-33233/076-guitars-left.mp3"
     },
     {
      "name": "Drums",
-     "url": "https://ccmixter.org/content/ramblinglibrarian/ramblinglibrarian_-_All_Alone_(instrumental)_1.mp3",
-     "format": "mp3"
+     "file": "stems/cc-33233/077-drums.mp3"
     }
    ],
    "credit": "\"All Alone (instrumental)\" by Ivan Chew (c) copyright 2011\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/ramblinglibrarian/33233",
@@ -2597,103 +2681,83 @@
    "stems": [
     {
      "name": "bass",
-     "url": "https://ccmixter.org/content/Blue_Wave_Theory/Blue_Wave_Theory_-_Greensleeves_20.flac",
-     "format": "flac"
+     "file": "stems/cc-59109/078-bass.mp3"
     },
     {
      "name": "bau woah guitar",
-     "url": "https://ccmixter.org/content/Blue_Wave_Theory/Blue_Wave_Theory_-_Greensleeves.flac",
-     "format": "flac"
+     "file": "stems/cc-59109/079-bau-woah-guitar.mp3"
     },
     {
      "name": "chorus guitar",
-     "url": "https://ccmixter.org/content/Blue_Wave_Theory/Blue_Wave_Theory_-_Greensleeves_1.flac",
-     "format": "flac"
+     "file": "stems/cc-59109/080-chorus-guitar.mp3"
     },
     {
      "name": "chorus lead guitar",
-     "url": "https://ccmixter.org/content/Blue_Wave_Theory/Blue_Wave_Theory_-_Greensleeves_2.flac",
-     "format": "flac"
+     "file": "stems/cc-59109/081-chorus-lead-guitar.mp3"
     },
     {
      "name": "chorus tremolo picked gui",
-     "url": "https://ccmixter.org/content/Blue_Wave_Theory/Blue_Wave_Theory_-_Greensleeves_3.flac",
-     "format": "flac"
+     "file": "stems/cc-59109/082-chorus-tremolo-picked-gui.mp3"
     },
     {
      "name": "drum reverb",
-     "url": "https://ccmixter.org/content/Blue_Wave_Theory/Blue_Wave_Theory_-_Greensleeves_4.flac",
-     "format": "flac"
+     "file": "stems/cc-59109/083-drum-reverb.mp3"
     },
     {
      "name": "interlude guitar",
-     "url": "https://ccmixter.org/content/Blue_Wave_Theory/Blue_Wave_Theory_-_Greensleeves_5.flac",
-     "format": "flac"
+     "file": "stems/cc-59109/084-interlude-guitar.mp3"
     },
     {
      "name": "interlude mellow guitar",
-     "url": "https://ccmixter.org/content/Blue_Wave_Theory/Blue_Wave_Theory_-_Greensleeves_6.flac",
-     "format": "flac"
+     "file": "stems/cc-59109/085-interlude-mellow-guitar.mp3"
     },
     {
      "name": "kick",
-     "url": "https://ccmixter.org/content/Blue_Wave_Theory/Blue_Wave_Theory_-_Greensleeves_7.flac",
-     "format": "flac"
+     "file": "stems/cc-59109/086-kick.mp3"
     },
     {
      "name": "long verb guitar",
-     "url": "https://ccmixter.org/content/Blue_Wave_Theory/Blue_Wave_Theory_-_Greensleeves_8.flac",
-     "format": "flac"
+     "file": "stems/cc-59109/087-long-verb-guitar.mp3"
     },
     {
      "name": "overheads",
-     "url": "https://ccmixter.org/content/Blue_Wave_Theory/Blue_Wave_Theory_-_Greensleeves_9.flac",
-     "format": "flac"
+     "file": "stems/cc-59109/088-overheads.mp3"
     },
     {
      "name": "short reverb guitar",
-     "url": "https://ccmixter.org/content/Blue_Wave_Theory/Blue_Wave_Theory_-_Greensleeves_10.flac",
-     "format": "flac"
+     "file": "stems/cc-59109/089-short-reverb-guitar.mp3"
     },
     {
      "name": "snare",
-     "url": "https://ccmixter.org/content/Blue_Wave_Theory/Blue_Wave_Theory_-_Greensleeves_11.flac",
-     "format": "flac"
+     "file": "stems/cc-59109/090-snare.mp3"
     },
     {
      "name": "tom 1",
-     "url": "https://ccmixter.org/content/Blue_Wave_Theory/Blue_Wave_Theory_-_Greensleeves_12.flac",
-     "format": "flac"
+     "file": "stems/cc-59109/091-tom-1.mp3"
     },
     {
      "name": "tom 2",
-     "url": "https://ccmixter.org/content/Blue_Wave_Theory/Blue_Wave_Theory_-_Greensleeves_13.flac",
-     "format": "flac"
+     "file": "stems/cc-59109/092-tom-2.mp3"
     },
     {
      "name": "tremolo picked guitar ove",
-     "url": "https://ccmixter.org/content/Blue_Wave_Theory/Blue_Wave_Theory_-_Greensleeves_14.flac",
-     "format": "flac"
+     "file": "stems/cc-59109/093-tremolo-picked-guitar-ove.mp3"
     },
     {
      "name": "verse guitar",
-     "url": "https://ccmixter.org/content/Blue_Wave_Theory/Blue_Wave_Theory_-_Greensleeves_15.flac",
-     "format": "flac"
+     "file": "stems/cc-59109/094-verse-guitar.mp3"
     },
     {
      "name": "verse lead guitar",
-     "url": "https://ccmixter.org/content/Blue_Wave_Theory/Blue_Wave_Theory_-_Greensleeves_16.flac",
-     "format": "flac"
+     "file": "stems/cc-59109/095-verse-lead-guitar.mp3"
     },
     {
      "name": "vibrato tremolo picked gu",
-     "url": "https://ccmixter.org/content/Blue_Wave_Theory/Blue_Wave_Theory_-_Greensleeves_17.flac",
-     "format": "flac"
+     "file": "stems/cc-59109/096-vibrato-tremolo-picked-gu.mp3"
     },
     {
      "name": "walk down double guitar",
-     "url": "https://ccmixter.org/content/Blue_Wave_Theory/Blue_Wave_Theory_-_Greensleeves_18.flac",
-     "format": "flac"
+     "file": "stems/cc-59109/097-walk-down-double-guitar.mp3"
     }
    ],
    "credit": "\"Greensleeves\" by Blue_Wave_Theory (c) copyright 2019\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/Blue_Wave_Theory/59109",
@@ -2722,23 +2786,19 @@
    "stems": [
     {
      "name": "Bass",
-     "url": "https://ccmixter.org/content/Wired_Ant/Wired_Ant_-_Dry_the_hells_are_4.mp3",
-     "format": "mp3"
+     "file": "stems/cc-33868/098-bass.mp3"
     },
     {
      "name": "Dobro",
-     "url": "https://ccmixter.org/content/Wired_Ant/Wired_Ant_-_Dry_the_hells_are_5.mp3",
-     "format": "mp3"
+     "file": "stems/cc-33868/099-dobro.mp3"
     },
     {
      "name": "drums",
-     "url": "https://ccmixter.org/content/Wired_Ant/Wired_Ant_-_Dry_the_hells_are_1.mp3",
-     "format": "mp3"
+     "file": "stems/cc-33868/100-drums.mp3"
     },
     {
      "name": "Guitar",
-     "url": "https://ccmixter.org/content/Wired_Ant/Wired_Ant_-_Dry_the_hells_are_2.mp3",
-     "format": "mp3"
+     "file": "stems/cc-33868/101-guitar.mp3"
     }
    ],
    "credit": "\"Dry the hells are\" by Wired Ant (c) copyright 2011\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/Wired_Ant/33868",
@@ -2767,63 +2827,51 @@
    "stems": [
     {
      "name": "Bass",
-     "url": "https://ccmixter.org/content/tobias_weber/tobias_weber_-_Al-Gore-Rhythm_(Instrumental)_13.flac",
-     "format": "flac"
+     "file": "stems/cc-57770/102-bass.mp3"
     },
     {
      "name": "Clean Guitar (left)",
-     "url": "https://ccmixter.org/content/tobias_weber/tobias_weber_-_Al-Gore-Rhythm_(Instrumental).flac",
-     "format": "flac"
+     "file": "stems/cc-57770/103-clean-guitar-left.mp3"
     },
     {
      "name": "Clean Guitar (right)",
-     "url": "https://ccmixter.org/content/tobias_weber/tobias_weber_-_Al-Gore-Rhythm_(Instrumental)_1.flac",
-     "format": "flac"
+     "file": "stems/cc-57770/104-clean-guitar-right.mp3"
     },
     {
      "name": "Crunch Guitar (left)",
-     "url": "https://ccmixter.org/content/tobias_weber/tobias_weber_-_Al-Gore-Rhythm_(Instrumental)_2.flac",
-     "format": "flac"
+     "file": "stems/cc-57770/105-crunch-guitar-left.mp3"
     },
     {
      "name": "Crunch Guitar (right)",
-     "url": "https://ccmixter.org/content/tobias_weber/tobias_weber_-_Al-Gore-Rhythm_(Instrumental)_3.flac",
-     "format": "flac"
+     "file": "stems/cc-57770/106-crunch-guitar-right.mp3"
     },
     {
      "name": "Drums",
-     "url": "https://ccmixter.org/content/tobias_weber/tobias_weber_-_Al-Gore-Rhythm_(Instrumental)_4.flac",
-     "format": "flac"
+     "file": "stems/cc-57770/107-drums.mp3"
     },
     {
      "name": "Guitar Solo A",
-     "url": "https://ccmixter.org/content/tobias_weber/tobias_weber_-_Al-Gore-Rhythm_(Instrumental)_5.flac",
-     "format": "flac"
+     "file": "stems/cc-57770/108-guitar-solo-a.mp3"
     },
     {
      "name": "Guitar Solo B",
-     "url": "https://ccmixter.org/content/tobias_weber/tobias_weber_-_Al-Gore-Rhythm_(Instrumental)_6.flac",
-     "format": "flac"
+     "file": "stems/cc-57770/109-guitar-solo-b.mp3"
     },
     {
      "name": "Guitar Solo C",
-     "url": "https://ccmixter.org/content/tobias_weber/tobias_weber_-_Al-Gore-Rhythm_(Instrumental)_7.flac",
-     "format": "flac"
+     "file": "stems/cc-57770/110-guitar-solo-c.mp3"
     },
     {
      "name": "Organ",
-     "url": "https://ccmixter.org/content/tobias_weber/tobias_weber_-_Al-Gore-Rhythm_(Instrumental)_8.flac",
-     "format": "flac"
+     "file": "stems/cc-57770/111-organ.mp3"
     },
     {
      "name": "Synthesizer",
-     "url": "https://ccmixter.org/content/tobias_weber/tobias_weber_-_Al-Gore-Rhythm_(Instrumental)_9.flac",
-     "format": "flac"
+     "file": "stems/cc-57770/112-synthesizer.mp3"
     },
     {
      "name": "Rhodes",
-     "url": "https://ccmixter.org/content/tobias_weber/tobias_weber_-_Al-Gore-Rhythm_(Instrumental)_10.flac",
-     "format": "flac"
+     "file": "stems/cc-57770/113-rhodes.mp3"
     }
    ],
    "credit": "\"Al-Gore-Rhythm (Instrumental)\" by Aussens@iter (c) copyright 2018\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/tobias_weber/57770",
@@ -2852,28 +2900,23 @@
    "stems": [
     {
      "name": "Guitar left",
-     "url": "https://ccmixter.org/content/jaspertine/jaspertine_-_BodyMonster_1.mp3",
-     "format": "mp3"
+     "file": "stems/cc-66191/114-guitar-left.mp3"
     },
     {
      "name": "Guitar right",
-     "url": "https://ccmixter.org/content/jaspertine/jaspertine_-_BodyMonster_2.mp3",
-     "format": "mp3"
+     "file": "stems/cc-66191/115-guitar-right.mp3"
     },
     {
      "name": "Drums",
-     "url": "https://ccmixter.org/content/jaspertine/jaspertine_-_BodyMonster_3.mp3",
-     "format": "mp3"
+     "file": "stems/cc-66191/116-drums.mp3"
     },
     {
      "name": "Bass",
-     "url": "https://ccmixter.org/content/jaspertine/jaspertine_-_BodyMonster_4.mp3",
-     "format": "mp3"
+     "file": "stems/cc-66191/117-bass.mp3"
     },
     {
      "name": "Organ",
-     "url": "https://ccmixter.org/content/jaspertine/jaspertine_-_BodyMonster_5.mp3",
-     "format": "mp3"
+     "file": "stems/cc-66191/118-organ.mp3"
     }
    ],
    "credit": "\"BodyMonster\" by jaspertine (c) copyright 2023\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/jaspertine/66191",
@@ -2902,33 +2945,27 @@
    "stems": [
     {
      "name": "drums percussions",
-     "url": "https://ccmixter.org/content/JeffSpeed68/JeffSpeed68_-_Two_Men_Blues_1.flac",
-     "format": "flac"
+     "file": "stems/cc-53617/119-drums-percussions.mp3"
     },
     {
      "name": "e solo",
-     "url": "https://ccmixter.org/content/JeffSpeed68/JeffSpeed68_-_Two_Men_Blues_3.flac",
-     "format": "flac"
+     "file": "stems/cc-53617/120-e-solo.mp3"
     },
     {
      "name": "rig",
-     "url": "https://ccmixter.org/content/JeffSpeed68/JeffSpeed68_-_Two_Men_Blues_4.flac",
-     "format": "flac"
+     "file": "stems/cc-53617/121-rig.mp3"
     },
     {
      "name": "b3_03",
-     "url": "https://ccmixter.org/content/JeffSpeed68/JeffSpeed68_-_Two_Men_Blues_5.flac",
-     "format": "flac"
+     "file": "stems/cc-53617/122-b3-03.mp3"
     },
     {
      "name": "b3 ending",
-     "url": "https://ccmixter.org/content/JeffSpeed68/JeffSpeed68_-_Two_Men_Blues_6.flac",
-     "format": "flac"
+     "file": "stems/cc-53617/123-b3-ending.mp3"
     },
     {
      "name": "bass",
-     "url": "https://ccmixter.org/content/JeffSpeed68/JeffSpeed68_-_Two_Men_Blues_7.flac",
-     "format": "flac"
+     "file": "stems/cc-53617/124-bass.mp3"
     }
    ],
    "featuring": "Admiral Bob",
@@ -2958,93 +2995,75 @@
    "stems": [
     {
      "name": "bass left",
-     "url": "https://ccmixter.org/content/JohnFletcher/JohnFletcher_-_Voices_18.mp3",
-     "format": "mp3"
+     "file": "stems/cc-55949/125-bass-left.mp3"
     },
     {
      "name": "bass right",
-     "url": "https://ccmixter.org/content/JohnFletcher/JohnFletcher_-_Voices_19.mp3",
-     "format": "mp3"
+     "file": "stems/cc-55949/126-bass-right.mp3"
     },
     {
      "name": "clean guitar left",
-     "url": "https://ccmixter.org/content/JohnFletcher/JohnFletcher_-_Voices_1.mp3",
-     "format": "mp3"
+     "file": "stems/cc-55949/127-clean-guitar-left.mp3"
     },
     {
      "name": "clean guitar right",
-     "url": "https://ccmixter.org/content/JohnFletcher/JohnFletcher_-_Voices_2.mp3",
-     "format": "mp3"
+     "file": "stems/cc-55949/128-clean-guitar-right.mp3"
     },
     {
      "name": "Drums left",
-     "url": "https://ccmixter.org/content/JohnFletcher/JohnFletcher_-_Voices_3.mp3",
-     "format": "mp3"
+     "file": "stems/cc-55949/129-drums-left.mp3"
     },
     {
      "name": "Drums right",
-     "url": "https://ccmixter.org/content/JohnFletcher/JohnFletcher_-_Voices_4.mp3",
-     "format": "mp3"
+     "file": "stems/cc-55949/130-drums-right.mp3"
     },
     {
      "name": "guitar swell left",
-     "url": "https://ccmixter.org/content/JohnFletcher/JohnFletcher_-_Voices_5.mp3",
-     "format": "mp3"
+     "file": "stems/cc-55949/131-guitar-swell-left.mp3"
     },
     {
      "name": "guitar swell right",
-     "url": "https://ccmixter.org/content/JohnFletcher/JohnFletcher_-_Voices_6.mp3",
-     "format": "mp3"
+     "file": "stems/cc-55949/132-guitar-swell-right.mp3"
     },
     {
      "name": "keys left",
-     "url": "https://ccmixter.org/content/JohnFletcher/JohnFletcher_-_Voices_7.mp3",
-     "format": "mp3"
+     "file": "stems/cc-55949/133-keys-left.mp3"
     },
     {
      "name": "keys right",
-     "url": "https://ccmixter.org/content/JohnFletcher/JohnFletcher_-_Voices_8.mp3",
-     "format": "mp3"
+     "file": "stems/cc-55949/134-keys-right.mp3"
     },
     {
      "name": "lead guitar left",
-     "url": "https://ccmixter.org/content/JohnFletcher/JohnFletcher_-_Voices_9.mp3",
-     "format": "mp3"
+     "file": "stems/cc-55949/135-lead-guitar-left.mp3"
     },
     {
      "name": "lead guitar right",
-     "url": "https://ccmixter.org/content/JohnFletcher/JohnFletcher_-_Voices_10.mp3",
-     "format": "mp3"
+     "file": "stems/cc-55949/136-lead-guitar-right.mp3"
     },
     {
      "name": "lead synth left",
-     "url": "https://ccmixter.org/content/JohnFletcher/JohnFletcher_-_Voices_11.mp3",
-     "format": "mp3"
+     "file": "stems/cc-55949/137-lead-synth-left.mp3"
     },
     {
      "name": "lead synth right",
-     "url": "https://ccmixter.org/content/JohnFletcher/JohnFletcher_-_Voices_12.mp3",
-     "format": "mp3"
+     "file": "stems/cc-55949/138-lead-synth-right.mp3"
     },
     {
      "name": "organ left",
-     "url": "https://ccmixter.org/content/JohnFletcher/JohnFletcher_-_Voices_13.mp3",
-     "format": "mp3"
+     "file": "stems/cc-55949/139-organ-left.mp3"
     },
     {
      "name": "organ right",
-     "url": "https://ccmixter.org/content/JohnFletcher/JohnFletcher_-_Voices_14.mp3",
-     "format": "mp3"
+     "file": "stems/cc-55949/140-organ-right.mp3"
     },
     {
      "name": "percussion left",
-     "url": "https://ccmixter.org/content/JohnFletcher/JohnFletcher_-_Voices_15.mp3",
-     "format": "mp3"
+     "file": "stems/cc-55949/141-percussion-left.mp3"
     },
     {
      "name": "percussion right",
-     "url": "https://ccmixter.org/content/JohnFletcher/JohnFletcher_-_Voices_16.mp3",
-     "format": "mp3"
+     "file": "stems/cc-55949/142-percussion-right.mp3"
     }
    ],
    "credit": "\"Voices\" by JohnFletcher (c) copyright 2017\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/JohnFletcher/55949",
@@ -3122,28 +3141,23 @@
    "stems": [
     {
      "name": "back -drms",
-     "url": "https://ccmixter.org/content/smilingcynic/smilingcynic_-_down_the_back_6.mp3",
-     "format": "mp3"
+     "file": "stems/cc-46294/143-back-drms.mp3"
     },
     {
      "name": "back-bass",
-     "url": "https://ccmixter.org/content/smilingcynic/smilingcynic_-_down_the_back_1.mp3",
-     "format": "mp3"
+     "file": "stems/cc-46294/144-back-bass.mp3"
     },
     {
      "name": "back-feedback",
-     "url": "https://ccmixter.org/content/smilingcynic/smilingcynic_-_down_the_back_2.mp3",
-     "format": "mp3"
+     "file": "stems/cc-46294/145-back-feedback.mp3"
     },
     {
      "name": "back-gtr",
-     "url": "https://ccmixter.org/content/smilingcynic/smilingcynic_-_down_the_back_3.mp3",
-     "format": "mp3"
+     "file": "stems/cc-46294/146-back-gtr.mp3"
     },
     {
      "name": "back-piano",
-     "url": "https://ccmixter.org/content/smilingcynic/smilingcynic_-_down_the_back_4.mp3",
-     "format": "mp3"
+     "file": "stems/cc-46294/147-back-piano.mp3"
     }
    ],
    "credit": "\"down the back\" by smilingcynic (c) copyright 2014\nLicensed under a Creative Commons Attribution (3.0) license. https://ccmixter.org/files/smilingcynic/46294",

@@ -117,7 +117,7 @@ export function MusicSidebar() {
             <Icon name={previewing === t.id ? 'stop' : 'play'} size={14} />
           </button>
           <span class="card-dur">{t.duration > 0 ? timecode(t.duration).replace(/\.\d+$/, '') : ''}</span>
-          {!!t.stemCount && <span class="card-badge" title={`${t.stemCount} stem files on the source page`}>stems</span>}
+          {!!t.stemCount && <span class="card-badge" title={`${t.stemCount} stem files (see Credits for the links)`}>stems</span>}
         </div>
         <div class="card-title" title={t.title}>{t.title}</div>
         <div class="card-artist" title={t.artist}>{t.artist}</div>

@@ -69,13 +69,15 @@ it or download it as .txt. It's generated from `web/src/music/catalog.json`, whi
 the title, artist, source page, license and license URL, genre, mood, energy, duration, BPM, stems link, and the date
 and method of license verification. The full review list is in the separate track-list document.
 
-The audio is **hosted outside the bundle** at `<baseUrl>/<file>`. Set `VITE_MUSIC_BASE_URL` at build time, or set
-`hosting.baseUrl` in the catalog. Until one is set:
+The audio is **hosted outside the bundle**, on GitHub Pages from the public repo
+[patrickreed1616/video-a-and-m-music](https://github.com/patrickreed1616/video-a-and-m-music). That's free, and it sends
+`Access-Control-Allow-Origin: *`.
 
-* Tracks can be browsed and credited.
-* Kevin MacLeod tracks preview straight from incompetech.com.
-* Adding a track to the timeline is turned off, because neither origin sends CORS headers and ccMixter blocks
-  hotlinking.
+* **Files:** `https://patrickreed1616.github.io/video-a-and-m-music/audio/<file>`, as 128 kbps MP3s. There are
+  251 files: 103 full mixes and 148 stems. The repo's `CREDITS.md` lists every track's license.
+* **Base URL:** it's set in `hosting.baseUrl` in the catalog. You can override it with `VITE_MUSIC_BASE_URL` at
+  build time.
+* **Without a base URL,** the library still browses and credits tracks, but adding them to the timeline is off.
 
 **My audio** still lets you add your own files, which stay in IndexedDB on the device. `MusicSource` remains the
 interface for further sources; `FreesoundSource` is still a stub. `npm run build` checks that every catalog entry has

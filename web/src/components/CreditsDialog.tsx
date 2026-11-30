@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import { useStore } from '../model/store';
-import { type CatalogTrack, catalog, genreLabel } from '../music/musicLibrary';
+import { type CatalogTrack, catalog, genreLabel, musicBaseUrl } from '../music/musicLibrary';
 import { Icon } from './Icon';
 
 /** Credits are generated from src/music/catalog.json, so they always match what the app ships. */
@@ -52,7 +52,15 @@ export function CreditsDialog({ onClose }: { onClose: () => void }) {
                 <div class="muted small">
                   {genreLabel(t.genre)} · <a href={t.licenseUrl} target="_blank" rel="noopener">{t.license}</a> ·{' '}
                   <a href={t.sourceUrl} target="_blank" rel="noopener">{t.source === 'incompetech' ? 'incompetech.com' : 'ccMixter'}</a>
-                  {t.stemsUrl && <> · <a href={t.stemsUrl} target="_blank" rel="noopener">stems ({t.stems.length})</a></>}
+                  {t.stems.length > 0 && (
+                    <> · stems:{' '}
+                      {t.stems.map((s, i) => (
+                        <span key={s.file}>{i > 0 && ', '}{musicBaseUrl()
+                          ? <a href={`${musicBaseUrl()}/${s.file.split('/').map(encodeURIComponent).join('/')}`} target="_blank" rel="noopener" download>{s.name}</a>
+                          : s.name}</span>
+                      ))}
+                    </>
+                  )}
                 </div>
               </li>
             ))}
