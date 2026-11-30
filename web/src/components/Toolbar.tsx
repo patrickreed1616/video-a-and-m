@@ -4,6 +4,8 @@ import { preview } from '../media/previewEngine';
 import { MAX_ZOOM, fitZoomOf, minZoomOf, store, useStore, zoomOf } from '../model/store';
 import { projectDuration, timecode } from '../model/types';
 import { AdjustmentsPanel } from './AdjustmentsPanel';
+import { duckingPreview } from '../media/ducking';
+import type { TextPreset } from '../model/types';
 import { Icon } from './Icon';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -23,6 +25,12 @@ export function Toolbar({ onImport, onExport }: { onImport: () => void; onExport
   const minZoom = useStore(minZoomOf);
   const isFit = useStore((s) => Math.abs(zoomOf(s) - fitZoomOf(s)) < 0.5);
   const [showLighting, setShowLighting] = useState(false);
+  const [showText, setShowText] = useState(false);
+  const duck = useStore((s) => s.project.duckMusic);
+  const hasMusic = useStore((s) => s.project.audioClips.length > 0);
+  const selectedKind = useStore((s) => (s.selectedClipId ? store.findClip(s.selectedClipId)?.kind : undefined));
+  const [duckStatus, setDuckStatus] = useState(duckingPreview.status);
+  useEffect(() => duckingPreview.subscribe(() => setDuckStatus(duckingPreview.status)), []);
   const [installEvent, setInstallEvent] = useState<BeforeInstallPromptEvent | null>(null);
 
   useEffect(() => {
@@ -51,7 +59,7 @@ export function Toolbar({ onImport, onExport }: { onImport: () => void; onExport
   return (
     <div class="toolbar" role="toolbar" aria-label="Editing tools">
       <div class="tb-group">
-        <button class="tb" onClick={onImport} title="Import video or audio (Ctrl/⌘ I)"><Icon name="import" /><span>Import</span></button>
+        <button class="tb compact" onClick={onImport} aria-label="Import" title="Import video or audio (Ctrl/⌘ I)"><Icon name="import" /><span>Import</span></button>
       </div>
       <div class="tb-group transport">
         <button class="tb icon play" onClick={() => preview.toggle()} disabled={duration <= 0} title="Play / Pause (Space)" aria-label={playing ? 'Pause' : 'Play'}>
@@ -60,8 +68,10 @@ export function Toolbar({ onImport, onExport }: { onImport: () => void; onExport
         <span class="time"><span class="time-now">{timecode(playhead)}</span><span class="time-sep">/</span>{timecode(duration)}</span>
       </div>
       <div class="tb-group">
-        <button class="tb" onClick={split} disabled={duration <= 0} title="Split at playhead (Ctrl/⌘ B)"><Icon name="scissors" /><span>Split</span></button>
-        <button class="tb" onClick={() => store.deleteSelected()} disabled={!selected} title="Delete selected clip (Delete)"><Icon name="trash" /><span>Delete</span></button>
+        <button class="tb compact" onClick={split} aria-label="Split" disabled={duration <= 0} title="Split at playhead (Ctrl/⌘ B)"><Icon name="scissors" /><span>Split</span></button>
+        <button class="tb compact" onClick={(e) => store.deleteSelected(e.shiftKey)} aria-label="Delete" disabled={!selected} title="Delete selected clip (Delete). The audio and text tracks keep the gap; Shift-click or Shift+Delete to close it"><Icon name="trash" /><span>Delete</span></button>
+        <button class="tb icon" onClick={() => store.deleteSelected(true)} disabled={!selected || selectedKind === 'video'} aria-label="Ripple delete"
+          title="Ripple delete (Shift+Delete): delete and pull the later clips on that track left to close the gap. Video always closes up"><Icon name="ripple" /></button>
         <button class="tb icon" onClick={() => store.undo()} disabled={!canUndo} title="Undo (Ctrl/⌘ Z)" aria-label="Undo"><Icon name="undo" /></button>
         <button class="tb icon" onClick={() => store.redo()} disabled={!canRedo} title="Redo (Shift Ctrl/⌘ Z)" aria-label="Redo"><Icon name="redo" /></button>
       </div>
@@ -71,6 +81,25 @@ export function Toolbar({ onImport, onExport }: { onImport: () => void; onExport
         </button>
         {showLighting && <AdjustmentsPanel onClose={() => setShowLighting(false)} />}
       </div>
+      <div class="tb-group popover-anchor">
+        <button class={`tb ${showText ? 'on' : ''}`} aria-pressed={showText} aria-haspopup="menu" onClick={() => setShowText(!showText)} title="Add a title, name bar or caption at the playhead">
+          <Icon name="text" /><span>Text</span>
+        </button>
+        {showText && (
+          <div class="popover menu" role="menu">
+            {([['title', 'Big title', 'Centered, large'], ['lowerThird', 'Name bar', 'Lower third: name + role'], ['caption', 'Caption', 'Bottom, boxed']] as [TextPreset, string, string][]).map(([id, label, hint]) => (
+              <button key={id} role="menuitem" class="menu-item" data-preset={id} onClick={() => { store.addText(id); setShowText(false); }}>
+                <span class={`preset-swatch ${id}`} /><span><strong>{label}</strong><span class="muted small">{hint}</span></span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+      <label class={`switch ${duck ? 'on' : ''}`} title="Lower the music automatically while someone speaks in your video clips (analysed on this device)">
+        <input type="checkbox" checked={duck} disabled={!hasMusic && !duck} onChange={(e) => store.setDuckMusic((e.target as HTMLInputElement).checked)} aria-label="Duck music under voice" />
+        <span class="switch-track"><span class="switch-knob" /></span>
+        <span class="switch-label">Duck music{duck && duckStatus === 'analyzing' ? '…' : ''}</span>
+      </label>
       <span class="spacer" />
       <div class="tb-group zoom" title="Timeline zoom">
         <button class="tb icon" onClick={() => store.zoomBy(1 / 1.5)} disabled={pps <= minZoom + 1e-6} title="Zoom out (-)" aria-label="Zoom out"><Icon name="zoomOut" /></button>

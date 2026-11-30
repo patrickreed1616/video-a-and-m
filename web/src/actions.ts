@@ -26,7 +26,7 @@ export async function importFiles(files: File[], audioAt = store.get().playhead)
         firstName ??= m.name;
         clips.push({ id: uid(), kind: 'video', sourceId: m.id, title: m.name, sourceDuration: m.duration, sourceStart: 0, duration: m.duration, timelineStart: 0, volume: 1 });
       } else {
-        clips.push({ id: uid(), kind: 'audio', sourceId: m.id, title: m.name, sourceDuration: m.duration, sourceStart: 0, duration: m.duration, timelineStart: Math.max(0, audioAt), volume: 0.8 });
+        clips.push({ id: uid(), kind: 'audio', sourceId: m.id, title: m.name, sourceDuration: m.duration, sourceStart: 0, duration: m.duration, timelineStart: Math.max(0, audioAt), volume: 0.8, fadeOut: Math.min(0.5, m.duration / 2) });
       }
     } catch (e) {
       failed.push(`${file.name} (${e instanceof Error ? e.message : 'unreadable'})`);
@@ -44,7 +44,7 @@ export async function addMusic(track: MusicTrack, time: number) {
     const file = await music.fileFor(track);
     const m = await registerFile(file, `music:${track.id}`);
     const length = m.duration || track.duration;
-    const clip: Clip = { id: uid(), kind: 'audio', sourceId: m.id, title: track.title, sourceDuration: length, sourceStart: 0, duration: length, timelineStart: Math.max(0, time), volume: 0.8 };
+    const clip: Clip = { id: uid(), kind: 'audio', sourceId: m.id, title: track.title, sourceDuration: length, sourceStart: 0, duration: length, timelineStart: Math.max(0, time), volume: 0.8, fadeOut: Math.min(0.5, length / 2) };
     store.addClips([clip]);
     store.select(clip.id);
   } catch (e) {

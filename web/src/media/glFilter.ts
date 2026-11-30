@@ -22,6 +22,8 @@ uniform float uExposure;
 uniform float uBrightness;
 uniform float uContrast;
 uniform float uSaturation;
+uniform float uFade;
+uniform float uAlpha;
 void main() {
   vec3 c = texture2D(uTex, vUv).rgb;
   c *= pow(2.0, uExposure);
@@ -29,7 +31,7 @@ void main() {
   c = (c - 0.5) * uContrast + 0.5;
   float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
   c = mix(vec3(l), c, uSaturation);
-  gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
+  gl_FragColor = vec4(clamp(c, 0.0, 1.0) * uFade, uAlpha);
 }`;
 
 function sourceSize(s: FrameSource): [number, number] {
@@ -75,7 +77,7 @@ export class GLFilterRenderer {
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
-    for (const n of ['uScale', 'uTex', 'uExposure', 'uBrightness', 'uContrast', 'uSaturation']) {
+    for (const n of ['uScale', 'uTex', 'uExposure', 'uBrightness', 'uContrast', 'uSaturation', 'uFade', 'uAlpha']) {
       this.uniforms[n] = gl.getUniformLocation(prog, n);
     }
     this.tex = gl.createTexture()!;
@@ -85,6 +87,7 @@ export class GLFilterRenderer {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.uniform1i(this.uniforms.uTex, 0);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
   }
 
   /** Returns true when the size actually changed (the canvas is cleared by the browser). */
@@ -102,11 +105,17 @@ export class GLFilterRenderer {
     gl.clear(gl.COLOR_BUFFER_BIT);
   }
 
-  /** Draws `source` fitted (contain) into the canvas with the adjustments applied. */
-  draw(source: FrameSource, a: Adjustments) {
+  /**
+   * Draws `source` fitted (contain) into the canvas with the adjustments applied.
+   * `fade` darkens towards black (fade in/out); `alpha` < 1 blends over what is already drawn
+   * (cross-dissolve) instead of clearing first.
+   */
+  draw(source: FrameSource, a: Adjustments, opts: { fade?: number; alpha?: number } = {}) {
     const gl = this.gl;
     const [sw, sh] = sourceSize(source);
-    this.clear();
+    const alpha = opts.alpha ?? 1;
+    if (alpha >= 1) this.clear();
+    else gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     if (!sw || !sh) return;
     const cw = this.canvas.width;
     const ch = this.canvas.height;
@@ -116,6 +125,9 @@ export class GLFilterRenderer {
     gl.uniform1f(this.uniforms.uBrightness, a.brightness);
     gl.uniform1f(this.uniforms.uContrast, a.contrast);
     gl.uniform1f(this.uniforms.uSaturation, a.saturation);
+    gl.uniform1f(this.uniforms.uFade, Math.max(0, Math.min(1, opts.fade ?? 1)));
+    gl.uniform1f(this.uniforms.uAlpha, Math.max(0, Math.min(1, alpha)));
+    if (alpha < 1) gl.enable(gl.BLEND); else gl.disable(gl.BLEND);
     gl.bindTexture(gl.TEXTURE_2D, this.tex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, source as TexImageSource);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);

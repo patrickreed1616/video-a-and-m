@@ -12,3 +12,10 @@ lq?.setConsumer(async (params) => {
   if (!params.files.length) return;
   importFiles(await Promise.all(params.files.map((h) => h.getFile())));
 });
+
+// Test hook for the headless smoke tests: only with ?debug in the URL.
+if (new URLSearchParams(location.search).has('debug')) {
+  Promise.all([import('./model/store'), import('./media/ducking')]).then(([s, d]) => {
+    (window as unknown as Record<string, unknown>).__vam = { store: s.store, ducking: d.duckingPreview };
+  });
+}

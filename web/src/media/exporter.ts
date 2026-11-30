@@ -13,10 +13,11 @@ import {
   canEncodeAudio,
   canEncodeVideo,
 } from 'mediabunny';
-import { type Clip, type Project, clipEnd, projectDuration } from '../model/types';
+import { type Clip, type Project, clipEnd, fadeAt, projectDuration } from '../model/types';
 import { SAMPLE_RATE, chunkAudio, mixProjectAudio } from './audioMix';
 import { GLFilterRenderer } from './glFilter';
 import { getMedia } from './registry';
+import { drawTextClips } from './textRender';
 
 /**
  * YouTube-oriented presets. Bitrates follow YouTube's recommended upload settings for SDR
@@ -144,8 +145,13 @@ export async function exportProject(opts: ExportOptions): Promise<Blob | null> {
   canvas.width = width;
   canvas.height = height;
   const renderer = new GLFilterRenderer(canvas, true);
+  // Final frame = filtered video (GL) + burned-in text clips (2D), composed on a second canvas.
+  const frameCanvas = document.createElement('canvas');
+  frameCanvas.width = width;
+  frameCanvas.height = height;
+  const frameCtx = frameCanvas.getContext('2d')!;
 
-  const videoSource = new CanvasSource(canvas, {
+  const videoSource = new CanvasSource(frameCanvas, {
     codec: 'avc',
     quality: new Quality({ bitrate: preset.videoBitrate }),
     keyFrameInterval: 0.5, // YouTube: closed GOP of half the frame rate
@@ -194,37 +200,46 @@ export async function exportProject(opts: ExportOptions): Promise<Blob | null> {
       return sink;
     };
 
-    let frame = 0;
+    // One frame iterator per clip, opened when the clip first appears and dropped after it ends. During a
+    // cross-dissolve two clips are active at once, so each pulls its own frames in timeline order.
+    type Feed = { clip: Clip; it: AsyncIterator<{ canvas: HTMLCanvasElement | OffscreenCanvas } | null> | null };
+    const feeds = new Map<string, Feed>();
     const frameDur = 1 / fps;
-    const pushFrame = async () => {
-      await videoSource.add(frame * frameDur, frameDur);
-      frame++;
-      if (frame % 5 === 0) onProgress(frame / frameCount, 'Encoding video…');
-    };
-
-    for (const clip of project.videoClips) {
-      if (signal.aborted) break;
+    const openFeed = async (clip: Clip, fromFrame: number): Promise<Feed> => {
       const sink = await sinkFor(clip);
       const times: number[] = [];
-      for (let f = frame; f < frameCount && f * frameDur < clipEnd(clip) - 1e-6; f++) {
+      for (let f = fromFrame; f < frameCount && f * frameDur < clipEnd(clip) - 1e-6; f++) {
         times.push(clip.sourceStart + (f * frameDur - clip.timelineStart));
       }
-      if (!sink) {
-        for (let i = 0; i < times.length && !signal.aborted; i++) { renderer.clear(); await pushFrame(); }
-        continue;
+      const it = sink ? sink.canvasesAtTimestamps(times)[Symbol.asyncIterator]() : null;
+      return { clip, it };
+    };
+
+    for (let frame = 0; frame < frameCount && !signal.aborted; frame++) {
+      const t = frame * frameDur;
+      const active = project.videoClips.filter((c) => t >= c.timelineStart - 1e-6 && t < clipEnd(c) - 1e-6).slice(-2);
+      for (const [id, feed] of feeds) {
+        if (!active.some((c) => c.id === id)) { await feed.it?.return?.(); feeds.delete(id); }
       }
-      for await (const wc of sink.canvasesAtTimestamps(times)) {
-        if (signal.aborted) break;
-        if (wc) renderer.draw(wc.canvas, project.adjustments);
-        else renderer.clear();
-        await pushFrame();
+      let drew = false;
+      for (let i = 0; i < active.length; i++) {
+        const clip = active[i];
+        let feed = feeds.get(clip.id);
+        if (!feed) { feed = await openFeed(clip, frame); feeds.set(clip.id, feed); }
+        const next = feed.it ? await feed.it.next() : null;
+        const wc = next && !next.done ? next.value : null;
+        if (!wc) continue;
+        const alpha = i > 0 && clip.transitionIn && drew ? Math.min(1, (t - clip.timelineStart) / clip.transitionIn) : 1;
+        renderer.draw(wc.canvas as HTMLCanvasElement, project.adjustments, { fade: fadeAt(clip, t), alpha });
+        drew = true;
       }
+      if (!drew) renderer.clear();
+      frameCtx.drawImage(canvas, 0, 0);
+      drawTextClips(frameCtx, width, height, project.textClips, t);
+      await videoSource.add(t, frameDur);
+      if (frame % 5 === 0) onProgress(frame / frameCount, 'Encoding video…');
     }
-    // Music running past the last video clip: pad with black frames.
-    while (frame < frameCount && !signal.aborted) {
-      renderer.clear();
-      await pushFrame();
-    }
+    for (const [, feed] of feeds) await feed.it?.return?.();
 
     if (signal.aborted) {
       await abort();

@@ -94,9 +94,24 @@ The export dialog checks what the browser supports and explains anything missing
 it falls back to another H.264 profile. Exports take memory for long or 4K projects, because audio is mixed in one
 pass and browsers without the save dialog build the file in memory.
 
+**Editing features in the web app**
+
+| Feature | How |
+|---|---|
+| Ripple delete | **Delete** removes the selected clip and leaves the gap on the audio and text tracks. **Shift+Delete** (or Shift-click Delete, or the ripple button) closes the gap by pulling the later clips on that track left. The video track is magnetic, so it always closes up |
+| Titles | **Text** in the toolbar adds a clip at the playhead on the Text track above the video. Presets: big centered title, lower-third name bar (line 1 is the name, line 2 the role), and bottom caption. Edit the words and switch the style in the panel over the preview. Drag the clip to move it and drag its edges to stretch it. Text is drawn by one renderer (`media/textRender.ts`) for both preview and export, so it's burned into the MP4 |
+| Fades | Hover a clip and drag the white corner dots. Video fades to and from black, audio to and from silence, text to and from transparent |
+| Cross-dissolve | Drag the diamond at a join between two video clips to the right. The clips overlap by that length (up to half the shorter clip) and the picture and sound cross-fade. Double-click the diamond to go back to a hard cut |
+| Duck music under voice | One switch in the toolbar. The video clips' own audio is analysed on the device: speech-band (250 Hz–3.4 kHz) loudness against an adaptive noise floor, with blips under 0.15 s ignored and pauses under 0.45 s bridged. The music then dips about 11 dB with smooth ramps: a 0.25 s look-ahead attack and a 0.7 s release. The same curve drives the preview and the export mix |
+
 **Web app: still to build:** save/open projects, reordering video clips by dragging, a clip volume slider and
-waveforms, per-clip lighting, the Freesound source, an ffmpeg.wasm fallback for browsers without H.264 encoding,
-and testing on Safari and Firefox.
+waveforms, per-clip lighting, dragging text to a custom position in the frame, the Freesound source, an ffmpeg.wasm
+fallback for browsers without H.264 encoding, and testing on Safari and Firefox.
+
+**Later** (agreed, not started)
+
+* **Auto captions:** speech-to-text that creates caption clips on the Text track automatically. The caption preset
+  and text track are already in place for it.
 
 ---
 

@@ -3,10 +3,11 @@ import { addMusic, importFiles } from '../actions';
 import { preview } from '../media/previewEngine';
 import { thumbnail } from '../media/thumbnails';
 import { type TrimEdge, store, useStore, zoomOf } from '../model/store';
-import { type Clip, type ClipKind, projectDuration, rulerLabel, timecode } from '../model/types';
+import { type Clip, type ClipKind, fadesOf, maxTransition, projectDuration, rulerLabel, timecode } from '../model/types';
 import { Icon } from './Icon';
 import { MUSIC_DRAG_TYPE, music } from '../music/musicLibrary';
 
+const TEXT_H = 36;
 const VIDEO_H = 72;
 const AUDIO_H = 56;
 const RULER_H = 24;
@@ -66,12 +67,14 @@ export function Timeline() {
     <section class="timeline" aria-label="Timeline">
       <div class="track-headers">
         <div class="track-header-spacer" style={{ height: px(RULER_H) }} />
+        <div class="track-header" style={{ height: px(TEXT_H) }}><Icon name="text" size={14} /><span>Text</span></div>
         <div class="track-header" style={{ height: px(VIDEO_H) }}><Icon name="film" size={14} /><span>Video</span></div>
         <div class="track-header" style={{ height: px(AUDIO_H) }}><Icon name="music" size={14} /><span>Audio</span></div>
       </div>
       <div class="scroller" ref={scroller}>
         <div class="timeline-content" ref={content} style={{ width: px(width) }}>
           <Ruler pps={pps} width={width} onPointerDown={scrub} onPointerMove={scrubMove} />
+          <TrackRow kind="text" height={TEXT_H} content={content} onScrub={scrub} onScrubMove={scrubMove} />
           <TrackRow kind="video" height={VIDEO_H} content={content} onScrub={scrub} onScrubMove={scrubMove} />
           <TrackRow kind="audio" height={AUDIO_H} content={content} onScrub={scrub} onScrubMove={scrubMove} />
           {duration > 0 && <div class="project-end" style={{ left: px(duration * pps) }} />}
@@ -112,13 +115,13 @@ interface RowProps {
 }
 
 function TrackRow({ kind, height, content, onScrub, onScrubMove }: RowProps) {
-  const clips = useStore((s) => (kind === 'video' ? s.project.videoClips : s.project.audioClips));
+  const clips = useStore((s) => (kind === 'video' ? s.project.videoClips : kind === 'audio' ? s.project.audioClips : s.project.textClips));
   const pps = useStore(zoomOf);
   const [over, setOver] = useState(false);
 
   const onDragOver = (e: DragEvent) => {
     const types = e.dataTransfer?.types ?? [];
-    if (types.includes(MUSIC_DRAG_TYPE) || types.includes('Files')) {
+    if (kind !== 'text' && (types.includes(MUSIC_DRAG_TYPE) || types.includes('Files'))) {
       e.preventDefault();
       e.stopPropagation();
       if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
@@ -146,19 +149,20 @@ function TrackRow({ kind, height, content, onScrub, onScrubMove }: RowProps) {
       onPointerMove={onScrubMove}
       onDragOver={onDragOver} onDragLeave={() => setOver(false)} onDrop={onDrop}>
       {clips.length === 0 && (
-        <span class="row-hint">{kind === 'video' ? 'Drop video clips here' : 'Drag music here from the library →'}</span>
+        <span class="row-hint">{kind === 'video' ? 'Drop video clips here' : kind === 'audio' ? 'Drag music here from the library →' : 'Titles, name bars and captions: use Text in the toolbar'}</span>
       )}
-      {clips.map((c) => <ClipBlock key={c.id} clip={c} pps={pps} height={height - 10} />)}
+      {clips.map((c) => <ClipBlock key={c.id} clip={c} pps={pps} height={height - (kind === 'text' ? 8 : 10)} />)}
+      {kind === 'video' && clips.slice(1).map((c, i) => <JoinHandle key={`j-${c.id}`} prev={clips[i]} clip={c} pps={pps} />)}
     </div>
   );
 }
 
 function ClipBlock({ clip, pps, height }: { clip: Clip; pps: number; height: number }) {
   const selected = useStore((s) => s.selectedClipId === clip.id);
-  const drag = useRef<{ origin: Clip; x: number; mode: TrimEdge | 'move'; started: boolean } | null>(null);
+  const drag = useRef<{ origin: Clip; x: number; mode: TrimEdge | 'move' | 'fadeIn' | 'fadeOut'; started: boolean } | null>(null);
   const width = Math.max(clip.duration * pps, 6);
 
-  const begin = (e: PointerEvent, mode: TrimEdge | 'move') => {
+  const begin = (e: PointerEvent, mode: TrimEdge | 'move' | 'fadeIn' | 'fadeOut') => {
     e.stopPropagation();
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     store.select(clip.id);
@@ -170,11 +174,13 @@ function ClipBlock({ clip, pps, height }: { clip: Clip; pps: number; height: num
     const dx = e.clientX - d.x;
     if (!d.started) {
       if (Math.abs(dx) < 3) return;
-      if (d.mode === 'move' && clip.kind !== 'audio') return; // video clips don't slide (magnetic track)
+      if (d.mode === 'move' && clip.kind === 'video') return; // video clips don't slide (magnetic track)
       d.started = true;
       store.checkpoint();
     }
     if (d.mode === 'move') store.move(d.origin, dx / pps);
+    else if (d.mode === 'fadeIn') store.setFade(d.origin, 'in', (d.origin.fadeIn ?? 0) + dx / pps);
+    else if (d.mode === 'fadeOut') store.setFade(d.origin, 'out', (d.origin.fadeOut ?? 0) - dx / pps);
     else store.trim(d.origin, d.mode, dx / pps);
   };
   const end = (e: PointerEvent) => {
@@ -187,15 +193,54 @@ function ClipBlock({ clip, pps, height }: { clip: Clip; pps: number; height: num
     }
   };
 
+  const { fadeIn, fadeOut } = fadesOf(clip);
+  const fadeHandle = (edge: 'fadeIn' | 'fadeOut') => (
+    <span class={`fade-handle ${edge === 'fadeIn' ? 'in' : 'out'}`} data-fade={edge}
+      style={edge === 'fadeIn' ? { left: px(Math.min(width - 6, fadeIn * pps)) } : { right: px(Math.min(width - 6, fadeOut * pps)) }}
+      title={`${edge === 'fadeIn' ? 'Fade in' : 'Fade out'}: ${(edge === 'fadeIn' ? fadeIn : fadeOut).toFixed(1)} s (drag)`}
+      onPointerDown={(e) => begin(e, edge)} onPointerMove={move} onPointerUp={end} onPointerCancel={end} />
+  );
   return (
-    <div class={`clip ${clip.kind} ${selected ? 'selected' : ''}`}
+    <div class={`clip ${clip.kind} ${selected ? 'selected' : ''} ${clip.text ? `preset-${clip.text.preset}` : ''}`} data-clip={clip.id}
       style={{ left: px(clip.timelineStart * pps), width: px(width), height: px(height) }}
       title={`${clip.title} · ${timecode(clip.duration)}`}
-      onPointerDown={(e) => begin(e, 'move')} onPointerMove={move} onPointerUp={end} onPointerCancel={end}>
-      {clip.kind === 'video' ? <Thumbs clip={clip} width={width} /> : <div class="wave" />}
-      <span class="clip-title">{clip.title}</span>
+      onPointerDown={(e) => begin(e, 'move')} onPointerMove={move} onPointerUp={end} onPointerCancel={end}
+      onDblClick={() => { if (clip.kind === 'text') (document.querySelector('.text-inspector textarea') as HTMLTextAreaElement | null)?.focus(); }}>
+      {clip.kind === 'video' ? <Thumbs clip={clip} width={width} /> : clip.kind === 'audio' ? <div class="wave" /> : null}
+      <span class="clip-title">{clip.kind === 'text' ? clip.text?.content.replace(/\n/g, ' · ') : clip.title}</span>
+      {fadeIn > 0 && <span class="fade-ramp in" style={{ width: px(fadeIn * pps) }} />}
+      {fadeOut > 0 && <span class="fade-ramp out" style={{ width: px(fadeOut * pps) }} />}
+      {fadeHandle('fadeIn')}
+      {fadeHandle('fadeOut')}
       <span class="handle start" onPointerDown={(e) => begin(e, 'start')} onPointerMove={move} onPointerUp={end} onPointerCancel={end} />
       <span class="handle end" onPointerDown={(e) => begin(e, 'end')} onPointerMove={move} onPointerUp={end} onPointerCancel={end} />
+    </div>
+  );
+}
+
+/**
+ * Cross-dissolve control at a join between two video clips: drag the diamond right to lengthen the
+ * dissolve (the clips overlap by that much), left to shorten it, all the way back to a hard cut.
+ */
+function JoinHandle({ prev, clip, pps }: { prev: Clip; clip: Clip; pps: number }) {
+  const drag = useRef<{ x: number; origin: number; started: boolean } | null>(null);
+  const tr = clip.transitionIn ?? 0;
+  const max = maxTransition(prev, clip);
+  return (
+    <div class={`join ${tr > 0 ? 'has-xfade' : ''}`} style={{ left: px(clip.timelineStart * pps), width: px(tr * pps) }}>
+      {tr > 0 && <span class="xfade-band" title={`Cross-dissolve ${tr.toFixed(2)} s`} />}
+      <span class="join-handle" role="slider" aria-label="Cross-dissolve length" aria-valuemin={0} aria-valuemax={max} aria-valuenow={tr}
+        title={tr > 0 ? `Cross-dissolve ${tr.toFixed(2)} s. Drag to change, double-click to remove` : 'Drag right to add a cross-dissolve'}
+        onDblClick={(e) => { e.stopPropagation(); store.checkpoint(); store.setTransition(clip.id, 0); }}
+        onPointerDown={(e) => { e.stopPropagation(); (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); drag.current = { x: e.clientX, origin: tr, started: false }; }}
+        onPointerMove={(e) => {
+          const d = drag.current;
+          if (!d) return;
+          const dx = e.clientX - d.x;
+          if (!d.started) { if (Math.abs(dx) < 3) return; d.started = true; store.checkpoint(); }
+          store.setTransition(clip.id, d.origin + dx / pps);
+        }}
+        onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }} />
     </div>
   );
 }

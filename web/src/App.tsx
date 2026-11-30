@@ -24,7 +24,7 @@ export function App() {
       if (t.closest('input, textarea, select, [contenteditable]')) return;
       const mod = e.metaKey || e.ctrlKey;
       if (e.key === ' ' && !mod) { e.preventDefault(); preview.toggle(); }
-      else if ((e.key === 'Delete' || e.key === 'Backspace') && !mod) { e.preventDefault(); store.deleteSelected(); }
+      else if ((e.key === 'Delete' || e.key === 'Backspace') && !mod) { e.preventDefault(); store.deleteSelected(e.shiftKey); }
       else if (mod && e.key.toLowerCase() === 'b') { e.preventDefault(); store.splitAtPlayhead(); }
       else if (mod && e.key.toLowerCase() === 'z') { e.preventDefault(); if (e.shiftKey) store.redo(); else store.undo(); }
       else if (mod && e.key.toLowerCase() === 'y') { e.preventDefault(); store.redo(); }

@@ -1,12 +1,29 @@
-import { type Project, clipEnd, projectDuration } from '../model/types';
+import { type Clip, type Project, clipEnd, fadesOf, projectDuration, videoAudioFades } from '../model/types';
+import { DUCK_RATE, duckEnvelope } from './ducking';
 import { getMedia } from './registry';
 
 export const SAMPLE_RATE = 48_000;
-const FADE = 0.5;
+
+/** Gain automation for one clip: volume with linear fade-in/out ramps. */
+function scheduleGain(param: AudioParam, clip: Clip) {
+  const { fadeIn, fadeOut } = fadesOf(clip);
+  const start = clip.timelineStart;
+  const end = clipEnd(clip);
+  if (fadeIn > 0) {
+    param.setValueAtTime(0, start);
+    param.linearRampToValueAtTime(clip.volume, start + fadeIn);
+  } else param.setValueAtTime(clip.volume, start);
+  if (fadeOut > 0) {
+    param.setValueAtTime(clip.volume, end - fadeOut);
+    param.linearRampToValueAtTime(0, end);
+  }
+}
 
 /**
  * Mixes the clips' own sound and the music clips into one 48 kHz stereo AudioBuffer using an
- * OfflineAudioContext (faster than real time, runs locally). Returns null when there is no audio.
+ * OfflineAudioContext (faster than real time, runs locally). Clip fades and cross-dissolves become gain
+ * ramps; with "Duck music under voice" on, the music bus follows the ducking curve. Returns null when
+ * there is no audio.
  */
 export async function mixProjectAudio(project: Project, signal?: AbortSignal): Promise<AudioBuffer | null> {
   const duration = projectDuration(project);
@@ -29,21 +46,23 @@ export async function mixProjectAudio(project: Project, signal?: AbortSignal): P
     return buf;
   };
 
+  const musicBus = ctx.createGain();
+  musicBus.connect(ctx.destination);
+  if (project.duckMusic && project.audioClips.length) {
+    const env = await duckEnvelope(project);
+    if (env.length >= 2) musicBus.gain.setValueCurveAtTime(env, 0, (env.length - 1) / DUCK_RATE);
+  }
+
   let any = false;
-  for (const clip of [...project.videoClips, ...project.audioClips]) {
+  for (const clip of [...videoAudioFades(project.videoClips), ...project.audioClips]) {
     if (signal?.aborted) throw new DOMException('Export cancelled', 'AbortError');
     const buf = await decode(clip.sourceId);
     if (!buf || clip.sourceStart >= buf.duration) continue;
     const src = ctx.createBufferSource();
     src.buffer = buf;
     const gain = ctx.createGain();
-    gain.gain.setValueAtTime(clip.volume, clip.timelineStart);
-    if (clip.kind === 'audio') {
-      const fade = Math.min(FADE, clip.duration / 2);
-      gain.gain.setValueAtTime(clip.volume, clipEnd(clip) - fade);
-      gain.gain.linearRampToValueAtTime(0, clipEnd(clip));
-    }
-    src.connect(gain).connect(ctx.destination);
+    scheduleGain(gain.gain, clip);
+    src.connect(gain).connect(clip.kind === 'audio' ? musicBus : ctx.destination);
     src.start(clip.timelineStart, clip.sourceStart, Math.min(clip.duration, buf.duration - clip.sourceStart));
     any = true;
   }

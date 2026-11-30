@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { preview } from '../media/previewEngine';
 import { store, useStore } from '../model/store';
-import { projectDuration, timecode } from '../model/types';
+import { type TextPreset, projectDuration, timecode } from '../model/types';
 import { Icon } from './Icon';
 
 export function PlayerView({ onImport }: { onImport: () => void }) {
@@ -32,6 +32,7 @@ export function PlayerView({ onImport }: { onImport: () => void }) {
     <section class="player" aria-label="Preview">
       <div class={`player-stage ${empty ? '' : 'clickable'}`} onClick={onClick} title={empty ? undefined : playing ? 'Click to pause' : 'Click to play'}>
         <canvas ref={canvas} class="player-canvas" />
+        <TextInspector />
         {flash && <div class="player-flash" key={flash}><Icon name={flash} size={28} /></div>}
         {empty && (
           <div class="empty" onClick={(e) => e.stopPropagation()}>
@@ -88,6 +89,36 @@ function ScrubBar() {
       {hover !== null && duration > 0 && (
         <div class="scrub-tip" style={{ left: `${(hover / duration) * 100}%` }}>{timecode(hover)}</div>
       )}
+    </div>
+  );
+}
+
+const PRESETS: [TextPreset, string][] = [['title', 'Title'], ['lowerThird', 'Name bar'], ['caption', 'Caption']];
+
+/** Edits the selected text clip: its words and its style. */
+function TextInspector() {
+  const clip = useStore((s) => {
+    const c = s.selectedClipId ? s.project.textClips.find((x) => x.id === s.selectedClipId) : undefined;
+    return c ?? null;
+  });
+  const typing = useRef<string | null>(null);
+  if (!clip?.text) return null;
+  const text = clip.text;
+  return (
+    <div class="text-inspector" onClick={(e) => e.stopPropagation()} onPointerDown={(e) => e.stopPropagation()}>
+      <div class="ti-head">
+        <strong>Text</strong>
+        <div class="seg">
+          {PRESETS.map(([id, label]) => (
+            <button key={id} type="button" class={text.preset === id ? 'on' : ''} onClick={() => { store.checkpoint(); store.setText(clip.id, { preset: id }); }}>{label}</button>
+          ))}
+        </div>
+      </div>
+      <textarea rows={text.preset === 'lowerThird' ? 2 : 3} value={text.content} aria-label="Text"
+        placeholder={text.preset === 'lowerThird' ? 'Name\nRole or place' : 'Type your text'}
+        onFocus={() => { typing.current = clip.id; store.checkpoint(); }}
+        onInput={(e) => store.setText(clip.id, { content: (e.target as HTMLTextAreaElement).value })} />
+      <div class="muted small">{text.preset === 'lowerThird' ? 'Line 1 is the name, line 2 the role. ' : ''}Drag the clip on the Text track to move it; drag its edges to stretch it; corner dots set the fade.</div>
     </div>
   );
 }
