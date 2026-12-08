@@ -167,11 +167,6 @@ input[type="range"] { accent-color: var(--accent); cursor: pointer; }
 .thumbs { position: absolute; inset: 0; display: flex; pointer-events: none; }
 .thumbs > * { flex: 1; min-width: 0; height: 100%; object-fit: cover; opacity: .8; }
 .thumbs::after { content: ""; position: absolute; inset: 0 0 auto; height: 22px; background: linear-gradient(rgba(0,0,0,.55), transparent); }
-.wave {
-  position: absolute; inset: 20px 8px 6px; pointer-events: none; opacity: .35;
-  background: repeating-linear-gradient(90deg, #fff 0 2px, transparent 2px 5px);
-  -webkit-mask: linear-gradient(transparent, #000 30%, #000 70%, transparent); mask: linear-gradient(transparent, #000 30%, #000 70%, transparent);
-}
 .handle { position: absolute; top: 0; bottom: 0; width: 8px; cursor: ew-resize; z-index: 2; background: transparent; transition: background-color .1s; }
 .handle::after { content: ""; position: absolute; top: 30%; bottom: 30%; left: 3px; width: 2px; border-radius: 1px; background: rgba(255,255,255,.55); }
 .handle:hover, .clip.selected .handle { background: rgba(240, 180, 41, .85); }
@@ -431,3 +426,11 @@ progress { width: 100%; height: 6px; accent-color: var(--accent); }
 .clip.video { cursor: grab; }
 .clip.lifted { z-index: 6; opacity: .85; cursor: grabbing; box-shadow: 0 8px 20px rgba(0,0,0,.5), inset 0 0 0 2px var(--accent); transition: none; }
 .insert-marker { position: absolute; top: 2px; bottom: 2px; width: 3px; margin-left: -1.5px; background: var(--accent); border-radius: 2px; z-index: 7; pointer-events: none; }
+
+/* ---------- Waveforms ---------- */
+.waveform { position: absolute; left: 0; width: 100%; pointer-events: none; }
+.waveform.audio { top: 18px; bottom: 4px; height: calc(100% - 22px); }
+.waveform.video { bottom: 0; height: 20px; background: rgba(0, 0, 0, .45); }
+.seg.full { display: flex; }
+.seg.full button { flex: 1; justify-content: center; }
+.clip-badge { position: absolute; top: 3px; right: 10px; z-index: 2; display: inline-flex; color: var(--accent); filter: drop-shadow(0 1px 1px rgba(0,0,0,.8)); pointer-events: none; }

@@ -65,6 +65,8 @@ export interface Clip {
   fadeOut?: number;
   /** Video only: cross-dissolve length from the previous clip (the clips overlap by this much). */
   transitionIn?: number;
+  /** Video only: this clip's own lighting, used instead of the project's. Unset = the project's lighting. */
+  adjustments?: Adjustments;
   /** Text clips only. */
   text?: TextData;
   /** Text clips only: stacked text track (0 = bottom layer). Spots on higher tracks draw on top. */
@@ -96,6 +98,9 @@ export interface Project {
 }
 
 export const MIN_CLIP = 0.1;
+
+/** The lighting a video clip is drawn with: its own if it has any, else the whole project's. */
+export const lightingOf = (p: Project, c: Clip): Adjustments => c.adjustments ?? p.adjustments;
 
 export const clipEnd = (c: Clip) => c.timelineStart + c.duration;
 

@@ -333,6 +333,13 @@ export class EditorStore {
     );
   }
 
+  /** A video clip's own lighting: a patch (starting from the project's lighting), or null to go back to it. */
+  setClipAdjustments(id: string, a: Partial<Adjustments> | null) {
+    const c = this.findClip(id);
+    if (!c || c.kind !== 'video') return;
+    this.replaceClip({ ...c, adjustments: a ? { ...(c.adjustments ?? this.state.project.adjustments), ...a } : undefined });
+  }
+
   setAdjustments(a: Partial<Adjustments>) {
     this.edit((p) => ({ ...p, adjustments: { ...p.adjustments, ...a } }));
   }

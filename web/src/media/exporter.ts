@@ -13,7 +13,7 @@ import {
   canEncodeAudio,
   canEncodeVideo,
 } from 'mediabunny';
-import { type Clip, type Project, clipEnd, fadeAt, projectDuration } from '../model/types';
+import { type Clip, type Project, clipEnd, fadeAt, lightingOf, projectDuration } from '../model/types';
 import { SAMPLE_RATE, chunkAudio, mixProjectAudio } from './audioMix';
 import { GLFilterRenderer } from './glFilter';
 import { getMedia } from './registry';
@@ -234,7 +234,7 @@ export async function exportProject(opts: ExportOptions): Promise<Blob | null> {
         const wc = next && !next.done ? next.value : null;
         if (!wc) continue;
         const alpha = i > 0 && clip.transitionIn && drew ? Math.min(1, (t - clip.timelineStart) / clip.transitionIn) : 1;
-        renderer.draw(wc.canvas as HTMLCanvasElement, project.adjustments, { fade: fadeAt(clip, t), alpha });
+        renderer.draw(wc.canvas as HTMLCanvasElement, lightingOf(project, clip), { fade: fadeAt(clip, t), alpha });
         drew = true;
       }
       if (!drew) renderer.clear();

@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { addMusic, dropItems, importFiles } from '../actions';
 import { preview } from '../media/previewEngine';
 import { thumbnail } from '../media/thumbnails';
+import { drawWaveform, peaksFor } from '../media/waveform';
+import { getMedia } from '../media/registry';
 import { MAX_TEXT_LANES, type TrimEdge, store, useStore, zoomOf } from '../model/store';
 import { requestTextEdit } from '../media/textActions';
 import { type Clip, type ClipKind, clipEnd, fadesOf, maxTransition, projectDuration, rulerLabel, timecode } from '../model/types';
@@ -276,7 +278,9 @@ function ClipBlock({ clip, pps, height, top, onInsertHint }: { clip: Clip; pps: 
       title={`${clip.title} · ${timecode(clip.duration)}${clip.kind === 'video' ? ' · drag to reorder' : ''}`}
       onPointerDown={(e) => begin(e, 'move')} onPointerMove={move} onPointerUp={end} onPointerCancel={end}
       onDblClick={() => { if (clip.kind === 'text') requestTextEdit(clip.id); }}>
-      {clip.kind === 'video' ? <Thumbs clip={clip} width={width} /> : clip.kind === 'audio' ? <div class="wave" /> : null}
+      {clip.kind === 'video' && <Thumbs clip={clip} width={width} />}
+      {clip.kind !== 'text' && <Waveform clip={clip} width={width} />}
+      {clip.adjustments && width > 40 && <span class="clip-badge" title="This clip has its own lighting"><Icon name="sun" size={12} /></span>}
       <span class="clip-title">{clip.kind === 'text' ? clip.text?.content.replace(/\n/g, ' · ') : clip.title}</span>
       {fadeIn > 0 && <span class="fade-ramp in" style={{ width: px(fadeIn * pps) }} />}
       {fadeOut > 0 && <span class="fade-ramp out" style={{ width: px(fadeOut * pps) }} />}
@@ -334,4 +338,29 @@ function Thumbs({ clip, width }: { clip: Clip; width: number }) {
       {urls.map((u, i) => (u ? <img key={i} src={u} alt="" draggable={false} /> : <span key={i} />))}
     </div>
   );
+}
+
+const MAX_WAVE_PX = 8192; // canvas limit; wider clips are drawn at this resolution and stretched
+
+/** The clip's sound as a waveform (full height on music clips, a band along the bottom of video clips). */
+function Waveform({ clip, width }: { clip: Clip; width: number }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [peaks, setPeaks] = useState<Float32Array | null>(null);
+  const hasAudio = !!getMedia(clip.sourceId)?.hasAudio;
+  useEffect(() => {
+    let live = true;
+    setPeaks(null);
+    if (hasAudio) peaksFor(clip.sourceId).then((p) => live && setPeaks(p));
+    return () => { live = false; };
+  }, [clip.sourceId, hasAudio]);
+  useEffect(() => {
+    const c = canvas.current;
+    if (!c || !peaks) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    c.width = Math.max(1, Math.min(MAX_WAVE_PX, Math.round(width * dpr)));
+    c.height = Math.max(1, Math.round(c.clientHeight * dpr));
+    drawWaveform(c, peaks, clip.sourceStart, clip.duration, clip.volume, clip.kind === 'audio' ? 'rgba(210, 255, 248, 0.7)' : 'rgba(255, 255, 255, 0.85)');
+  }, [peaks, width, clip.sourceStart, clip.duration, clip.volume, clip.kind]);
+  if (!hasAudio) return null;
+  return <canvas ref={canvas} class={`waveform ${clip.kind}`} aria-hidden="true" />;
 }
