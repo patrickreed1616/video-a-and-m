@@ -35,7 +35,7 @@ export type TrimEdge = 'start' | 'end';
 /** Tiny observable store with snapshot-based undo/redo. */
 export class EditorStore {
   private state: EditorState = {
-    project: { name: 'Untitled', videoClips: [], audioClips: [], textClips: [], adjustments: { ...NEUTRAL_ADJUSTMENTS }, duckMusic: false },
+    project: emptyProject(),
     selectedClipId: null,
     playhead: 0,
     playing: false,
@@ -95,6 +95,7 @@ export class EditorStore {
   }
 
   redo() {
+    this.coalesceKey = '';
     const next = this.redoStack.pop();
     if (!next) return;
     this.undoStack.push(this.state.project);
@@ -289,6 +290,38 @@ export class EditorStore {
     this.replaceClip(next);
   }
 
+  /**
+   * Moves a video clip to position `index` on the magnetic video track (index among the other clips).
+   * Cross-dissolves at the joins that change are removed, since they no longer join the same pictures.
+   */
+  moveVideo(id: string, index: number): boolean {
+    const list = this.state.project.videoClips;
+    const from = list.findIndex((c) => c.id === id);
+    if (from < 0) return false;
+    const rest = list.filter((c) => c.id !== id);
+    const to = Math.max(0, Math.min(rest.length, index));
+    if (to === from) return false;
+    const touched = new Set([id, list[from + 1]?.id, rest[to]?.id]);
+    const moved = [...rest.slice(0, to), list[from], ...rest.slice(to)]
+      .map((c) => (touched.has(c.id) ? { ...c, transitionIn: undefined } : c));
+    this.checkpoint();
+    this.edit((p) => ({ ...p, videoClips: packVideo(moved) }));
+    return true;
+  }
+
+  /** Replaces the whole project (open / restore / new). Clears undo history and the selection. */
+  loadProject(project: Project) {
+    this.undoStack = [];
+    this.redoStack = [];
+    this.coalesceKey = '';
+    this.set({ project, selectedClipId: null, playhead: 0, playing: false, canUndo: false, canRedo: false });
+  }
+
+  renameProject(name: string) {
+    this.checkpoint();
+    this.edit((p) => ({ ...p, name }));
+  }
+
   setClipVolume(id: string, volume: number) {
     const c = this.findClip(id);
     if (c) this.replaceClip({ ...c, volume });
@@ -298,6 +331,13 @@ export class EditorStore {
     this.edit((p) =>
       withList(p, next.kind, listOf(p, next.kind).map((c) => (c.id === next.id ? next : c))),
     );
+  }
+
+  /** A video clip's own lighting: a patch (starting from the project's lighting), or null to go back to it. */
+  setClipAdjustments(id: string, a: Partial<Adjustments> | null) {
+    const c = this.findClip(id);
+    if (!c || c.kind !== 'video') return;
+    this.replaceClip({ ...c, adjustments: a ? { ...(c.adjustments ?? this.state.project.adjustments), ...a } : undefined });
   }
 
   setAdjustments(a: Partial<Adjustments>) {
@@ -338,6 +378,10 @@ export function minZoomOf(s: EditorState): number {
 export function zoomOf(s: EditorState): number {
   return Math.min(MAX_ZOOM, Math.max(minZoomOf(s), s.pixelsPerSecond));
 }
+
+export const emptyProject = (): Project => ({
+  name: 'Untitled', videoClips: [], audioClips: [], textClips: [], adjustments: { ...NEUTRAL_ADJUSTMENTS }, duckMusic: false,
+});
 
 export const store = new EditorStore();
 

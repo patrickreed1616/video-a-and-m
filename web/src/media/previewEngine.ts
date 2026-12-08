@@ -1,5 +1,5 @@
 import { store } from '../model/store';
-import { type Clip, type TextData, clipEnd, fadeAt, projectDuration, videoAudioFades } from '../model/types';
+import { type Clip, type TextData, clipEnd, fadeAt, lightingOf, projectDuration, videoAudioFades } from '../model/types';
 import { duckingPreview } from './ducking';
 import { GLFilterRenderer } from './glFilter';
 import { getMedia } from './registry';
@@ -191,7 +191,7 @@ export class PreviewEngine {
         if (!v || v.readyState < 2) return;
         const dissolving = i > 0 && clip.transitionIn;
         const alpha = dissolving && drew ? Math.min(1, (t - clip.timelineStart) / clip.transitionIn!) : 1;
-        r.draw(v, p.adjustments, { fade: fadeAt(clip, t), alpha });
+        r.draw(v, lightingOf(p, clip), { fade: fadeAt(clip, t), alpha });
         drew = true;
       });
       if (!drew) r.clear();

@@ -109,10 +109,15 @@ pass and browsers without the save dialog build the file in memory.
 | Smoothness | During a gesture the box moves with CSS transforms and pointer moves are batched to one per animation frame. Text layouts are cached, so a move only translates. The preview redraws only its text layer. Nothing is written to the project, and the timeline doesn't re-render, until you let go |
 | Fades | Hover a clip and drag the white corner dots. Video fades to and from black, audio to and from silence, text to and from transparent |
 | Cross-dissolve | Drag the diamond at a join between two video clips to the right. The clips overlap by that length (up to half the shorter clip) and the picture and sound cross-fade. Double-click the diamond to go back to a hard cut |
+| Save and restore | Every edit is **autosaved** on this device. Reload or reopen the app and it offers to pick up where you left off. **Project menu** (folder icon): New, Open… (Ctrl/⌘ O), Save a copy… (Ctrl/⌘ S, a small `.vamproj` file), Rename. A project holds the edit, not the media. On Chrome/Edge, files you import with the Import button, drag-and-drop or "Open with" are re-opened with one permission click. Anything else you **Locate** once (matched by name and size), and library music is fetched again by itself |
+| Reorder video | Drag a video clip left or right. A marker shows where it will land, and the track closes up around it. Dissolves at the joins that change are removed |
+| Clip volume | Select a video or music clip, then click the speaker in the toolbar: a 0–100 % slider and Mute. The same value drives the preview, the ducking and the export |
+| Lighting per clip | **Lighting** sets the whole video. With a video clip selected, switch the panel to **This clip** to give that clip its own exposure, brightness, contrast and saturation (a small sun marks it on the timeline). **Use whole-video** removes it again. Preview and export use the same shader |
+| Waveforms | Music clips show their waveform, and video clips show their sound in a band along the bottom. Decoding runs on the device, piece by piece (WebCodecs), so long videos don't load into memory whole. The bars follow the clip's volume |
+| Playhead keys | ←/→ step one frame (Shift: one second), ↑/↓ jump to the previous/next clip edge, Home/End. With a text spot selected the arrows still nudge it. Ctrl/⌘-scroll or pinch on the timeline zooms around the pointer |
 | Duck music under voice | One switch in the toolbar. The video clips' own audio is analysed on the device: speech-band (250 Hz–3.4 kHz) loudness against an adaptive noise floor, with blips under 0.15 s ignored and pauses under 0.45 s bridged. The music then dips about 11 dB with smooth ramps: a 0.25 s look-ahead attack and a 0.7 s release. The same curve drives the preview and the export mix |
 
-**Web app: still to build:** save/open projects, reordering video clips by dragging, a clip volume slider and
-waveforms, per-clip lighting, the Freesound source, an ffmpeg.wasm
+**Web app: still to build:** volume above 100 % and volume keyframes, the Freesound source, an ffmpeg.wasm
 fallback for browsers without H.264 encoding, and testing on Safari and Firefox.
 
 **Later** (agreed, not started)
