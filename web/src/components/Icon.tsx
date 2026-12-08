@@ -30,6 +30,9 @@ const PATHS: Record<string, string> = {
   text: 'M5 6V4h14v2M12 4v16M9 20h6',
   ripple: 'M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13M14 14h-4m0 0 2-2m-2 2 2 2',
   duck: 'M3 12h3l3-6 3 12 3-6h6',
+  folder: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+  volume: 'M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11',
+  mute: 'M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6',
   info: 'M12 8h.01M11 12h1v5h1M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',
 };
 

@@ -29,6 +29,14 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [presetId]);
 
+  const busyRef = useRef(false);
+  busyRef.current = progress !== null;
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !busyRef.current) { e.stopPropagation(); onClose(); } };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [onClose]);
+
   const run = async () => {
     setError(null);
     setResult(null);

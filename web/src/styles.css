@@ -228,10 +228,11 @@ input[type="range"] { accent-color: var(--accent); cursor: pointer; }
 @media (max-width: 1640px) {
   .tb.compact span { display: none; }
   .tb.compact { width: var(--control-h); padding: 0; }
-  .zoom input { width: 80px; }
+  .zoom input { display: none; } /* zoom buttons, Fit, +/- keys and Ctrl/⌘-scroll or pinch on the timeline still zoom */
 }
-@media (max-width: 1280px) {
-  .switch-label { display: none; }
+@media (max-width: 1360px) {
+  .tb.compact-md span { display: none; }
+  .tb.compact-md { width: var(--control-h); padding: 0; }
 }
 
 /* ---------- Sidebar / music library ---------- */
@@ -406,3 +407,27 @@ progress { width: 100%; height: 6px; accent-color: var(--accent); }
   .join-handle { width: 18px; height: 18px; }
   .clip.selected .fade-handle, .clip.selected .handle { opacity: 1; }
 }
+
+/* ---------- Projects: restore banner, missing files ---------- */
+.restore-banner {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 35; display: flex; align-items: center; gap: 10px;
+  padding: 8px 8px 8px 14px; background: var(--panel-2); border: 1px solid var(--line-strong); border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgba(0,0,0,.5); max-width: calc(100vw - 24px);
+}
+.modal.project-open { width: min(580px, 94vw); }
+.modal.project-open .row-end { flex-wrap: wrap; }
+.missing-list { margin: 0; padding-left: 20px; display: grid; gap: 4px; max-height: 30vh; overflow: auto; }
+
+/* ---------- Clip volume ---------- */
+.popover.clip-volume { width: 240px; }
+.ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.switch-icon { display: none; }
+@media (max-width: 1760px) {
+  .switch-label { display: none; }
+  .switch-icon { display: inline-flex; }
+}
+
+/* ---------- Reordering video clips ---------- */
+.clip.video { cursor: grab; }
+.clip.lifted { z-index: 6; opacity: .85; cursor: grabbing; box-shadow: 0 8px 20px rgba(0,0,0,.5), inset 0 0 0 2px var(--accent); transition: none; }
+.insert-marker { position: absolute; top: 2px; bottom: 2px; width: 3px; margin-left: -1.5px; background: var(--accent); border-radius: 2px; z-index: 7; pointer-events: none; }

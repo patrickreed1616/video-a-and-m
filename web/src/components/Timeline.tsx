@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { addMusic, importFiles } from '../actions';
+import { addMusic, dropItems, importFiles } from '../actions';
 import { preview } from '../media/previewEngine';
 import { thumbnail } from '../media/thumbnails';
 import { MAX_TEXT_LANES, type TrimEdge, store, useStore, zoomOf } from '../model/store';
 import { requestTextEdit } from '../media/textActions';
-import { type Clip, type ClipKind, fadesOf, maxTransition, projectDuration, rulerLabel, timecode } from '../model/types';
+import { type Clip, type ClipKind, clipEnd, fadesOf, maxTransition, projectDuration, rulerLabel, timecode } from '../model/types';
 import { Icon } from './Icon';
 import { MUSIC_DRAG_TYPE, music } from '../music/musicLibrary';
 import { rafCoalesce } from '../util/rafCoalesce';
@@ -47,6 +47,24 @@ export function Timeline() {
     ro.observe(el);
     store.setViewportWidth(el.clientWidth);
     return () => ro.disconnect();
+  }, []);
+
+  // Ctrl/⌘ + wheel, or a trackpad pinch, zooms around the pointer.
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      const before = zoomOf(store.get());
+      const x = e.clientX - el.getBoundingClientRect().left;
+      const t = (el.scrollLeft + x) / before;
+      store.zoomBy(Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.002)));
+      const after = zoomOf(store.get());
+      requestAnimationFrame(() => { el.scrollLeft = Math.max(0, t * after - x); });
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
   }, []);
 
   // Keep the playhead in view when zooming; snap to the start when everything fits.
@@ -157,8 +175,10 @@ function TrackRow({ kind, lanes = 1, height, content, onScrub, onScrubMove }: Ro
       if (track) addMusic(track, t);
       return;
     }
-    if (e.dataTransfer.files.length) importFiles([...e.dataTransfer.files], t);
+    if (e.dataTransfer.files.length) dropItems(e.dataTransfer).then((items) => importFiles(items, t));
   };
+  // Video clips: where a clip being dragged would land (x of the insertion marker), or null.
+  const [insertAt, setInsertAt] = useState<number | null>(null);
 
   return (
     <div class={`track-row ${kind} ${over ? 'drop-over' : ''}`} style={{ height: px(height), '--lane-h': px(TEXT_H) }}
@@ -170,15 +190,30 @@ function TrackRow({ kind, lanes = 1, height, content, onScrub, onScrubMove }: Ro
       )}
       {clips.map((c) => kind === 'text'
         ? <ClipBlock key={c.id} clip={c} pps={pps} height={TEXT_H - 8} top={(lanes - 1 - Math.min(lanes - 1, c.lane ?? 0)) * TEXT_H + 4} />
-        : <ClipBlock key={c.id} clip={c} pps={pps} height={height - 10} />)}
+        : <ClipBlock key={c.id} clip={c} pps={pps} height={height - 10} onInsertHint={kind === 'video' ? setInsertAt : undefined} />)}
+      {insertAt !== null && <div class="insert-marker" style={{ left: px(insertAt) }} />}
       {kind === 'video' && clips.slice(1).map((c, i) => <JoinHandle key={`j-${c.id}`} prev={clips[i]} clip={c} pps={pps} />)}
     </div>
   );
 }
 
-function ClipBlock({ clip, pps, height, top }: { clip: Clip; pps: number; height: number; top?: number }) {
+/**
+ * Where a video clip dragged by dx px would go: its index among the other clips (by the dragged clip's
+ * centre against theirs) and the x of the join it would drop into.
+ */
+function reorderTarget(clip: Clip, dx: number, pps: number): { index: number; x: number } {
+  const others = store.get().project.videoClips.filter((c) => c.id !== clip.id);
+  const centre = clip.timelineStart + clip.duration / 2 + dx / pps;
+  let index = 0;
+  while (index < others.length && others[index].timelineStart + others[index].duration / 2 < centre) index++;
+  const t = index < others.length ? others[index].timelineStart : others.length ? clipEnd(others[others.length - 1]) : 0;
+  return { index, x: t * pps };
+}
+
+function ClipBlock({ clip, pps, height, top, onInsertHint }: { clip: Clip; pps: number; height: number; top?: number; onInsertHint?: (x: number | null) => void }) {
   const selected = useStore((s) => s.selectedClipId === clip.id);
-  const drag = useRef<{ origin: Clip; x: number; y: number; mode: TrimEdge | 'move' | 'fadeIn' | 'fadeOut'; started: boolean } | null>(null);
+  const drag = useRef<{ origin: Clip; x: number; y: number; mode: TrimEdge | 'move' | 'fadeIn' | 'fadeOut'; started: boolean; dx?: number } | null>(null);
+  const [lift, setLift] = useState(0); // video reorder: how far the clip follows the pointer, in px
   const width = Math.max(clip.duration * pps, 6);
   const frame = useRef(rafCoalesce()).current;
 
@@ -195,9 +230,14 @@ function ClipBlock({ clip, pps, height, top }: { clip: Clip; pps: number; height
     const dy = e.clientY - d.y;
     if (!d.started) {
       if (Math.abs(dx) < 3 && (clip.kind !== 'text' || Math.abs(dy) < 6)) return;
-      if (d.mode === 'move' && clip.kind === 'video') return; // video clips don't slide (magnetic track)
       d.started = true;
-      store.checkpoint();
+      // Video clips don't slide (magnetic track): dragging one reorders it, committed on release.
+      if (!(d.mode === 'move' && clip.kind === 'video')) store.checkpoint();
+    }
+    if (d.mode === 'move' && clip.kind === 'video') {
+      d.dx = dx;
+      frame.schedule(() => { setLift(dx); onInsertHint?.(reorderTarget(d.origin, dx, pps).x); });
+      return;
     }
     frame.schedule(() => {
       if (d.mode === 'move') store.move(d.origin, dx / pps, clip.kind === 'text' ? (d.origin.lane ?? 0) - Math.round(dy / TEXT_H) : undefined);
@@ -210,6 +250,12 @@ function ClipBlock({ clip, pps, height, top }: { clip: Clip; pps: number; height
     frame.flush();
     const d = drag.current;
     drag.current = null;
+    if (d?.started && d.mode === 'move' && clip.kind === 'video') {
+      setLift(0);
+      onInsertHint?.(null);
+      if (e.type !== 'pointercancel') store.moveVideo(clip.id, reorderTarget(d.origin, d.dx ?? 0, pps).index);
+      return;
+    }
     // A plain click on a clip (no drag) also moves the playhead there.
     if (d && !d.started && d.mode === 'move') {
       const contentEl = (e.currentTarget as HTMLElement).closest('.timeline-content') as HTMLElement | null;
@@ -225,9 +271,9 @@ function ClipBlock({ clip, pps, height, top }: { clip: Clip; pps: number; height
       onPointerDown={(e) => begin(e, edge)} onPointerMove={move} onPointerUp={end} onPointerCancel={end} />
   );
   return (
-    <div class={`clip ${clip.kind} ${selected ? 'selected' : ''} ${clip.text ? `preset-${clip.text.preset}` : ''}`} data-clip={clip.id}
-      style={{ left: px(clip.timelineStart * pps), width: px(width), height: px(height), top: top === undefined ? undefined : px(top) }}
-      title={`${clip.title} · ${timecode(clip.duration)}`}
+    <div class={`clip ${clip.kind} ${selected ? 'selected' : ''} ${lift ? 'lifted' : ''} ${clip.text ? `preset-${clip.text.preset}` : ''}`} data-clip={clip.id}
+      style={{ left: px(clip.timelineStart * pps), width: px(width), height: px(height), top: top === undefined ? undefined : px(top), transform: lift ? `translate(${px(lift)}, -4px)` : undefined }}
+      title={`${clip.title} · ${timecode(clip.duration)}${clip.kind === 'video' ? ' · drag to reorder' : ''}`}
       onPointerDown={(e) => begin(e, 'move')} onPointerMove={move} onPointerUp={end} onPointerCancel={end}
       onDblClick={() => { if (clip.kind === 'text') requestTextEdit(clip.id); }}>
       {clip.kind === 'video' ? <Thumbs clip={clip} width={width} /> : clip.kind === 'audio' ? <div class="wave" /> : null}
